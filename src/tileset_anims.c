@@ -85,6 +85,11 @@ static void QueueAnimTiles_Slateport_WaterCurrents(u16); //Water Currenst - Slat
 // ALT GENERAL
 static void TilesetAnim_AltGeneral(u16);
 static void QueueAnimTiles_AltGeneral_Flower(u16);
+static void QueueAnimTiles_AltGeneral_WhiteFlower(u16);
+static void QueueAnimTiles_AltGeneral_CalmWaterA(u16);
+static void QueueAnimTiles_AltGeneral_CalmWaterB(u16);
+static void QueueAnimTiles_AltGeneral_SandWaterEdgeA(u16);
+static void QueueAnimTiles_AltGeneral_SandWaterEdgeB(u16);
 
 const u16 gTilesetAnims_General_Flower_Frame1[] = INCGFX_U16("data/tilesets/primary/general/anim/flower/1.png", ".4bpp");
 const u16 gTilesetAnims_General_Flower_Frame0[] = INCGFX_U16("data/tilesets/primary/general/anim/flower/0.png", ".4bpp");
@@ -1631,17 +1636,6 @@ void InitTilesetAnim_CeladonGym(void)
     sSecondaryTilesetAnimCallback = TilesetAnim_CeladonGym;
 }
 
-const u16 gTilesetAnims_AltGeneral_Flower_Frame1[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/flower/1.png", ".4bpp");
-const u16 gTilesetAnims_AltGeneral_Flower_Frame0[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/flower/0.png", ".4bpp");
-const u16 gTilesetAnims_AltGeneral_Flower_Frame2[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/flower/2.png", ".4bpp");
-
-const u16 *const gTilesetAnims_AltGeneral_Flower[] = {
-    gTilesetAnims_AltGeneral_Flower_Frame0,
-    gTilesetAnims_AltGeneral_Flower_Frame1,
-    gTilesetAnims_AltGeneral_Flower_Frame0,
-    gTilesetAnims_AltGeneral_Flower_Frame2
-};
-
 void InitTilesetAnim_AltGeneral(void)
 {
     sPrimaryTilesetAnimCounter = 0;
@@ -1653,16 +1647,30 @@ static void TilesetAnim_AltGeneral(u16 timer)
 {
     if (timer % 16 == 0)
         QueueAnimTiles_AltGeneral_Flower(timer / 16);
-    //if (timer % 16 == 1)
-    //    QueueAnimTiles_General_Water(timer / 16);
-    //if (timer % 16 == 2)
-    //    QueueAnimTiles_General_SandWaterEdge(timer / 16);
-    //if (timer % 16 == 3)
-    //    QueueAnimTiles_General_Waterfall(timer / 16);
-    //if (timer % 16 == 4)
-    //    QueueAnimTiles_General_LandWaterEdge(timer / 16);
+    if (timer % 16 == 1)
+        QueueAnimTiles_AltGeneral_WhiteFlower(timer / 16);
+    if (timer % 16 == 2)
+        QueueAnimTiles_AltGeneral_CalmWaterA(timer / 16);
+    if (timer % 16 == 3)
+        QueueAnimTiles_AltGeneral_CalmWaterB(timer / 16);
+    if (timer % 16 == 4)
+        QueueAnimTiles_AltGeneral_SandWaterEdgeA(timer / 16);
+    if (timer % 16 == 5)
+        QueueAnimTiles_AltGeneral_SandWaterEdgeB(timer / 16);
 }
 
+
+// RED FLOWER
+const u16 gTilesetAnims_AltGeneral_Flower_Frame1[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/flower/1.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_Flower_Frame0[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/flower/0.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_Flower_Frame2[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/flower/2.png", ".4bpp");
+
+const u16 *const gTilesetAnims_AltGeneral_Flower[] = {
+    gTilesetAnims_AltGeneral_Flower_Frame0,
+    gTilesetAnims_AltGeneral_Flower_Frame1,
+    gTilesetAnims_AltGeneral_Flower_Frame0,
+    gTilesetAnims_AltGeneral_Flower_Frame2
+};
 
 // NOTE: First number is tile location (convert from hex)
 // NOTE: Second number is the number of tiles to be animated (?)
@@ -1674,3 +1682,129 @@ static void QueueAnimTiles_AltGeneral_Flower(u16 timer)
     AppendTilesetAnimToBuffer(gTilesetAnims_AltGeneral_Flower[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(3)), 4 * TILE_SIZE_4BPP);
 }
 
+// WHITE FLOWER
+const u16 gTilesetAnims_AltGeneral_WhiteFlower_Frame1[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/flower_white/1.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_WhiteFlower_Frame0[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/flower_white/0.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_WhiteFlower_Frame2[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/flower_white/2.png", ".4bpp");
+
+const u16 *const gTilesetAnims_AltGeneral_WhiteFlower[] = {
+    gTilesetAnims_AltGeneral_WhiteFlower_Frame0,
+    gTilesetAnims_AltGeneral_WhiteFlower_Frame1,
+    gTilesetAnims_AltGeneral_WhiteFlower_Frame0,
+    gTilesetAnims_AltGeneral_WhiteFlower_Frame2
+};
+
+static void QueueAnimTiles_AltGeneral_WhiteFlower(u16 timer)
+{
+    u16 i = timer % ARRAY_COUNT(gTilesetAnims_AltGeneral_WhiteFlower);
+    AppendTilesetAnimToBuffer(gTilesetAnims_AltGeneral_WhiteFlower[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(7)), 4 * TILE_SIZE_4BPP);
+}
+
+
+// CALM WATER (A)
+
+const u16 gTilesetAnims_AltGeneral_CalmWaterA_Frame0[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/calm_water_a/0.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_CalmWaterA_Frame1[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/calm_water_a/1.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_CalmWaterA_Frame2[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/calm_water_a/2.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_CalmWaterA_Frame3[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/calm_water_a/3.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_CalmWaterA_Frame4[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/calm_water_a/4.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_CalmWaterA_Frame5[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/calm_water_a/5.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_CalmWaterA_Frame6[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/calm_water_a/6.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_CalmWaterA_Frame7[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/calm_water_a/7.png", ".4bpp");
+
+const u16 *const gTilesetAnims_AltGeneral_CalmWaterA[] = {
+    gTilesetAnims_AltGeneral_CalmWaterA_Frame0,
+    gTilesetAnims_AltGeneral_CalmWaterA_Frame1,
+    gTilesetAnims_AltGeneral_CalmWaterA_Frame2,
+    gTilesetAnims_AltGeneral_CalmWaterA_Frame3,
+    gTilesetAnims_AltGeneral_CalmWaterA_Frame4,
+    gTilesetAnims_AltGeneral_CalmWaterA_Frame5,
+    gTilesetAnims_AltGeneral_CalmWaterA_Frame6,
+    gTilesetAnims_AltGeneral_CalmWaterA_Frame7
+};
+
+static void QueueAnimTiles_AltGeneral_CalmWaterA(u16 timer)
+{
+    u16 i = timer % ARRAY_COUNT(gTilesetAnims_AltGeneral_CalmWaterA);
+    AppendTilesetAnimToBuffer(gTilesetAnims_AltGeneral_CalmWaterA[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(1)), 1 * TILE_SIZE_4BPP);
+}
+
+// CALM WATER (B)
+
+const u16 gTilesetAnims_AltGeneral_CalmWaterB_Frame0[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/calm_water_b/0.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_CalmWaterB_Frame1[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/calm_water_b/1.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_CalmWaterB_Frame2[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/calm_water_b/2.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_CalmWaterB_Frame3[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/calm_water_b/3.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_CalmWaterB_Frame4[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/calm_water_b/4.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_CalmWaterB_Frame5[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/calm_water_b/5.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_CalmWaterB_Frame6[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/calm_water_b/6.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_CalmWaterB_Frame7[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/calm_water_b/7.png", ".4bpp");
+
+const u16 *const gTilesetAnims_AltGeneral_CalmWaterB[] = {
+    gTilesetAnims_AltGeneral_CalmWaterB_Frame0,
+    gTilesetAnims_AltGeneral_CalmWaterB_Frame1,
+    gTilesetAnims_AltGeneral_CalmWaterB_Frame2,
+    gTilesetAnims_AltGeneral_CalmWaterB_Frame3,
+    gTilesetAnims_AltGeneral_CalmWaterB_Frame4,
+    gTilesetAnims_AltGeneral_CalmWaterB_Frame5,
+    gTilesetAnims_AltGeneral_CalmWaterB_Frame6,
+    gTilesetAnims_AltGeneral_CalmWaterB_Frame7
+};
+
+static void QueueAnimTiles_AltGeneral_CalmWaterB(u16 timer)
+{
+    u16 i = timer % ARRAY_COUNT(gTilesetAnims_AltGeneral_CalmWaterB);
+    AppendTilesetAnimToBuffer(gTilesetAnims_AltGeneral_CalmWaterB[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(2)), 1 * TILE_SIZE_4BPP);
+}
+
+// SAND WATER EDGE (A)
+
+const u16 gTilesetAnims_AltGeneral_SandWaterEdgeA_Frame0[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/sand_water_edge/0.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_SandWaterEdgeA_Frame1[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/sand_water_edge/1.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_SandWaterEdgeA_Frame2[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/sand_water_edge/2.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_SandWaterEdgeA_Frame3[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/sand_water_edge/3.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_SandWaterEdgeA_Frame4[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/sand_water_edge/4.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_SandWaterEdgeA_Frame5[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/sand_water_edge/5.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_SandWaterEdgeA_Frame6[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/sand_water_edge/6.png", ".4bpp");
+
+const u16 *const gTilesetAnims_AltGeneral_SandWaterEdgeA[] = {
+    gTilesetAnims_AltGeneral_SandWaterEdgeA_Frame0,
+    gTilesetAnims_AltGeneral_SandWaterEdgeA_Frame1,
+    gTilesetAnims_AltGeneral_SandWaterEdgeA_Frame2,
+    gTilesetAnims_AltGeneral_SandWaterEdgeA_Frame3,
+    gTilesetAnims_AltGeneral_SandWaterEdgeA_Frame4,
+    gTilesetAnims_AltGeneral_SandWaterEdgeA_Frame5,
+    gTilesetAnims_AltGeneral_SandWaterEdgeA_Frame6,
+};
+
+static void QueueAnimTiles_AltGeneral_SandWaterEdgeA(u16 timer)
+{
+    u16 i = timer % ARRAY_COUNT(gTilesetAnims_AltGeneral_SandWaterEdgeA);
+    AppendTilesetAnimToBuffer(gTilesetAnims_AltGeneral_SandWaterEdgeA[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(11)), 6 * TILE_SIZE_4BPP);
+}
+
+// SAND WATER EDGE (B)
+
+const u16 gTilesetAnims_AltGeneral_SandWaterEdgeB_Frame0[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/sand_water_edge_b/0.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_SandWaterEdgeB_Frame1[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/sand_water_edge_b/1.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_SandWaterEdgeB_Frame2[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/sand_water_edge_b/2.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_SandWaterEdgeB_Frame3[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/sand_water_edge_b/3.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_SandWaterEdgeB_Frame4[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/sand_water_edge_b/4.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_SandWaterEdgeB_Frame5[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/sand_water_edge_b/5.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_SandWaterEdgeB_Frame6[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/sand_water_edge_b/6.png", ".4bpp");
+
+const u16 *const gTilesetAnims_AltGeneral_SandWaterEdgeB[] = {
+    gTilesetAnims_AltGeneral_SandWaterEdgeB_Frame0,
+    gTilesetAnims_AltGeneral_SandWaterEdgeB_Frame1,
+    gTilesetAnims_AltGeneral_SandWaterEdgeB_Frame2,
+    gTilesetAnims_AltGeneral_SandWaterEdgeB_Frame3,
+    gTilesetAnims_AltGeneral_SandWaterEdgeB_Frame4,
+    gTilesetAnims_AltGeneral_SandWaterEdgeB_Frame5,
+    gTilesetAnims_AltGeneral_SandWaterEdgeB_Frame6,
+};
+
+static void QueueAnimTiles_AltGeneral_SandWaterEdgeB(u16 timer)
+{
+    u16 i = timer % ARRAY_COUNT(gTilesetAnims_AltGeneral_SandWaterEdgeB);
+    AppendTilesetAnimToBuffer(gTilesetAnims_AltGeneral_SandWaterEdgeB[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(17)), 2 * TILE_SIZE_4BPP);
+}
