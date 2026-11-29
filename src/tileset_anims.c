@@ -90,6 +90,7 @@ static void QueueAnimTiles_AltGeneral_CalmWaterA(u16);
 static void QueueAnimTiles_AltGeneral_CalmWaterB(u16);
 static void QueueAnimTiles_AltGeneral_SandWaterEdgeA(u16);
 static void QueueAnimTiles_AltGeneral_SandWaterEdgeB(u16);
+static void QueueAnimTiles_AltGeneral_ShallowWater(u16);
 
 const u16 gTilesetAnims_General_Flower_Frame1[] = INCGFX_U16("data/tilesets/primary/general/anim/flower/1.png", ".4bpp");
 const u16 gTilesetAnims_General_Flower_Frame0[] = INCGFX_U16("data/tilesets/primary/general/anim/flower/0.png", ".4bpp");
@@ -1657,6 +1658,8 @@ static void TilesetAnim_AltGeneral(u16 timer)
         QueueAnimTiles_AltGeneral_SandWaterEdgeA(timer / 16);
     if (timer % 16 == 5)
         QueueAnimTiles_AltGeneral_SandWaterEdgeB(timer / 16);
+    if (timer % 16 == 6)
+        QueueAnimTiles_AltGeneral_ShallowWater(timer / 16);
 }
 
 
@@ -1807,4 +1810,32 @@ static void QueueAnimTiles_AltGeneral_SandWaterEdgeB(u16 timer)
 {
     u16 i = timer % ARRAY_COUNT(gTilesetAnims_AltGeneral_SandWaterEdgeB);
     AppendTilesetAnimToBuffer(gTilesetAnims_AltGeneral_SandWaterEdgeB[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(17)), 2 * TILE_SIZE_4BPP);
+}
+
+// SHALLOW WATER
+
+const u16 gTilesetAnims_AltGeneral_ShallowWater_Frame0[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/shallow_water/0.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_ShallowWater_Frame1[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/shallow_water/1.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_ShallowWater_Frame2[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/shallow_water/2.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_ShallowWater_Frame3[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/shallow_water/3.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_ShallowWater_Frame4[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/shallow_water/4.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_ShallowWater_Frame5[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/shallow_water/5.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_ShallowWater_Frame6[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/shallow_water/6.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_ShallowWater_Frame7[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/shallow_water/7.png", ".4bpp");
+
+const u16 *const gTilesetAnims_AltGeneral_ShallowWater[] = {
+    gTilesetAnims_AltGeneral_ShallowWater_Frame0,
+    gTilesetAnims_AltGeneral_ShallowWater_Frame1,
+    gTilesetAnims_AltGeneral_ShallowWater_Frame2,
+    gTilesetAnims_AltGeneral_ShallowWater_Frame3,
+    gTilesetAnims_AltGeneral_ShallowWater_Frame4,
+    gTilesetAnims_AltGeneral_ShallowWater_Frame5,
+    gTilesetAnims_AltGeneral_ShallowWater_Frame6,
+    gTilesetAnims_AltGeneral_ShallowWater_Frame7,
+};
+
+static void QueueAnimTiles_AltGeneral_ShallowWater(u16 timer)
+{
+    u16 i = timer % ARRAY_COUNT(gTilesetAnims_AltGeneral_ShallowWater);
+    AppendTilesetAnimToBuffer(gTilesetAnims_AltGeneral_ShallowWater[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(19)), 2 * TILE_SIZE_4BPP);
 }
