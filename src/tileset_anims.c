@@ -91,6 +91,9 @@ static void QueueAnimTiles_AltGeneral_CalmWaterB(u16);
 static void QueueAnimTiles_AltGeneral_SandWaterEdgeA(u16);
 static void QueueAnimTiles_AltGeneral_SandWaterEdgeB(u16);
 static void QueueAnimTiles_AltGeneral_ShallowWater(u16);
+static void QueueAnimTiles_AltGeneral_WaterEdge(u16);
+static void QueueAnimTiles_AltGeneral_WaterRock(u16);
+static void QueueAnimTiles_AltGeneral_Waterfall(u16);
 
 const u16 gTilesetAnims_General_Flower_Frame1[] = INCGFX_U16("data/tilesets/primary/general/anim/flower/1.png", ".4bpp");
 const u16 gTilesetAnims_General_Flower_Frame0[] = INCGFX_U16("data/tilesets/primary/general/anim/flower/0.png", ".4bpp");
@@ -1646,22 +1649,19 @@ void InitTilesetAnim_AltGeneral(void)
 
 static void TilesetAnim_AltGeneral(u16 timer)
 {
-    if (timer % 16 == 0)
+    if (timer % 16 == 0) {
         QueueAnimTiles_AltGeneral_Flower(timer / 16);
-    if (timer % 16 == 1)
         QueueAnimTiles_AltGeneral_WhiteFlower(timer / 16);
-    if (timer % 16 == 2)
         QueueAnimTiles_AltGeneral_CalmWaterA(timer / 16);
-    if (timer % 16 == 3)
         QueueAnimTiles_AltGeneral_CalmWaterB(timer / 16);
-    if (timer % 16 == 4)
         QueueAnimTiles_AltGeneral_SandWaterEdgeA(timer / 16);
-    if (timer % 16 == 5)
         QueueAnimTiles_AltGeneral_SandWaterEdgeB(timer / 16);
-    if (timer % 16 == 6)
         QueueAnimTiles_AltGeneral_ShallowWater(timer / 16);
+        QueueAnimTiles_AltGeneral_WaterEdge(timer / 16);
+        QueueAnimTiles_AltGeneral_WaterRock(timer / 16);
+        QueueAnimTiles_AltGeneral_Waterfall(timer / 16);
+	}
 }
-
 
 // RED FLOWER
 const u16 gTilesetAnims_AltGeneral_Flower_Frame1[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/flower/1.png", ".4bpp");
@@ -1838,4 +1838,80 @@ static void QueueAnimTiles_AltGeneral_ShallowWater(u16 timer)
 {
     u16 i = timer % ARRAY_COUNT(gTilesetAnims_AltGeneral_ShallowWater);
     AppendTilesetAnimToBuffer(gTilesetAnims_AltGeneral_ShallowWater[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(19)), 2 * TILE_SIZE_4BPP);
+}
+
+// WATER EDGE
+
+const u16 gTilesetAnims_AltGeneral_WaterEdge_Frame0[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/water_edge/0.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_WaterEdge_Frame1[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/water_edge/1.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_WaterEdge_Frame2[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/water_edge/2.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_WaterEdge_Frame3[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/water_edge/3.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_WaterEdge_Frame4[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/water_edge/4.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_WaterEdge_Frame5[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/water_edge/5.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_WaterEdge_Frame6[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/water_edge/6.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_WaterEdge_Frame7[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/water_edge/7.png", ".4bpp");
+
+const u16 *const gTilesetAnims_AltGeneral_WaterEdge[] = {
+    gTilesetAnims_AltGeneral_WaterEdge_Frame0,
+    gTilesetAnims_AltGeneral_WaterEdge_Frame1,
+    gTilesetAnims_AltGeneral_WaterEdge_Frame2,
+    gTilesetAnims_AltGeneral_WaterEdge_Frame3,
+    gTilesetAnims_AltGeneral_WaterEdge_Frame4,
+    gTilesetAnims_AltGeneral_WaterEdge_Frame5,
+    gTilesetAnims_AltGeneral_WaterEdge_Frame6,
+    gTilesetAnims_AltGeneral_WaterEdge_Frame7,
+};
+
+static void QueueAnimTiles_AltGeneral_WaterEdge(u16 timer)
+{
+    u16 i = timer % ARRAY_COUNT(gTilesetAnims_AltGeneral_WaterEdge);
+    AppendTilesetAnimToBuffer(gTilesetAnims_AltGeneral_WaterEdge[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(21)), 4 * TILE_SIZE_4BPP);
+}
+
+// WATER ROCK
+
+const u16 gTilesetAnims_AltGeneral_WaterRock_Frame0[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/water_rock/0.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_WaterRock_Frame1[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/water_rock/1.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_WaterRock_Frame2[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/water_rock/2.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_WaterRock_Frame3[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/water_rock/3.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_WaterRock_Frame4[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/water_rock/4.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_WaterRock_Frame5[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/water_rock/5.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_WaterRock_Frame6[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/water_rock/6.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_WaterRock_Frame7[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/water_rock/7.png", ".4bpp");
+
+const u16 *const gTilesetAnims_AltGeneral_WaterRock[] = {
+    gTilesetAnims_AltGeneral_WaterRock_Frame0,
+    gTilesetAnims_AltGeneral_WaterRock_Frame1,
+    gTilesetAnims_AltGeneral_WaterRock_Frame2,
+    gTilesetAnims_AltGeneral_WaterRock_Frame3,
+    gTilesetAnims_AltGeneral_WaterRock_Frame4,
+    gTilesetAnims_AltGeneral_WaterRock_Frame5,
+    gTilesetAnims_AltGeneral_WaterRock_Frame6,
+    gTilesetAnims_AltGeneral_WaterRock_Frame7,
+};
+
+static void QueueAnimTiles_AltGeneral_WaterRock(u16 timer)
+{
+    u16 i = timer % ARRAY_COUNT(gTilesetAnims_AltGeneral_WaterRock);
+    AppendTilesetAnimToBuffer(gTilesetAnims_AltGeneral_WaterRock[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(25)), 16 * TILE_SIZE_4BPP);
+}
+
+// WATERFALL
+
+const u16 gTilesetAnims_AltGeneral_Waterfall_Frame0[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/waterfall/0.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_Waterfall_Frame1[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/waterfall/1.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_Waterfall_Frame2[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/waterfall/2.png", ".4bpp");
+const u16 gTilesetAnims_AltGeneral_Waterfall_Frame3[] = INCGFX_U16("data/tilesets/primary/alt_general/anim/waterfall/3.png", ".4bpp");
+
+const u16 *const gTilesetAnims_AltGeneral_Waterfall[] = {
+    gTilesetAnims_AltGeneral_Waterfall_Frame0,
+    gTilesetAnims_AltGeneral_Waterfall_Frame1,
+    gTilesetAnims_AltGeneral_Waterfall_Frame2,
+    gTilesetAnims_AltGeneral_Waterfall_Frame3,
+};
+
+static void QueueAnimTiles_AltGeneral_Waterfall(u16 timer)
+{
+    u16 i = timer % ARRAY_COUNT(gTilesetAnims_AltGeneral_Waterfall);
+    AppendTilesetAnimToBuffer(gTilesetAnims_AltGeneral_Waterfall[i], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(41)), 6 * TILE_SIZE_4BPP);
 }
