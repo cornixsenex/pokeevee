@@ -1370,8 +1370,8 @@ BigIslandN_Script_JasonAtColchisCave_16:
 # 907 "data/maps/BigIslandN/scripts.pory"
 	special ChoosePartyMon
 # 908 "data/maps/BigIslandN/scripts.pory"
-	compare VAR_0x8004, PARTY_NOTHING_CHOSEN
-	goto_if_eq BigIslandN_Script_JasonAtColchisCave_19
+	compare VAR_0x8004, PARTY_SIZE
+	goto_if_ge BigIslandN_Script_JasonAtColchisCave_19
 # 912 "data/maps/BigIslandN/scripts.pory"
 	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
 # 913 "data/maps/BigIslandN/scripts.pory"
@@ -1456,8 +1456,8 @@ BigIslandN_Script_TestNicknamer::
 # 969 "data/maps/BigIslandN/scripts.pory"
 	special ChoosePartyMon
 # 970 "data/maps/BigIslandN/scripts.pory"
-	compare VAR_0x8004, PARTY_NOTHING_CHOSEN
-	goto_if_eq BigIslandN_Script_TestNicknamer_2
+	compare VAR_0x8004, PARTY_SIZE
+	goto_if_ge BigIslandN_Script_TestNicknamer_2
 # 974 "data/maps/BigIslandN/scripts.pory"
 	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
 # 975 "data/maps/BigIslandN/scripts.pory"

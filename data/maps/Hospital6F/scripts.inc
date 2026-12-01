@@ -54,8 +54,8 @@ Hospital6F_EventScript_DocLobo_ChooseMon::
 # 60 "data/maps/Hospital6F/scripts.pory"
 	special ChoosePartyMon
 # 61 "data/maps/Hospital6F/scripts.pory"
-	compare VAR_0x8004, PARTY_NOTHING_CHOSEN
-	goto_if_eq Hospital6F_EventScript_DocLobo_ChooseMon_2
+	compare VAR_0x8004, PARTY_SIZE
+	goto_if_ge Hospital6F_EventScript_DocLobo_ChooseMon_2
 # 65 "data/maps/Hospital6F/scripts.pory"
 	call Hospital6F_EventScript_DocLobo_DoLobo
 Hospital6F_EventScript_DocLobo_ChooseMon_1:
@@ -133,8 +133,8 @@ Hospital6F_EventScript_DocPS_ChooseMon::
 # 113 "data/maps/Hospital6F/scripts.pory"
 	special ChoosePartyMon
 # 114 "data/maps/Hospital6F/scripts.pory"
-	compare VAR_0x8004, PARTY_NOTHING_CHOSEN
-	goto_if_eq Hospital6F_EventScript_DocPS_ChooseMon_2
+	compare VAR_0x8004, PARTY_SIZE
+	goto_if_ge Hospital6F_EventScript_DocPS_ChooseMon_2
 # 118 "data/maps/Hospital6F/scripts.pory"
 	call Hospital6F_EventScript_DocPS_DoPS
 Hospital6F_EventScript_DocPS_ChooseMon_1:
@@ -212,8 +212,8 @@ Hospital6F_EventScript_DocG_ChooseMon::
 # 166 "data/maps/Hospital6F/scripts.pory"
 	special ChoosePartyMon
 # 167 "data/maps/Hospital6F/scripts.pory"
-	compare VAR_0x8004, PARTY_NOTHING_CHOSEN
-	goto_if_eq Hospital6F_EventScript_DocG_ChooseMon_2
+	compare VAR_0x8004, PARTY_SIZE
+	goto_if_ge Hospital6F_EventScript_DocG_ChooseMon_2
 # 171 "data/maps/Hospital6F/scripts.pory"
 	call Hospital6F_EventScript_DocG_DoG
 Hospital6F_EventScript_DocG_ChooseMon_1:
@@ -301,8 +301,8 @@ Hospital6F_EventScript_DocP_ChooseMon::
 # 224 "data/maps/Hospital6F/scripts.pory"
 	special ChoosePartyMon
 # 225 "data/maps/Hospital6F/scripts.pory"
-	compare VAR_0x8004, PARTY_NOTHING_CHOSEN
-	goto_if_eq Hospital6F_EventScript_DocP_ChooseMon_2
+	compare VAR_0x8004, PARTY_SIZE
+	goto_if_ge Hospital6F_EventScript_DocP_ChooseMon_2
 # 229 "data/maps/Hospital6F/scripts.pory"
 	call Hospital6F_EventScript_DocP_DoP
 Hospital6F_EventScript_DocP_ChooseMon_1:

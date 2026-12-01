@@ -473,142 +473,146 @@ Common_Script_SelectPartyForMultiBattle::
 # 280 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	special SavePlayerParty
 # 281 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
-	special ChooseHalfPartyForBattle
+	fadescreen FADE_TO_BLACK
 # 282 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+	choosepartyforbattle 3
+# 283 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	compare VAR_RESULT, 0
 	goto_if_eq Common_Script_SelectPartyForMultiBattle_1
 	return
 
 Common_Script_SelectPartyForMultiBattle_1:
-# 283 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+# 284 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+	special LoadPlayerParty
+# 285 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	call Common_Script_SelectPartyForMultiBattle
 	return
 
 
 SurfSchool_Script_Misty::
-# 290 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
-	faceplayer
-# 291 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
-	load_field_pic FIELD_PIC_MISTY, 190, 98
 # 292 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
-	msgbox SurfSchool_Text_Misty5
+	faceplayer
 # 293 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
-	destroy_field_pic FIELD_PIC_MISTY
+	load_field_pic FIELD_PIC_MISTY, 190, 98
 # 294 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
-	closemessage
+	msgbox SurfSchool_Text_Misty5
 # 295 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+	destroy_field_pic FIELD_PIC_MISTY
+# 296 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+	closemessage
+# 297 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	call Common_Script_Unfaceplayer
 	end
 
 
-# 300 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+# 302 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 SurfSchool_Movement_LeafExit:
-# 301 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
-	walk_down
-# 302 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
-	walk_right
-# 302 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
-	walk_right
-# 302 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
-	walk_right
 # 303 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+	walk_down
+# 304 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+	walk_right
+# 304 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+	walk_right
+# 304 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+	walk_right
+# 305 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	walk_up
-# 303 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+# 305 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	walk_up
-# 304 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+# 306 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	walk_right
-# 304 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+# 306 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	walk_right
-# 304 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+# 306 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	walk_right
-# 304 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+# 306 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	walk_right
-# 304 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+# 306 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	walk_right
-# 305 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+# 307 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	walk_down
-# 305 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+# 307 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	walk_down
-# 305 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+# 307 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	walk_down
-# 305 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
-	walk_down
-# 306 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
-	walk_left
-# 306 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
-	walk_left
-# 306 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
-	walk_left
-# 306 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
-	walk_left
-# 306 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
-	walk_left
-# 306 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
-	walk_left
-# 306 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
-	walk_left
-# 306 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
-	walk_left
-# 306 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
-	walk_left
-# 306 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
-	walk_left
-# 306 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
-	walk_left
-# 306 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
-	walk_left
 # 307 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	walk_down
 # 308 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	walk_left
+# 308 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+	walk_left
+# 308 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+	walk_left
+# 308 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+	walk_left
+# 308 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+	walk_left
+# 308 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+	walk_left
+# 308 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+	walk_left
+# 308 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+	walk_left
+# 308 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+	walk_left
+# 308 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+	walk_left
+# 308 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+	walk_left
+# 308 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+	walk_left
 # 309 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	walk_down
-# 309 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+# 310 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+	walk_left
+# 311 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+	walk_down
+# 311 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	walk_down
 	step_end
 
 SurfSchool_Text_Surfer1Intro::
-# 313 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+# 315 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	.string "You don't look tough enough to handle\n"
 	.string "the open water where pokemon attack at\l"
 	.string "any moment. Let me test your skill.$"
 
 SurfSchool_Text_Surfer1Lost::
-# 319 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+# 321 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	.string "You catch on fast.$"
 
 SurfSchool_Text_Surfer1Post::
-# 323 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+# 325 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	.string "While surfing the oceans a wild pokemon\n"
 	.string "could suddenly attack so you must\l"
 	.string "always be alert.$"
 
 SurfSchool_Text_Surfer2Intro::
-# 330 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+# 332 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	.string "So, you think you can tame the mighty\n"
 	.string "waves?$"
 
 SurfSchool_Text_Surfer2Lost::
-# 334 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+# 336 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	.string "You're stronger than you look.$"
 
 SurfSchool_Text_Surfer2Post::
-# 338 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+# 340 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	.string "While you're surfing be careful not to\n"
 	.string "wander into a deep sea current which\l"
 	.string "could whisk you away. There's no way of\l"
 	.string "stopping once you're caught up!$"
 
 SurfSchool_Text_Surfer3Intro::
-# 346 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+# 348 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	.string "It's time for me to test your aptitude.$"
 
 SurfSchool_Text_Surfer3Lost::
-# 350 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+# 352 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	.string "You've satisfied my examination.$"
 
 SurfSchool_Text_Surfer3Post::
-# 354 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+# 356 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	.string "Stay close to shore if you're not\n"
 	.string "strong enough to surf the ocean. The\l"
 	.string "shallow waters are home to much weaker\l"
@@ -616,17 +620,17 @@ SurfSchool_Text_Surfer3Post::
 	.string "the deep ocean.$"
 
 SurfSchool_Text_Surfer4Intro::
-# 362 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+# 364 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	.string "If you get past me you may face Misty\n"
 	.string "and demonstrate your worthiness to\l"
 	.string "surf.$"
 
 SurfSchool_Text_Surfer4Lost::
-# 367 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+# 369 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	.string "Impressive.$"
 
 SurfSchool_Text_Surfer4Post::
-# 371 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+# 373 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	.string "The ocean is divided into seven seas:\n"
 	.string "Mare Tranquillum, Mares Tropicum and\l"
 	.string "Subtropicum, Mare Internum, Mare\l"
@@ -650,12 +654,12 @@ SurfSchool_Text_Surfer4Post::
 	.string "seas.$"
 
 SurfSchool_Text_Leaf1::
-# 395 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+# 397 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	.string "Ok, let's do this, let's learn how to\n"
 	.string "surf.$"
 
 SurfSchool_Text_Misty1::
-# 399 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+# 401 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	.string "You've both demonstrated prerequisite\n"
 	.string "ability you need to learn to surf but\l"
 	.string "before I can give you your surfboards\l"
@@ -666,7 +670,7 @@ SurfSchool_Text_Misty1::
 	.string "defeat me and pass my Surfing School.$"
 
 SurfSchool_Text_Leaf2::
-# 410 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+# 412 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	.string "Here we go {PLAYER}, time to earn our\n"
 	.string "surfboards and demonstrate the power\l"
 	.string "of our love. We'll take down Misty\l"
@@ -676,24 +680,24 @@ SurfSchool_Text_Leaf2::
 	.string "three pokemon will you choose?$"
 
 SurfSchool_Text_Misty2::
-# 419 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+# 421 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	.string "Now I will test the strength of your\n"
 	.string "union and see if you're ready to surf\l"
 	.string "the seas.$"
 
 SurfSchool_Text_MistyLost::
-# 424 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+# 426 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	.string "Your strength as a couple's\n"
 	.string "unquestionable.$"
 
 SurfSchool_Text_Misty3::
-# 428 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+# 430 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	.string "Impressive, you have both\n"
 	.string "demonstrated your readiness to surf,\l"
 	.string "so please take these.$"
 
 SurfSchool_Text_Misty4::
-# 433 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+# 435 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	.string "With those surfboards you'll be able to\n"
 	.string "surf over the seven seas and explore\l"
 	.string "the surface of rivers, lakes, and indoor\l"
@@ -732,7 +736,7 @@ SurfSchool_Text_Misty4::
 	.string "safe.$"
 
 SurfSchool_Text_Leaf3::
-# 471 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+# 473 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	.string "I'm so excited {PLAYER} I can't\n"
 	.string "believe we finally have surfboards of\l"
 	.string "our own. I can't wait to go out and ride\l"
@@ -743,7 +747,7 @@ SurfSchool_Text_Leaf3::
 	.string "Mare Mortuorum.$"
 
 SurfSchool_Text_Misty5::
-# 481 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
+# 483 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	.string "Have fun surfing, but do not surf too\n"
 	.string "far. With great freedom comes great\l"
 	.string "chance peril, you must be cautions and\l"

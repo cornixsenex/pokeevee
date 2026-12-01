@@ -1887,7 +1887,7 @@ script Colchis_Script_SanctumJasonCheckMareep {
 		} else {
 			special (ChoosePartyMon)
 			//If nothing chosen then go back up top
-			if (var(VAR_0x8004) == PARTY_NOTHING_CHOSEN) {
+			if (var(VAR_0x8004) >= PARTY_SIZE) {
 				call (Colchis_Script_SanctumJasonCheckMareep)
 			//Else if something chose first
 			} else {

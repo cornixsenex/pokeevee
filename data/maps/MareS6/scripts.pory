@@ -412,7 +412,7 @@ script MareS6_Script_UlyssesShades {
 		closemessage
 		special (ChoosePartyMon)
 		//Nothing was selected
-		if (var(VAR_0x8004) == PARTY_NOTHING_CHOSEN) {
+		if (var(VAR_0x8004) >= PARTY_SIZE) {
 			load_field_pic (FIELD_PIC_ULYSSES, 190, 98)
 			msgbox (MareS6_Text_NoToSacrifice, MSGBOX_DEFAULT)
 			destroy_field_pic (FIELD_PIC_ULYSSES)

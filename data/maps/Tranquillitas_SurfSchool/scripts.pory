@@ -278,8 +278,10 @@ script SurfSchool_Script_LeafScene {
 
 script Common_Script_SelectPartyForMultiBattle {
     special (SavePlayerParty)
-    special (ChooseHalfPartyForBattle)
+	fadescreen (FADE_TO_BLACK)
+	choosepartyforbattle (3)
     if (var(VAR_RESULT) == 0) {
+		special (LoadPlayerParty)
         call (Common_Script_SelectPartyForMultiBattle)
     } else {
         return

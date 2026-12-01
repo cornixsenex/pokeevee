@@ -2374,8 +2374,8 @@ Colchis_Script_SanctumJasonCheckMareep::
 # 1888 "data/maps/Colchis/scripts.pory"
 	special ChoosePartyMon
 # 1890 "data/maps/Colchis/scripts.pory"
-	compare VAR_0x8004, PARTY_NOTHING_CHOSEN
-	goto_if_eq Colchis_Script_SanctumJasonCheckMareep_8
+	compare VAR_0x8004, PARTY_SIZE
+	goto_if_ge Colchis_Script_SanctumJasonCheckMareep_8
 # 1894 "data/maps/Colchis/scripts.pory"
 	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
 # 1896 "data/maps/Colchis/scripts.pory"

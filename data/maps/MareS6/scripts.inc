@@ -689,8 +689,8 @@ MareS6_Script_UlyssesShades_5:
 # 413 "data/maps/MareS6/scripts.pory"
 	special ChoosePartyMon
 # 415 "data/maps/MareS6/scripts.pory"
-	compare VAR_0x8004, PARTY_NOTHING_CHOSEN
-	goto_if_eq MareS6_Script_UlyssesShades_8
+	compare VAR_0x8004, PARTY_SIZE
+	goto_if_ge MareS6_Script_UlyssesShades_8
 # 425 "data/maps/MareS6/scripts.pory"
 	specialvar VAR_RESULT, CheckSelectedMonValidSacrifice
 # 427 "data/maps/MareS6/scripts.pory"

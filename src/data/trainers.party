@@ -14052,7 +14052,8 @@ Pic: Pokemon Breeder M
 Gender: Male
 Music: Male
 Double Battle: No
-AI: Basic Trainer
+Multi Party: Half
+AI: Check Bad Move
 
 Makuhita
 Level: 25
@@ -14085,7 +14086,8 @@ Pic: Pokemon Breeder F
 Gender: Female
 Music: Female
 Double Battle: No
-AI: Basic Trainer
+Multi Party: Half
+AI: Check Bad Move
 
 Poochyena
 Level: 25
