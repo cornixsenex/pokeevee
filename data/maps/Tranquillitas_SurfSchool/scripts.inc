@@ -25,7 +25,7 @@ Tranquillitas_SurfSchool_Script_ShowLeaf::
 
 SurfSchool_Script_TriggerSurfer1::
 # 19 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
-	lockall
+	lock
 # 20 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	setflag FLAG_SAFE_FOLLOWER_MOVEMENT
 # 21 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
@@ -55,7 +55,7 @@ SurfSchool_Script_TriggerSurfer1::
 # 33 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
 	clearflag FLAG_SAFE_FOLLOWER_MOVEMENT
 # 34 "data/maps/Tranquillitas_SurfSchool/scripts.pory"
-	releaseall
+	release
 	end
 
 

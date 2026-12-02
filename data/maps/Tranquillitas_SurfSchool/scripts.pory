@@ -16,7 +16,7 @@ script Tranquillitas_SurfSchool_Script_ShowLeaf {
 }
 
 script SurfSchool_Script_TriggerSurfer1 {
-    lockall
+	lock
 	setflag (FLAG_SAFE_FOLLOWER_MOVEMENT)
     setvar (VAR_SURFSCHOOL_STATE, 1)
     playbgm (MUS_RG_ENCOUNTER_GIRL, FALSE)
@@ -31,7 +31,7 @@ script SurfSchool_Script_TriggerSurfer1 {
     msgbox (SurfSchool_Text_Surfer1Post)
     closemessage
 	clearflag (FLAG_SAFE_FOLLOWER_MOVEMENT)
-    releaseall
+	release
     end
 }
 
