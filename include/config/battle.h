@@ -464,5 +464,8 @@
 #define B_POOL_RULES_USE_ITEM_EXCLUSIONS    FALSE    // Exclude items listed in poolItemClauseExclusions.
 #define B_POOL_RULE_MEGA_STONE_CLAUSE       FALSE    // Pick only 1 Pokémon with a Mega Stone.
 #define B_POOL_RULE_Z_CRYSTAL_CLAUSE        FALSE    // Pick only 1 Pokémon with a Z-Crystal.
+													 //
+// CORNIX CUSTOM 
+#define B_ABILITY_POPUP                     FALSE
 
 #endif // GUARD_CONFIG_BATTLE_H
