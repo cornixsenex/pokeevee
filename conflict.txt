@@ -22,6 +22,7 @@
 
 >Surf School crashing
 	>Issue is with trainerbattle_no_intro
+
 >obedience
 	>player
 	>partner

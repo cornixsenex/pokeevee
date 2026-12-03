@@ -808,6 +808,7 @@
 
 	@ Starts a trainer battle, skipping intro text. Takes a trainer and loss text
 	.macro trainerbattle_no_intro trainer:req, lose_text:req
+	@ This is such a bandaid / bad fix (LOCALID_NONE -> LOCALID_PLAYER)
 	trainerbattle LOCALID_PLAYER, \trainer, NULL, \lose_text, NULL, LOCALID_NONE, TRAINER_NONE, NULL, NULL, NULL, NULL, NULL, FALSE, TRUE, FALSE, FALSE, TRUE, FALSE, FALSE, TRUE
 	.endm
 
