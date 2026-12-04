@@ -21,12 +21,13 @@
 #CONFLICT (content): Merge conflict in src/overworld.c
 
 
->Invisible Kecleons
 >Name Rival
 >Name Leaf
 	>Battle name not working (?)
-		>opponent
 		>partner
+		>BattleStringExpandPlaceholders
+		>case B_TXT_PARTNER_NAME_WITH_CLASS?
+			
 >Philosophy
 >Rhetoric
 
