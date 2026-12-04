@@ -245,463 +245,463 @@ MareS9_Script_Aeneas::
 	applymovement LOCALID_CAMERA, MareS9_Movement_MoveCameraToFuneral
 # 208 "data/maps/MareS9/scripts.pory"
 	waitmovement 0
-# 210 "data/maps/MareS9/scripts.pory"
-	removeobject LOCALID_MARES9_ROMULUS
+# 209 "data/maps/MareS9/scripts.pory"
+	delay 50
 # 211 "data/maps/MareS9/scripts.pory"
-	removeobject LOCALID_MARES9_REMUS
-# 212 "data/maps/MareS9/scripts.pory"
-	setobjectxyperm LOCALID_MARES9_ROMULUS, 15, 40
-# 213 "data/maps/MareS9/scripts.pory"
-	setobjectxyperm LOCALID_MARES9_REMUS, 17, 40
-# 214 "data/maps/MareS9/scripts.pory"
-	setobjectmovementtype LOCALID_MARES9_ROMULUS, MOVEMENT_TYPE_FACE_UP
-# 215 "data/maps/MareS9/scripts.pory"
-	setobjectmovementtype LOCALID_MARES9_REMUS, MOVEMENT_TYPE_FACE_UP
-# 216 "data/maps/MareS9/scripts.pory"
-	addobject LOCALID_MARES9_ROMULUS
-# 217 "data/maps/MareS9/scripts.pory"
-	addobject LOCALID_MARES9_REMUS
-# 218 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_ASCANIUS, Common_Movement_FaceUp
-# 219 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 221 "data/maps/MareS9/scripts.pory"
-	load_field_pic FIELD_PIC_ELISSA, 190, 98
-# 222 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Text_Elissa_Funeral2
-# 223 "data/maps/MareS9/scripts.pory"
-	destroy_field_pic FIELD_PIC_ELISSA
-# 224 "data/maps/MareS9/scripts.pory"
-	closemessage
-# 226 "data/maps/MareS9/scripts.pory"
-	removeobject LOCALID_MARES9_ELISSA
-# 227 "data/maps/MareS9/scripts.pory"
-	setobjectxyperm LOCALID_MARES9_ELISSA, 34, 19
-# 228 "data/maps/MareS9/scripts.pory"
-	setobjectmovementtype LOCALID_MARES9_ELISSA, MOVEMENT_TYPE_FACE_UP
-# 229 "data/maps/MareS9/scripts.pory"
-	addobject LOCALID_MARES9_ELISSA
-# 231 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_ELISSA, Common_Movement_WalkUp
-# 232 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 233 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_ELISSA, Common_Movement_FaceDown
-# 234 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 235 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_ELISSA, Common_Movement_ExclamationMark
-# 236 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 238 "data/maps/MareS9/scripts.pory"
-	delay 40
-# 239 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_ELISSA, Movement_SetInvisible
-# 240 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 241 "data/maps/MareS9/scripts.pory"
-	playse SE_FALL
-# 242 "data/maps/MareS9/scripts.pory"
-	delay 60
-# 243 "data/maps/MareS9/scripts.pory"
-	playse SE_M_DIVE
-# 244 "data/maps/MareS9/scripts.pory"
-	delay 120
-# 246 "data/maps/MareS9/scripts.pory"
-	removeobject LOCALID_MARES9_ELISSA
-# 247 "data/maps/MareS9/scripts.pory"
-	setobjectxyperm LOCALID_MARES9_ELISSA, 0, 0
-# 248 "data/maps/MareS9/scripts.pory"
-	setobjectmovementtype LOCALID_MARES9_ELISSA, MOVEMENT_TYPE_INVISIBLE
-# 249 "data/maps/MareS9/scripts.pory"
-	addobject LOCALID_MARES9_ELISSA
-# 250 "data/maps/MareS9/scripts.pory"
-	fadenewbgm MUS_RG_FUCHSIA
-# 252 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_CAMERA, MareS9_Movement_ReturnCameraFromFuneral
-# 253 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 254 "data/maps/MareS9/scripts.pory"
-	special RemoveCameraObject
-# 256 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_AENEAS, Common_Movement_FaceDown
-# 257 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_FAUSTULUS, Common_Movement_FaceDown
-# 258 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
-# 259 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 261 "data/maps/MareS9/scripts.pory"
-	load_field_pic FIELD_PIC_AENEAS, 190, 98
-# 262 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Text_Aeneas_Funeral2
-# 263 "data/maps/MareS9/scripts.pory"
-	destroy_field_pic FIELD_PIC_AENEAS
-# 264 "data/maps/MareS9/scripts.pory"
-	closemessage
-# 266 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_BEROE, Common_Movement_ExclamationMark
-# 267 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 268 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_BEROE, Common_Movement_FaceRight
-# 269 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 271 "data/maps/MareS9/scripts.pory"
-	load_field_pic FIELD_PIC_BEROE, 190, 98
-# 272 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Text_Beroe_Funeral1
-# 273 "data/maps/MareS9/scripts.pory"
-	destroy_field_pic FIELD_PIC_BEROE
-# 275 "data/maps/MareS9/scripts.pory"
-	load_field_pic FIELD_PIC_AENEAS, 190, 98
-# 276 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Text_Aeneas_Funeral3
-# 278 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_AENEAS, Common_Movement_FaceRight
-# 279 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_FAUSTULUS, Common_Movement_FaceLeft
-# 280 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 281 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Text_Aeneas_Funeral4
-# 282 "data/maps/MareS9/scripts.pory"
-	destroy_field_pic FIELD_PIC_AENEAS
-# 284 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_FAUSTULUS, Common_Movement_ExclamationMark
-# 285 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 286 "data/maps/MareS9/scripts.pory"
-	load_field_pic FIELD_PIC_FAUSTULUS, 190, 98
-# 287 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Text_Faustulus_Funeral1
-# 288 "data/maps/MareS9/scripts.pory"
-	destroy_field_pic FIELD_PIC_FAUSTULUS
-# 289 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_AENEAS, Common_Movement_FaceDown
-# 290 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 292 "data/maps/MareS9/scripts.pory"
-	load_field_pic FIELD_PIC_AENEAS, 190, 98
-# 293 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Text_Aeneas_Funeral5
-# 294 "data/maps/MareS9/scripts.pory"
-	destroy_field_pic FIELD_PIC_AENEAS
-# 295 "data/maps/MareS9/scripts.pory"
-	closemessage
-# 297 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
-# 298 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_FAUSTULUS, Common_Movement_WalkDown
-# 299 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 300 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_FAUSTULUS, Common_Movement_FaceLeft
-# 301 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 303 "data/maps/MareS9/scripts.pory"
-	load_field_pic FIELD_PIC_FAUSTULUS, 190, 98
-# 304 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Text_Faustulus_Funeral2
-# 305 "data/maps/MareS9/scripts.pory"
-	destroy_field_pic FIELD_PIC_FAUSTULUS
-# 306 "data/maps/MareS9/scripts.pory"
-	closemessage
-# 308 "data/maps/MareS9/scripts.pory"
-	trainerbattle_no_intro TRAINER_FAUSTULUS, MareS9_Text_FaustulusLost
-# 310 "data/maps/MareS9/scripts.pory"
-	load_field_pic FIELD_PIC_FAUSTULUS, 190, 98
-# 311 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Text_Faustulus_Funeral3
-# 312 "data/maps/MareS9/scripts.pory"
-	destroy_field_pic FIELD_PIC_FAUSTULUS
-# 313 "data/maps/MareS9/scripts.pory"
-	closemessage
-# 315 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
-# 316 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_FAUSTULUS, Common_Movement_FaceUp
-# 317 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 319 "data/maps/MareS9/scripts.pory"
-	load_field_pic FIELD_PIC_AENEAS, 190, 98
-# 320 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Text_Aeneas_Funeral6
-# 321 "data/maps/MareS9/scripts.pory"
-	destroy_field_pic FIELD_PIC_AENEAS
-# 323 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_BEROE, Common_Movement_ExclamationMark
-# 324 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 325 "data/maps/MareS9/scripts.pory"
-	load_field_pic FIELD_PIC_BEROE, 190, 98
-# 326 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Script_Aeneas_Text_0
-# 328 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_AENEAS, Common_Movement_ExclamationMark
-# 329 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 331 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Text_Beroe_Funeral2
-# 332 "data/maps/MareS9/scripts.pory"
-	destroy_field_pic FIELD_PIC_BEROE
-# 334 "data/maps/MareS9/scripts.pory"
-	load_field_pic FIELD_PIC_AENEAS, 190, 98
-# 335 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Text_Aeneas_Funeral7
-# 336 "data/maps/MareS9/scripts.pory"
-	destroy_field_pic FIELD_PIC_AENEAS
-# 338 "data/maps/MareS9/scripts.pory"
-	load_field_pic FIELD_PIC_BEROE, 190, 98
-# 339 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Text_Beroe_Funeral3
-# 340 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_AENEAS, Common_Movement_ExclamationMark
-# 341 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 342 "data/maps/MareS9/scripts.pory"
-	destroy_field_pic FIELD_PIC_BEROE
-# 344 "data/maps/MareS9/scripts.pory"
-	load_field_pic FIELD_PIC_AENEAS, 190, 98
-# 345 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Text_Aeneas_Funeral8
-# 346 "data/maps/MareS9/scripts.pory"
-	destroy_field_pic FIELD_PIC_AENEAS
-# 347 "data/maps/MareS9/scripts.pory"
-	closemessage
-# 350 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_BEROE, Common_Movement_WalkUp
-# 351 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 352 "data/maps/MareS9/scripts.pory"
-	removeobject LOCALID_MARES9_BEROE
-# 353 "data/maps/MareS9/scripts.pory"
-	setobjectxyperm LOCALID_MARES9_BEROE, 0, 0
-# 354 "data/maps/MareS9/scripts.pory"
-	setobjectmovementtype LOCALID_MARES9_BEROE, MOVEMENT_TYPE_INVISIBLE
-# 355 "data/maps/MareS9/scripts.pory"
-	addobject LOCALID_MARES9_BEROE
-# 357 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_ROMULUS, Common_Movement_WalkUp
-# 358 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_ASCANIUS, Common_Movement_WalkLeft
-# 359 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_REMUS, Common_Movement_WalkLeft
-# 360 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 361 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_ROMULUS, Common_Movement_WalkUp
-# 362 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_ASCANIUS, Common_Movement_WalkUp
-# 363 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_REMUS, Common_Movement_WalkLeft
-# 364 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 365 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_ROMULUS, Common_Movement_WalkUp2
-# 366 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_ASCANIUS, Common_Movement_WalkUp2
-# 367 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_REMUS, Common_Movement_WalkUp2
-# 368 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 369 "data/maps/MareS9/scripts.pory"
 	removeobject LOCALID_MARES9_ROMULUS
-# 370 "data/maps/MareS9/scripts.pory"
-	setobjectxyperm LOCALID_MARES9_ROMULUS, 0, 0
-# 371 "data/maps/MareS9/scripts.pory"
-	setobjectmovementtype LOCALID_MARES9_ROMULUS, MOVEMENT_TYPE_INVISIBLE
-# 372 "data/maps/MareS9/scripts.pory"
-	addobject LOCALID_MARES9_ROMULUS
-# 373 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_ASCANIUS, Common_Movement_WalkUp
-# 374 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_REMUS, Common_Movement_WalkUp
-# 375 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 376 "data/maps/MareS9/scripts.pory"
-	removeobject LOCALID_MARES9_ASCANIUS
-# 377 "data/maps/MareS9/scripts.pory"
-	setobjectxyperm LOCALID_MARES9_ASCANIUS, 0, 0
-# 378 "data/maps/MareS9/scripts.pory"
-	setobjectmovementtype LOCALID_MARES9_ASCANIUS, MOVEMENT_TYPE_INVISIBLE
-# 379 "data/maps/MareS9/scripts.pory"
-	addobject LOCALID_MARES9_ASCANIUS
-# 380 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_REMUS, Common_Movement_WalkUp
-# 381 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 382 "data/maps/MareS9/scripts.pory"
+# 212 "data/maps/MareS9/scripts.pory"
 	removeobject LOCALID_MARES9_REMUS
-# 383 "data/maps/MareS9/scripts.pory"
-	setobjectxyperm LOCALID_MARES9_REMUS, 0, 0
-# 384 "data/maps/MareS9/scripts.pory"
-	setobjectmovementtype LOCALID_MARES9_REMUS, MOVEMENT_TYPE_INVISIBLE
-# 385 "data/maps/MareS9/scripts.pory"
+# 213 "data/maps/MareS9/scripts.pory"
+	setobjectxyperm LOCALID_MARES9_ROMULUS, 15, 40
+# 214 "data/maps/MareS9/scripts.pory"
+	setobjectxyperm LOCALID_MARES9_REMUS, 17, 40
+# 215 "data/maps/MareS9/scripts.pory"
+	setobjectmovementtype LOCALID_MARES9_ROMULUS, MOVEMENT_TYPE_FACE_UP
+# 216 "data/maps/MareS9/scripts.pory"
+	setobjectmovementtype LOCALID_MARES9_REMUS, MOVEMENT_TYPE_FACE_UP
+# 217 "data/maps/MareS9/scripts.pory"
+	addobject LOCALID_MARES9_ROMULUS
+# 218 "data/maps/MareS9/scripts.pory"
 	addobject LOCALID_MARES9_REMUS
-# 387 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_PLAYER, Common_Movement_WalkLeft
+# 220 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 222 "data/maps/MareS9/scripts.pory"
+	load_field_pic FIELD_PIC_ELISSA, 190, 98
+# 223 "data/maps/MareS9/scripts.pory"
+	msgbox MareS9_Text_Elissa_Funeral2
+# 224 "data/maps/MareS9/scripts.pory"
+	destroy_field_pic FIELD_PIC_ELISSA
+# 225 "data/maps/MareS9/scripts.pory"
+	closemessage
+# 227 "data/maps/MareS9/scripts.pory"
+	removeobject LOCALID_MARES9_ELISSA
+# 228 "data/maps/MareS9/scripts.pory"
+	setobjectxyperm LOCALID_MARES9_ELISSA, 34, 19
+# 229 "data/maps/MareS9/scripts.pory"
+	setobjectmovementtype LOCALID_MARES9_ELISSA, MOVEMENT_TYPE_FACE_UP
+# 230 "data/maps/MareS9/scripts.pory"
+	addobject LOCALID_MARES9_ELISSA
+# 232 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_ELISSA, Common_Movement_WalkUp
+# 233 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 234 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_ELISSA, Common_Movement_FaceDown
+# 235 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 236 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_ELISSA, Common_Movement_ExclamationMark
+# 237 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 239 "data/maps/MareS9/scripts.pory"
+	delay 40
+# 240 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_ELISSA, Movement_SetInvisible
+# 241 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 242 "data/maps/MareS9/scripts.pory"
+	playse SE_FALL
+# 243 "data/maps/MareS9/scripts.pory"
+	delay 60
+# 244 "data/maps/MareS9/scripts.pory"
+	playse SE_M_DIVE
+# 245 "data/maps/MareS9/scripts.pory"
+	delay 120
+# 247 "data/maps/MareS9/scripts.pory"
+	removeobject LOCALID_MARES9_ELISSA
+# 248 "data/maps/MareS9/scripts.pory"
+	setobjectxyperm LOCALID_MARES9_ELISSA, 0, 0
+# 249 "data/maps/MareS9/scripts.pory"
+	setobjectmovementtype LOCALID_MARES9_ELISSA, MOVEMENT_TYPE_INVISIBLE
+# 250 "data/maps/MareS9/scripts.pory"
+	addobject LOCALID_MARES9_ELISSA
+# 251 "data/maps/MareS9/scripts.pory"
+	fadenewbgm MUS_RG_FUCHSIA
+# 253 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_CAMERA, MareS9_Movement_ReturnCameraFromFuneral
+# 254 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 255 "data/maps/MareS9/scripts.pory"
+	special RemoveCameraObject
+# 257 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_AENEAS, Common_Movement_FaceDown
+# 258 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_FAUSTULUS, Common_Movement_FaceDown
+# 259 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+# 260 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 262 "data/maps/MareS9/scripts.pory"
+	load_field_pic FIELD_PIC_AENEAS, 190, 98
+# 263 "data/maps/MareS9/scripts.pory"
+	msgbox MareS9_Text_Aeneas_Funeral2
+# 264 "data/maps/MareS9/scripts.pory"
+	destroy_field_pic FIELD_PIC_AENEAS
+# 265 "data/maps/MareS9/scripts.pory"
+	closemessage
+# 267 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_BEROE, Common_Movement_ExclamationMark
+# 268 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 269 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_BEROE, Common_Movement_FaceRight
+# 270 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 272 "data/maps/MareS9/scripts.pory"
+	load_field_pic FIELD_PIC_BEROE, 190, 98
+# 273 "data/maps/MareS9/scripts.pory"
+	msgbox MareS9_Text_Beroe_Funeral1
+# 274 "data/maps/MareS9/scripts.pory"
+	destroy_field_pic FIELD_PIC_BEROE
+# 276 "data/maps/MareS9/scripts.pory"
+	load_field_pic FIELD_PIC_AENEAS, 190, 98
+# 277 "data/maps/MareS9/scripts.pory"
+	msgbox MareS9_Text_Aeneas_Funeral3
+# 279 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_AENEAS, Common_Movement_FaceRight
+# 280 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_FAUSTULUS, Common_Movement_FaceLeft
+# 281 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 282 "data/maps/MareS9/scripts.pory"
+	msgbox MareS9_Text_Aeneas_Funeral4
+# 283 "data/maps/MareS9/scripts.pory"
+	destroy_field_pic FIELD_PIC_AENEAS
+# 285 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_FAUSTULUS, Common_Movement_ExclamationMark
+# 286 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 287 "data/maps/MareS9/scripts.pory"
+	load_field_pic FIELD_PIC_FAUSTULUS, 190, 98
+# 288 "data/maps/MareS9/scripts.pory"
+	msgbox MareS9_Text_Faustulus_Funeral1
+# 289 "data/maps/MareS9/scripts.pory"
+	destroy_field_pic FIELD_PIC_FAUSTULUS
+# 290 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_AENEAS, Common_Movement_FaceDown
+# 291 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 293 "data/maps/MareS9/scripts.pory"
+	load_field_pic FIELD_PIC_AENEAS, 190, 98
+# 294 "data/maps/MareS9/scripts.pory"
+	msgbox MareS9_Text_Aeneas_Funeral5
+# 295 "data/maps/MareS9/scripts.pory"
+	destroy_field_pic FIELD_PIC_AENEAS
+# 296 "data/maps/MareS9/scripts.pory"
+	closemessage
+# 298 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
+# 299 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_FAUSTULUS, Common_Movement_WalkDown
+# 300 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 301 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_FAUSTULUS, Common_Movement_FaceLeft
+# 302 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 304 "data/maps/MareS9/scripts.pory"
+	load_field_pic FIELD_PIC_FAUSTULUS, 190, 98
+# 305 "data/maps/MareS9/scripts.pory"
+	msgbox MareS9_Text_Faustulus_Funeral2
+# 306 "data/maps/MareS9/scripts.pory"
+	destroy_field_pic FIELD_PIC_FAUSTULUS
+# 307 "data/maps/MareS9/scripts.pory"
+	closemessage
+# 309 "data/maps/MareS9/scripts.pory"
+	trainerbattle_no_intro TRAINER_FAUSTULUS, MareS9_Text_FaustulusLost
+# 311 "data/maps/MareS9/scripts.pory"
+	load_field_pic FIELD_PIC_FAUSTULUS, 190, 98
+# 312 "data/maps/MareS9/scripts.pory"
+	msgbox MareS9_Text_Faustulus_Funeral3
+# 313 "data/maps/MareS9/scripts.pory"
+	destroy_field_pic FIELD_PIC_FAUSTULUS
+# 314 "data/maps/MareS9/scripts.pory"
+	closemessage
+# 316 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+# 317 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_FAUSTULUS, Common_Movement_FaceUp
+# 318 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 320 "data/maps/MareS9/scripts.pory"
+	load_field_pic FIELD_PIC_AENEAS, 190, 98
+# 321 "data/maps/MareS9/scripts.pory"
+	msgbox MareS9_Text_Aeneas_Funeral6
+# 322 "data/maps/MareS9/scripts.pory"
+	destroy_field_pic FIELD_PIC_AENEAS
+# 324 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_BEROE, Common_Movement_ExclamationMark
+# 325 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 326 "data/maps/MareS9/scripts.pory"
+	load_field_pic FIELD_PIC_BEROE, 190, 98
+# 327 "data/maps/MareS9/scripts.pory"
+	msgbox MareS9_Script_Aeneas_Text_0
+# 329 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_AENEAS, Common_Movement_ExclamationMark
+# 330 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 332 "data/maps/MareS9/scripts.pory"
+	msgbox MareS9_Text_Beroe_Funeral2
+# 333 "data/maps/MareS9/scripts.pory"
+	destroy_field_pic FIELD_PIC_BEROE
+# 335 "data/maps/MareS9/scripts.pory"
+	load_field_pic FIELD_PIC_AENEAS, 190, 98
+# 336 "data/maps/MareS9/scripts.pory"
+	msgbox MareS9_Text_Aeneas_Funeral7
+# 337 "data/maps/MareS9/scripts.pory"
+	destroy_field_pic FIELD_PIC_AENEAS
+# 339 "data/maps/MareS9/scripts.pory"
+	load_field_pic FIELD_PIC_BEROE, 190, 98
+# 340 "data/maps/MareS9/scripts.pory"
+	msgbox MareS9_Text_Beroe_Funeral3
+# 341 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_AENEAS, Common_Movement_ExclamationMark
+# 342 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 343 "data/maps/MareS9/scripts.pory"
+	destroy_field_pic FIELD_PIC_BEROE
+# 345 "data/maps/MareS9/scripts.pory"
+	load_field_pic FIELD_PIC_AENEAS, 190, 98
+# 346 "data/maps/MareS9/scripts.pory"
+	msgbox MareS9_Text_Aeneas_Funeral8
+# 347 "data/maps/MareS9/scripts.pory"
+	destroy_field_pic FIELD_PIC_AENEAS
+# 348 "data/maps/MareS9/scripts.pory"
+	closemessage
+# 351 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_BEROE, Common_Movement_WalkUp
+# 352 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 353 "data/maps/MareS9/scripts.pory"
+	removeobject LOCALID_MARES9_BEROE
+# 354 "data/maps/MareS9/scripts.pory"
+	setobjectxyperm LOCALID_MARES9_BEROE, 0, 0
+# 355 "data/maps/MareS9/scripts.pory"
+	setobjectmovementtype LOCALID_MARES9_BEROE, MOVEMENT_TYPE_INVISIBLE
+# 356 "data/maps/MareS9/scripts.pory"
+	addobject LOCALID_MARES9_BEROE
+# 358 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_ROMULUS, Common_Movement_WalkUp
+# 359 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_ASCANIUS, Common_Movement_WalkLeft
+# 360 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_REMUS, Common_Movement_WalkLeft
+# 361 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 362 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_ROMULUS, Common_Movement_WalkUp
+# 363 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_ASCANIUS, Common_Movement_WalkUp
+# 364 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_REMUS, Common_Movement_WalkLeft
+# 365 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 366 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_ROMULUS, Common_Movement_WalkUp2
+# 367 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_ASCANIUS, Common_Movement_WalkUp2
+# 368 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_REMUS, Common_Movement_WalkUp2
+# 369 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 370 "data/maps/MareS9/scripts.pory"
+	removeobject LOCALID_MARES9_ROMULUS
+# 371 "data/maps/MareS9/scripts.pory"
+	setobjectxyperm LOCALID_MARES9_ROMULUS, 0, 0
+# 372 "data/maps/MareS9/scripts.pory"
+	setobjectmovementtype LOCALID_MARES9_ROMULUS, MOVEMENT_TYPE_INVISIBLE
+# 373 "data/maps/MareS9/scripts.pory"
+	addobject LOCALID_MARES9_ROMULUS
+# 374 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_ASCANIUS, Common_Movement_WalkUp
+# 375 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_REMUS, Common_Movement_WalkUp
+# 376 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 377 "data/maps/MareS9/scripts.pory"
+	removeobject LOCALID_MARES9_ASCANIUS
+# 378 "data/maps/MareS9/scripts.pory"
+	setobjectxyperm LOCALID_MARES9_ASCANIUS, 0, 0
+# 379 "data/maps/MareS9/scripts.pory"
+	setobjectmovementtype LOCALID_MARES9_ASCANIUS, MOVEMENT_TYPE_INVISIBLE
+# 380 "data/maps/MareS9/scripts.pory"
+	addobject LOCALID_MARES9_ASCANIUS
+# 381 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_REMUS, Common_Movement_WalkUp
+# 382 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 383 "data/maps/MareS9/scripts.pory"
+	removeobject LOCALID_MARES9_REMUS
+# 384 "data/maps/MareS9/scripts.pory"
+	setobjectxyperm LOCALID_MARES9_REMUS, 0, 0
+# 385 "data/maps/MareS9/scripts.pory"
+	setobjectmovementtype LOCALID_MARES9_REMUS, MOVEMENT_TYPE_INVISIBLE
+# 386 "data/maps/MareS9/scripts.pory"
+	addobject LOCALID_MARES9_REMUS
 # 388 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_WalkLeft
 # 389 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_PLAYER, Common_Movement_WalkUp
+	waitmovement 0
 # 390 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_WalkUp
 # 391 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 392 "data/maps/MareS9/scripts.pory"
 	hideobjectat LOCALID_PLAYER, MAP_MARE_S9
-# 393 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_FAUSTULUS, Common_Movement_WalkLeft2
 # 394 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
+	applymovement LOCALID_MARES9_FAUSTULUS, Common_Movement_WalkLeft2
 # 395 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_FAUSTULUS, Common_Movement_WalkUp
+	waitmovement 0
 # 396 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
+	applymovement LOCALID_MARES9_FAUSTULUS, Common_Movement_WalkUp
 # 397 "data/maps/MareS9/scripts.pory"
-	removeobject LOCALID_MARES9_FAUSTULUS
+	waitmovement 0
 # 398 "data/maps/MareS9/scripts.pory"
-	setobjectxyperm LOCALID_MARES9_FAUSTULUS, 0, 0
+	removeobject LOCALID_MARES9_FAUSTULUS
 # 399 "data/maps/MareS9/scripts.pory"
-	setobjectmovementtype LOCALID_MARES9_FAUSTULUS, MOVEMENT_TYPE_INVISIBLE
+	setobjectxyperm LOCALID_MARES9_FAUSTULUS, 0, 0
 # 400 "data/maps/MareS9/scripts.pory"
+	setobjectmovementtype LOCALID_MARES9_FAUSTULUS, MOVEMENT_TYPE_INVISIBLE
+# 401 "data/maps/MareS9/scripts.pory"
 	addobject LOCALID_MARES9_FAUSTULUS
-# 402 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_AENEAS, Common_Movement_WalkDown
 # 403 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
+	applymovement LOCALID_MARES9_AENEAS, Common_Movement_WalkDown
 # 404 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_AENEAS, Common_Movement_WalkLeft
+	waitmovement 0
 # 405 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
+	applymovement LOCALID_MARES9_AENEAS, Common_Movement_WalkLeft
 # 406 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_AENEAS, Common_Movement_WalkUp
+	waitmovement 0
 # 407 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
+	applymovement LOCALID_MARES9_AENEAS, Common_Movement_WalkUp
 # 408 "data/maps/MareS9/scripts.pory"
-	removeobject LOCALID_MARES9_AENEAS
+	waitmovement 0
 # 409 "data/maps/MareS9/scripts.pory"
-	setobjectxyperm LOCALID_MARES9_AENEAS, 0, 0
+	removeobject LOCALID_MARES9_AENEAS
 # 410 "data/maps/MareS9/scripts.pory"
-	setobjectmovementtype LOCALID_MARES9_AENEAS, MOVEMENT_TYPE_INVISIBLE
+	setobjectxyperm LOCALID_MARES9_AENEAS, 0, 0
 # 411 "data/maps/MareS9/scripts.pory"
+	setobjectmovementtype LOCALID_MARES9_AENEAS, MOVEMENT_TYPE_INVISIBLE
+# 412 "data/maps/MareS9/scripts.pory"
 	addobject LOCALID_MARES9_AENEAS
-# 413 "data/maps/MareS9/scripts.pory"
-	load_field_pic FIELD_PIC_AENEAS, 190, 98
 # 414 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Text_Aeneas_Funeral9
+	load_field_pic FIELD_PIC_AENEAS, 190, 98
 # 415 "data/maps/MareS9/scripts.pory"
-	destroy_field_pic FIELD_PIC_AENEAS
+	msgbox MareS9_Text_Aeneas_Funeral9
 # 416 "data/maps/MareS9/scripts.pory"
+	destroy_field_pic FIELD_PIC_AENEAS
+# 417 "data/maps/MareS9/scripts.pory"
 	closemessage
-# 418 "data/maps/MareS9/scripts.pory"
-	setflag FLAG_DONT_TRANSITION_MUSIC
 # 419 "data/maps/MareS9/scripts.pory"
+	setflag FLAG_DONT_TRANSITION_MUSIC
+# 420 "data/maps/MareS9/scripts.pory"
 	playbgm MUS_SAILING, FALSE
-# 421 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_PRISTIS, MareS9_Movement_Pristis1
 # 422 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_PLAYER, MareS9_Movement_Pristis1
+	applymovement LOCALID_MARES9_PRISTIS, MareS9_Movement_Pristis1
 # 423 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_PLAYER, MareS9_Movement_Pristis1
+# 424 "data/maps/MareS9/scripts.pory"
 	waitmovement 0
-# 425 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_PRISTIS, Common_Movement_ExclamationMark
 # 426 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 428 "data/maps/MareS9/scripts.pory"
-	load_field_pic FIELD_PIC_BEROE, 190, 98
-# 429 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Text_Beroe_Boat1
-# 430 "data/maps/MareS9/scripts.pory"
-	destroy_field_pic FIELD_PIC_BEROE
-# 432 "data/maps/MareS9/scripts.pory"
-	load_field_pic FIELD_PIC_AENEAS, 190, 98
-# 433 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Text_Aeneas_Boat1
-# 434 "data/maps/MareS9/scripts.pory"
-	destroy_field_pic FIELD_PIC_AENEAS
-# 435 "data/maps/MareS9/scripts.pory"
-	closemessage
-# 437 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_PRISTIS, MareS9_Movement_Pristis2
-# 438 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_PLAYER, MareS9_Movement_Pristis2
-# 439 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 440 "data/maps/MareS9/scripts.pory"
 	applymovement LOCALID_MARES9_PRISTIS, Common_Movement_ExclamationMark
+# 427 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 429 "data/maps/MareS9/scripts.pory"
+	load_field_pic FIELD_PIC_BEROE, 190, 98
+# 430 "data/maps/MareS9/scripts.pory"
+	msgbox MareS9_Text_Beroe_Boat1
+# 431 "data/maps/MareS9/scripts.pory"
+	destroy_field_pic FIELD_PIC_BEROE
+# 433 "data/maps/MareS9/scripts.pory"
+	load_field_pic FIELD_PIC_AENEAS, 190, 98
+# 434 "data/maps/MareS9/scripts.pory"
+	msgbox MareS9_Text_Aeneas_Boat1
+# 435 "data/maps/MareS9/scripts.pory"
+	destroy_field_pic FIELD_PIC_AENEAS
+# 436 "data/maps/MareS9/scripts.pory"
+	closemessage
+# 438 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_PRISTIS, MareS9_Movement_Pristis2
+# 439 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_PLAYER, MareS9_Movement_Pristis2
+# 440 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
 # 441 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_PRISTIS, Common_Movement_ExclamationMark
+# 442 "data/maps/MareS9/scripts.pory"
 	waitmovement 0
-# 443 "data/maps/MareS9/scripts.pory"
-	load_field_pic FIELD_PIC_BEROE, 190, 98
 # 444 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Text_Beroe_Boat2
+	load_field_pic FIELD_PIC_BEROE, 190, 98
 # 445 "data/maps/MareS9/scripts.pory"
+	msgbox MareS9_Text_Beroe_Boat2
+# 446 "data/maps/MareS9/scripts.pory"
 	destroy_field_pic FIELD_PIC_BEROE
-# 447 "data/maps/MareS9/scripts.pory"
-	load_field_pic FIELD_PIC_AENEAS, 190, 98
 # 448 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Text_Aeneas_Boat2
-# 449 "data/maps/MareS9/scripts.pory"
-	destroy_field_pic FIELD_PIC_AENEAS
-# 450 "data/maps/MareS9/scripts.pory"
-	load_field_pic FIELD_PIC_BEROE, 190, 98
-# 451 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Text_Beroe_Boat3
-# 452 "data/maps/MareS9/scripts.pory"
-	destroy_field_pic FIELD_PIC_BEROE
-# 453 "data/maps/MareS9/scripts.pory"
-	closemessage
-# 455 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_PRISTIS, MareS9_Movement_Pristis3
-# 456 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_PLAYER, MareS9_Movement_Pristis3
-# 457 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 458 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
-# 459 "data/maps/MareS9/scripts.pory"
-	playse SE_EFFECTIVE
-# 460 "data/maps/MareS9/scripts.pory"
-	setvar VAR_0x8004, 1
-# 461 "data/maps/MareS9/scripts.pory"
-	setvar VAR_0x8005, 1
-# 462 "data/maps/MareS9/scripts.pory"
-	setvar VAR_0x8006, 16
-# 463 "data/maps/MareS9/scripts.pory"
-	setvar VAR_0x8007, 3
-# 464 "data/maps/MareS9/scripts.pory"
-	special ShakeCamera
-# 465 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 467 "data/maps/MareS9/scripts.pory"
-	load_field_pic FIELD_PIC_BEROE, 190, 98
-# 468 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Script_Aeneas_Text_1
-# 469 "data/maps/MareS9/scripts.pory"
-	setvar VAR_0x8004, 1
-# 470 "data/maps/MareS9/scripts.pory"
-	setvar VAR_0x8005, 1
-# 471 "data/maps/MareS9/scripts.pory"
-	setvar VAR_0x8006, 41
-# 472 "data/maps/MareS9/scripts.pory"
-	setvar VAR_0x8007, 3
-# 473 "data/maps/MareS9/scripts.pory"
-	special ShakeCamera
-# 474 "data/maps/MareS9/scripts.pory"
-	playse SE_EFFECTIVE
-# 475 "data/maps/MareS9/scripts.pory"
-	destroy_field_pic FIELD_PIC_BEROE
-# 477 "data/maps/MareS9/scripts.pory"
 	load_field_pic FIELD_PIC_AENEAS, 190, 98
-# 478 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Text_Aeneas_Boat3
-# 479 "data/maps/MareS9/scripts.pory"
+# 449 "data/maps/MareS9/scripts.pory"
+	msgbox MareS9_Text_Aeneas_Boat2
+# 450 "data/maps/MareS9/scripts.pory"
 	destroy_field_pic FIELD_PIC_AENEAS
-# 480 "data/maps/MareS9/scripts.pory"
+# 451 "data/maps/MareS9/scripts.pory"
+	load_field_pic FIELD_PIC_BEROE, 190, 98
+# 452 "data/maps/MareS9/scripts.pory"
+	msgbox MareS9_Text_Beroe_Boat3
+# 453 "data/maps/MareS9/scripts.pory"
+	destroy_field_pic FIELD_PIC_BEROE
+# 454 "data/maps/MareS9/scripts.pory"
 	closemessage
-# 482 "data/maps/MareS9/scripts.pory"
-	call MareS8_Script_ArriveHesperia
+# 456 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_PRISTIS, MareS9_Movement_Pristis3
+# 457 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_PLAYER, MareS9_Movement_Pristis3
+# 458 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 459 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+# 460 "data/maps/MareS9/scripts.pory"
+	playse SE_EFFECTIVE
+# 461 "data/maps/MareS9/scripts.pory"
+	setvar VAR_0x8004, 1
+# 462 "data/maps/MareS9/scripts.pory"
+	setvar VAR_0x8005, 1
+# 463 "data/maps/MareS9/scripts.pory"
+	setvar VAR_0x8006, 16
+# 464 "data/maps/MareS9/scripts.pory"
+	setvar VAR_0x8007, 3
+# 465 "data/maps/MareS9/scripts.pory"
+	special ShakeCamera
+# 466 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 468 "data/maps/MareS9/scripts.pory"
+	load_field_pic FIELD_PIC_BEROE, 190, 98
+# 469 "data/maps/MareS9/scripts.pory"
+	msgbox MareS9_Script_Aeneas_Text_1
+# 470 "data/maps/MareS9/scripts.pory"
+	setvar VAR_0x8004, 1
+# 471 "data/maps/MareS9/scripts.pory"
+	setvar VAR_0x8005, 1
+# 472 "data/maps/MareS9/scripts.pory"
+	setvar VAR_0x8006, 41
+# 473 "data/maps/MareS9/scripts.pory"
+	setvar VAR_0x8007, 3
+# 474 "data/maps/MareS9/scripts.pory"
+	special ShakeCamera
+# 475 "data/maps/MareS9/scripts.pory"
+	playse SE_EFFECTIVE
+# 476 "data/maps/MareS9/scripts.pory"
+	destroy_field_pic FIELD_PIC_BEROE
+# 478 "data/maps/MareS9/scripts.pory"
+	load_field_pic FIELD_PIC_AENEAS, 190, 98
+# 479 "data/maps/MareS9/scripts.pory"
+	msgbox MareS9_Text_Aeneas_Boat3
+# 480 "data/maps/MareS9/scripts.pory"
+	destroy_field_pic FIELD_PIC_AENEAS
+# 481 "data/maps/MareS9/scripts.pory"
+	closemessage
 # 483 "data/maps/MareS9/scripts.pory"
+	call MareS8_Script_ArriveHesperia
+# 484 "data/maps/MareS9/scripts.pory"
 	releaseall
 	end
 
@@ -753,1666 +753,1666 @@ MareS9_Script_Aeneas_10:
 
 
 MareS9_Script_Ascanius::
-# 489 "data/maps/MareS9/scripts.pory"
-	load_field_pic FIELD_PIC_ASCANIUS, 190, 98
 # 490 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Text_Ascanius1
+	load_field_pic FIELD_PIC_ASCANIUS, 190, 98
 # 491 "data/maps/MareS9/scripts.pory"
-	faceplayer
+	msgbox MareS9_Text_Ascanius1
 # 492 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Text_Ascanius2
+	faceplayer
 # 493 "data/maps/MareS9/scripts.pory"
-	destroy_field_pic FIELD_PIC_ASCANIUS
+	msgbox MareS9_Text_Ascanius2
 # 494 "data/maps/MareS9/scripts.pory"
-	closemessage
+	destroy_field_pic FIELD_PIC_ASCANIUS
 # 495 "data/maps/MareS9/scripts.pory"
+	closemessage
+# 496 "data/maps/MareS9/scripts.pory"
 	call Common_Script_Unfaceplayer
 	end
 
 
 MareS9_Script_Romulus::
-# 500 "data/maps/MareS9/scripts.pory"
-	faceplayer
 # 501 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Text_Romulus
+	faceplayer
 # 502 "data/maps/MareS9/scripts.pory"
-	closemessage
+	msgbox MareS9_Text_Romulus
 # 503 "data/maps/MareS9/scripts.pory"
+	closemessage
+# 504 "data/maps/MareS9/scripts.pory"
 	call Common_Script_Unfaceplayer
 	end
 
 
 MareS9_Script_Remus::
-# 508 "data/maps/MareS9/scripts.pory"
-	faceplayer
 # 509 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Text_Remus
+	faceplayer
 # 510 "data/maps/MareS9/scripts.pory"
-	closemessage
+	msgbox MareS9_Text_Remus
 # 511 "data/maps/MareS9/scripts.pory"
+	closemessage
+# 512 "data/maps/MareS9/scripts.pory"
 	call Common_Script_Unfaceplayer
 	end
 
 
 MareS9_Script_Faustulus::
-# 516 "data/maps/MareS9/scripts.pory"
-	faceplayer
 # 517 "data/maps/MareS9/scripts.pory"
-	load_field_pic FIELD_PIC_FAUSTULUS, 190, 98
+	faceplayer
 # 518 "data/maps/MareS9/scripts.pory"
+	load_field_pic FIELD_PIC_FAUSTULUS, 190, 98
+# 519 "data/maps/MareS9/scripts.pory"
 	compare VAR_AENEID_STATE, 0
 	goto_if_eq MareS9_Script_Faustulus_2
-# 520 "data/maps/MareS9/scripts.pory"
+# 521 "data/maps/MareS9/scripts.pory"
 	compare VAR_AENEID_STATE, 1
 	goto_if_eq MareS9_Script_Faustulus_3
-# 523 "data/maps/MareS9/scripts.pory"
+# 524 "data/maps/MareS9/scripts.pory"
 	msgbox MareS9_Text_Faustulus3
 MareS9_Script_Faustulus_1:
-# 525 "data/maps/MareS9/scripts.pory"
-	destroy_field_pic FIELD_PIC_FAUSTULUS
 # 526 "data/maps/MareS9/scripts.pory"
-	closemessage
+	destroy_field_pic FIELD_PIC_FAUSTULUS
 # 527 "data/maps/MareS9/scripts.pory"
+	closemessage
+# 528 "data/maps/MareS9/scripts.pory"
 	call Common_Script_Unfaceplayer
 	end
 
 MareS9_Script_Faustulus_2:
-# 519 "data/maps/MareS9/scripts.pory"
+# 520 "data/maps/MareS9/scripts.pory"
 	msgbox MareS9_Text_Faustulus1
 	goto MareS9_Script_Faustulus_1
 
 MareS9_Script_Faustulus_3:
-# 521 "data/maps/MareS9/scripts.pory"
+# 522 "data/maps/MareS9/scripts.pory"
 	msgbox MareS9_Text_Faustulus2
 	goto MareS9_Script_Faustulus_1
 
 
 MareS9_Script_Beroe::
-# 532 "data/maps/MareS9/scripts.pory"
-	faceplayer
 # 533 "data/maps/MareS9/scripts.pory"
+	faceplayer
+# 534 "data/maps/MareS9/scripts.pory"
 	compare VAR_AENEID_STATE, 0
 	goto_if_eq MareS9_Script_Beroe_2
-# 535 "data/maps/MareS9/scripts.pory"
+# 536 "data/maps/MareS9/scripts.pory"
 	compare VAR_AENEID_STATE, 1
 	goto_if_eq MareS9_Script_Beroe_3
-# 538 "data/maps/MareS9/scripts.pory"
+# 539 "data/maps/MareS9/scripts.pory"
 	msgbox MareS9_Text_Beroe3
 MareS9_Script_Beroe_1:
-# 540 "data/maps/MareS9/scripts.pory"
-	closemessage
 # 541 "data/maps/MareS9/scripts.pory"
+	closemessage
+# 542 "data/maps/MareS9/scripts.pory"
 	call Common_Script_Unfaceplayer
 	end
 
 MareS9_Script_Beroe_2:
-# 534 "data/maps/MareS9/scripts.pory"
+# 535 "data/maps/MareS9/scripts.pory"
 	msgbox MareS9_Text_Beroe1
 	goto MareS9_Script_Beroe_1
 
 MareS9_Script_Beroe_3:
-# 536 "data/maps/MareS9/scripts.pory"
+# 537 "data/maps/MareS9/scripts.pory"
 	msgbox MareS9_Text_Beroe2
 	goto MareS9_Script_Beroe_1
 
 
 MareS9_Script_Tyrian1::
-# 546 "data/maps/MareS9/scripts.pory"
+# 547 "data/maps/MareS9/scripts.pory"
 	faceplayer
-# 548 "data/maps/MareS9/scripts.pory"
+# 549 "data/maps/MareS9/scripts.pory"
 	compare VAR_AENEID_STATE, 0
 	goto_if_eq MareS9_Script_Tyrian1_1
-# 555 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Text_TyrianFixer1
 # 556 "data/maps/MareS9/scripts.pory"
-	closemessage
+	msgbox MareS9_Text_TyrianFixer1
 # 557 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_TYRIAN1, Common_Movement_FaceUp
+	closemessage
 # 558 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
+	applymovement LOCALID_MARES9_TYRIAN1, Common_Movement_FaceUp
 # 559 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 560 "data/maps/MareS9/scripts.pory"
 	setobjectmovementtype LOCALID_MARES9_TYRIAN1, MOVEMENT_TYPE_WALK_IN_PLACE_UP
 	return
 
 MareS9_Script_Tyrian1_1:
-# 549 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Text_TyrianTowerBlock
 # 550 "data/maps/MareS9/scripts.pory"
-	closemessage
+	msgbox MareS9_Text_TyrianTowerBlock
 # 551 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_TYRIAN1, Common_Movement_FaceDown
+	closemessage
 # 552 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_TYRIAN1, Common_Movement_FaceDown
+# 553 "data/maps/MareS9/scripts.pory"
 	waitmovement 0
 	return
 
 
 MareS9_Script_Tyrian2::
-# 564 "data/maps/MareS9/scripts.pory"
-	faceplayer
 # 565 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Text_TyrianFixer2
+	faceplayer
 # 566 "data/maps/MareS9/scripts.pory"
-	closemessage
+	msgbox MareS9_Text_TyrianFixer2
 # 567 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_TYRIAN2, Common_Movement_FaceLeft
+	closemessage
 # 568 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
+	applymovement LOCALID_MARES9_TYRIAN2, Common_Movement_FaceLeft
 # 569 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 570 "data/maps/MareS9/scripts.pory"
 	setobjectmovementtype LOCALID_MARES9_TYRIAN2, MOVEMENT_TYPE_WALK_IN_PLACE_LEFT
 	return
 
 
 MareS9_Script_DidoScene::
-# 574 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Script_Aeneas_DidoSceneStart
 # 575 "data/maps/MareS9/scripts.pory"
-	destroy_field_pic FIELD_PIC_AENEAS
+	msgbox MareS9_Script_Aeneas_DidoSceneStart
 # 576 "data/maps/MareS9/scripts.pory"
+	destroy_field_pic FIELD_PIC_AENEAS
+# 577 "data/maps/MareS9/scripts.pory"
 	closemessage
-# 578 "data/maps/MareS9/scripts.pory"
-	specialvar VAR_RESULT, GetPlayerFacingDirection
 # 579 "data/maps/MareS9/scripts.pory"
-	switch VAR_RESULT
+	specialvar VAR_RESULT, GetPlayerFacingDirection
 # 580 "data/maps/MareS9/scripts.pory"
+	switch VAR_RESULT
+# 581 "data/maps/MareS9/scripts.pory"
 	case DIR_NORTH, MareS9_Script_DidoScene_3
-# 588 "data/maps/MareS9/scripts.pory"
+# 589 "data/maps/MareS9/scripts.pory"
 	case DIR_SOUTH, MareS9_Script_DidoScene_4
-# 598 "data/maps/MareS9/scripts.pory"
+# 599 "data/maps/MareS9/scripts.pory"
 	case DIR_WEST, MareS9_Script_DidoScene_5
-# 606 "data/maps/MareS9/scripts.pory"
+# 607 "data/maps/MareS9/scripts.pory"
 	case DIR_EAST, MareS9_Script_DidoScene_6
-# 614 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Script_DidoScene_Text_0
 # 615 "data/maps/MareS9/scripts.pory"
+	msgbox MareS9_Script_DidoScene_Text_0
+# 616 "data/maps/MareS9/scripts.pory"
 	closemessage
 	end
 
 MareS9_Script_DidoScene_1:
-# 619 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_AENEAS, MareS9_Movement_BeginDidoScene
 # 620 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_PLAYER, MareS9_Movement_BeginDidoScene
+	applymovement LOCALID_MARES9_AENEAS, MareS9_Movement_BeginDidoScene
 # 621 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_PLAYER, MareS9_Movement_BeginDidoScene
+# 622 "data/maps/MareS9/scripts.pory"
 	waitmovement 0
-# 623 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_AENEAS, Common_Movement_FaceLeft
 # 624 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
+	applymovement LOCALID_MARES9_AENEAS, Common_Movement_FaceLeft
 # 625 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
+# 626 "data/maps/MareS9/scripts.pory"
 	waitmovement 0
-# 627 "data/maps/MareS9/scripts.pory"
-	load_field_pic FIELD_PIC_AENEAS, 190, 98
 # 628 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Text_Aeneas_EnterTown
+	load_field_pic FIELD_PIC_AENEAS, 190, 98
 # 629 "data/maps/MareS9/scripts.pory"
+	msgbox MareS9_Text_Aeneas_EnterTown
+# 630 "data/maps/MareS9/scripts.pory"
 	destroy_field_pic FIELD_PIC_AENEAS
-# 631 "data/maps/MareS9/scripts.pory"
-	load_field_pic FIELD_PIC_TYRIAN, 190, 98
 # 632 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Text_MakeWay
+	load_field_pic FIELD_PIC_TYRIAN, 190, 98
 # 633 "data/maps/MareS9/scripts.pory"
-	destroy_field_pic FIELD_PIC_TYRIAN
+	msgbox MareS9_Text_MakeWay
 # 634 "data/maps/MareS9/scripts.pory"
+	destroy_field_pic FIELD_PIC_TYRIAN
+# 635 "data/maps/MareS9/scripts.pory"
 	closemessage
-# 636 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_AENEAS, Common_Movement_ExclamationMark
 # 637 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+	applymovement LOCALID_MARES9_AENEAS, Common_Movement_ExclamationMark
 # 638 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
 # 639 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_AENEAS, Common_Movement_FaceDown
+	waitmovement 0
 # 640 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_PLAYER, Common_Movement_FaceDown
+	applymovement LOCALID_MARES9_AENEAS, Common_Movement_FaceDown
 # 641 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_PLAYER, Common_Movement_FaceDown
+# 642 "data/maps/MareS9/scripts.pory"
 	waitmovement 0
-# 643 "data/maps/MareS9/scripts.pory"
-	removeobject LOCALID_MARES9_ELISSA
 # 644 "data/maps/MareS9/scripts.pory"
-	removeobject LOCALID_MARES9_TYRIAN1
-# 645 "data/maps/MareS9/scripts.pory"
-	removeobject LOCALID_MARES9_TYRIAN2
-# 646 "data/maps/MareS9/scripts.pory"
-	removeobject LOCALID_MARES9_TYRIAN3
-# 647 "data/maps/MareS9/scripts.pory"
-	removeobject LOCALID_MARES9_TYRIAN4
-# 648 "data/maps/MareS9/scripts.pory"
-	setobjectxyperm LOCALID_MARES9_ELISSA, 22, 55
-# 649 "data/maps/MareS9/scripts.pory"
-	setobjectxyperm LOCALID_MARES9_TYRIAN3, 21, 56
-# 650 "data/maps/MareS9/scripts.pory"
-	setobjectxyperm LOCALID_MARES9_TYRIAN4, 23, 56
-# 651 "data/maps/MareS9/scripts.pory"
-	setobjectxyperm LOCALID_MARES9_TYRIAN1, 23, 54
-# 652 "data/maps/MareS9/scripts.pory"
-	setobjectxyperm LOCALID_MARES9_TYRIAN2, 21, 54
-# 653 "data/maps/MareS9/scripts.pory"
-	setobjectmovementtype LOCALID_MARES9_ELISSA, MOVEMENT_TYPE_FACE_DOWN
-# 654 "data/maps/MareS9/scripts.pory"
-	setobjectmovementtype LOCALID_MARES9_TYRIAN1, MOVEMENT_TYPE_FACE_DOWN
-# 655 "data/maps/MareS9/scripts.pory"
-	setobjectmovementtype LOCALID_MARES9_TYRIAN2, MOVEMENT_TYPE_FACE_DOWN
-# 656 "data/maps/MareS9/scripts.pory"
-	setobjectmovementtype LOCALID_MARES9_TYRIAN3, MOVEMENT_TYPE_FACE_DOWN
-# 657 "data/maps/MareS9/scripts.pory"
-	setobjectmovementtype LOCALID_MARES9_TYRIAN4, MOVEMENT_TYPE_FACE_DOWN
-# 658 "data/maps/MareS9/scripts.pory"
-	addobject LOCALID_MARES9_ELISSA
-# 659 "data/maps/MareS9/scripts.pory"
-	addobject LOCALID_MARES9_TYRIAN1
-# 660 "data/maps/MareS9/scripts.pory"
-	addobject LOCALID_MARES9_TYRIAN2
-# 661 "data/maps/MareS9/scripts.pory"
-	addobject LOCALID_MARES9_TYRIAN3
-# 662 "data/maps/MareS9/scripts.pory"
-	addobject LOCALID_MARES9_TYRIAN4
-# 664 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_ELISSA, Common_Movement_WalkUp6
-# 665 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_TYRIAN1, Common_Movement_WalkUp6
-# 666 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_TYRIAN2, Common_Movement_WalkUp6
-# 667 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_TYRIAN3, Common_Movement_WalkUp6
-# 668 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_TYRIAN4, Common_Movement_WalkUp6
-# 669 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 671 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_ELISSA, Common_Movement_ExclamationMark
-# 672 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 674 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_ELISSA, Common_Movement_WalkRight4
-# 675 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_TYRIAN3, Common_Movement_WalkRight4
-# 676 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_TYRIAN4, Common_Movement_WalkRight4
-# 677 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 678 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_ELISSA, Common_Movement_FaceUp
-# 679 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_TYRIAN3, Common_Movement_FaceUp
-# 680 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_TYRIAN4, Common_Movement_FaceUp
-# 681 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 683 "data/maps/MareS9/scripts.pory"
-	load_field_pic FIELD_PIC_ELISSA, 190, 98
-# 684 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Text_Elissa1
-# 685 "data/maps/MareS9/scripts.pory"
-	destroy_field_pic FIELD_PIC_ELISSA
-# 687 "data/maps/MareS9/scripts.pory"
-	load_field_pic FIELD_PIC_AENEAS, 190, 98
-# 688 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Text_AeneasToElissa
-# 689 "data/maps/MareS9/scripts.pory"
-	destroy_field_pic FIELD_PIC_AENEAS
-# 691 "data/maps/MareS9/scripts.pory"
-	load_field_pic FIELD_PIC_ELISSA, 190, 98
-# 692 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Text_Elissa2
-# 693 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_ELISSA, Common_Movement_FaceLeft
-# 694 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 696 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Text_Elissa3
-# 697 "data/maps/MareS9/scripts.pory"
-	destroy_field_pic FIELD_PIC_ELISSA
-# 698 "data/maps/MareS9/scripts.pory"
-	closemessage
-# 700 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_TYRIAN1, Common_Movement_WalkUp2
-# 701 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_TYRIAN2, Common_Movement_WalkUp2
-# 702 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 703 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_TYRIAN2, Common_Movement_WalkRight
-# 704 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 705 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_TYRIAN1, Common_Movement_WalkRight3
-# 706 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_TYRIAN2, Common_Movement_WalkRight3
-# 707 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 708 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_TYRIAN1, Common_Movement_WalkUp4
-# 709 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_TYRIAN2, Common_Movement_WalkUp4
-# 710 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 712 "data/maps/MareS9/scripts.pory"
-	removeobject LOCALID_MARES9_TYRIAN1
-# 713 "data/maps/MareS9/scripts.pory"
-	removeobject LOCALID_MARES9_TYRIAN2
-# 714 "data/maps/MareS9/scripts.pory"
-	call MareS9_Script_ShowTyriansFixingPristis
-# 715 "data/maps/MareS9/scripts.pory"
-	addobject LOCALID_MARES9_TYRIAN1
-# 716 "data/maps/MareS9/scripts.pory"
-	addobject LOCALID_MARES9_TYRIAN2
-# 718 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_ELISSA, Common_Movement_FaceUp
-# 719 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 720 "data/maps/MareS9/scripts.pory"
-	load_field_pic FIELD_PIC_ELISSA, 190, 98
-# 721 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Text_Elissa4
-# 722 "data/maps/MareS9/scripts.pory"
-	destroy_field_pic FIELD_PIC_ELISSA
-# 723 "data/maps/MareS9/scripts.pory"
-	load_field_pic FIELD_PIC_AENEAS, 190, 98
-# 724 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Text_Aeneas_GoWithElissa
-# 725 "data/maps/MareS9/scripts.pory"
-	destroy_field_pic FIELD_PIC_AENEAS
-# 726 "data/maps/MareS9/scripts.pory"
-	load_field_pic FIELD_PIC_ELISSA, 190, 98
-# 727 "data/maps/MareS9/scripts.pory"
-	msgbox MareS9_Text_Elissa5
-# 728 "data/maps/MareS9/scripts.pory"
-	destroy_field_pic FIELD_PIC_ELISSA
-# 729 "data/maps/MareS9/scripts.pory"
-	closemessage
-# 731 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_AENEAS, Common_Movement_WalkRight
-# 732 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_ELISSA, Common_Movement_WalkRight
-# 733 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_TYRIAN3, Common_Movement_WalkRight
-# 734 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_TYRIAN4, Common_Movement_WalkRight
-# 735 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 736 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_AENEAS, Common_Movement_WalkUp2
-# 737 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_ELISSA, Common_Movement_WalkUp2
-# 738 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_TYRIAN3, Common_Movement_WalkUp3
-# 739 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_TYRIAN4, Common_Movement_WalkUp3
-# 740 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 741 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_AENEAS, Common_Movement_WalkRight7
-# 742 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_ELISSA, Common_Movement_WalkRight7
-# 743 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_TYRIAN3, Common_Movement_WalkRight7
-# 744 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_TYRIAN4, Common_Movement_WalkRight7
-# 745 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 747 "data/maps/MareS9/scripts.pory"
-	removeobject LOCALID_MARES9_AENEAS
-# 748 "data/maps/MareS9/scripts.pory"
 	removeobject LOCALID_MARES9_ELISSA
-# 749 "data/maps/MareS9/scripts.pory"
+# 645 "data/maps/MareS9/scripts.pory"
+	removeobject LOCALID_MARES9_TYRIAN1
+# 646 "data/maps/MareS9/scripts.pory"
+	removeobject LOCALID_MARES9_TYRIAN2
+# 647 "data/maps/MareS9/scripts.pory"
 	removeobject LOCALID_MARES9_TYRIAN3
-# 750 "data/maps/MareS9/scripts.pory"
+# 648 "data/maps/MareS9/scripts.pory"
 	removeobject LOCALID_MARES9_TYRIAN4
+# 649 "data/maps/MareS9/scripts.pory"
+	setobjectxyperm LOCALID_MARES9_ELISSA, 22, 55
+# 650 "data/maps/MareS9/scripts.pory"
+	setobjectxyperm LOCALID_MARES9_TYRIAN3, 21, 56
+# 651 "data/maps/MareS9/scripts.pory"
+	setobjectxyperm LOCALID_MARES9_TYRIAN4, 23, 56
+# 652 "data/maps/MareS9/scripts.pory"
+	setobjectxyperm LOCALID_MARES9_TYRIAN1, 23, 54
+# 653 "data/maps/MareS9/scripts.pory"
+	setobjectxyperm LOCALID_MARES9_TYRIAN2, 21, 54
+# 654 "data/maps/MareS9/scripts.pory"
+	setobjectmovementtype LOCALID_MARES9_ELISSA, MOVEMENT_TYPE_FACE_DOWN
+# 655 "data/maps/MareS9/scripts.pory"
+	setobjectmovementtype LOCALID_MARES9_TYRIAN1, MOVEMENT_TYPE_FACE_DOWN
+# 656 "data/maps/MareS9/scripts.pory"
+	setobjectmovementtype LOCALID_MARES9_TYRIAN2, MOVEMENT_TYPE_FACE_DOWN
+# 657 "data/maps/MareS9/scripts.pory"
+	setobjectmovementtype LOCALID_MARES9_TYRIAN3, MOVEMENT_TYPE_FACE_DOWN
+# 658 "data/maps/MareS9/scripts.pory"
+	setobjectmovementtype LOCALID_MARES9_TYRIAN4, MOVEMENT_TYPE_FACE_DOWN
+# 659 "data/maps/MareS9/scripts.pory"
+	addobject LOCALID_MARES9_ELISSA
+# 660 "data/maps/MareS9/scripts.pory"
+	addobject LOCALID_MARES9_TYRIAN1
+# 661 "data/maps/MareS9/scripts.pory"
+	addobject LOCALID_MARES9_TYRIAN2
+# 662 "data/maps/MareS9/scripts.pory"
+	addobject LOCALID_MARES9_TYRIAN3
+# 663 "data/maps/MareS9/scripts.pory"
+	addobject LOCALID_MARES9_TYRIAN4
+# 665 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_ELISSA, Common_Movement_WalkUp6
+# 666 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_TYRIAN1, Common_Movement_WalkUp6
+# 667 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_TYRIAN2, Common_Movement_WalkUp6
+# 668 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_TYRIAN3, Common_Movement_WalkUp6
+# 669 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_TYRIAN4, Common_Movement_WalkUp6
+# 670 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 672 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_ELISSA, Common_Movement_ExclamationMark
+# 673 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 675 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_ELISSA, Common_Movement_WalkRight4
+# 676 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_TYRIAN3, Common_Movement_WalkRight4
+# 677 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_TYRIAN4, Common_Movement_WalkRight4
+# 678 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 679 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_ELISSA, Common_Movement_FaceUp
+# 680 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_TYRIAN3, Common_Movement_FaceUp
+# 681 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_TYRIAN4, Common_Movement_FaceUp
+# 682 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 684 "data/maps/MareS9/scripts.pory"
+	load_field_pic FIELD_PIC_ELISSA, 190, 98
+# 685 "data/maps/MareS9/scripts.pory"
+	msgbox MareS9_Text_Elissa1
+# 686 "data/maps/MareS9/scripts.pory"
+	destroy_field_pic FIELD_PIC_ELISSA
+# 688 "data/maps/MareS9/scripts.pory"
+	load_field_pic FIELD_PIC_AENEAS, 190, 98
+# 689 "data/maps/MareS9/scripts.pory"
+	msgbox MareS9_Text_AeneasToElissa
+# 690 "data/maps/MareS9/scripts.pory"
+	destroy_field_pic FIELD_PIC_AENEAS
+# 692 "data/maps/MareS9/scripts.pory"
+	load_field_pic FIELD_PIC_ELISSA, 190, 98
+# 693 "data/maps/MareS9/scripts.pory"
+	msgbox MareS9_Text_Elissa2
+# 694 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_ELISSA, Common_Movement_FaceLeft
+# 695 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 697 "data/maps/MareS9/scripts.pory"
+	msgbox MareS9_Text_Elissa3
+# 698 "data/maps/MareS9/scripts.pory"
+	destroy_field_pic FIELD_PIC_ELISSA
+# 699 "data/maps/MareS9/scripts.pory"
+	closemessage
+# 701 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_TYRIAN1, Common_Movement_WalkUp2
+# 702 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_TYRIAN2, Common_Movement_WalkUp2
+# 703 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 704 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_TYRIAN2, Common_Movement_WalkRight
+# 705 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 706 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_TYRIAN1, Common_Movement_WalkRight3
+# 707 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_TYRIAN2, Common_Movement_WalkRight3
+# 708 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 709 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_TYRIAN1, Common_Movement_WalkUp4
+# 710 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_TYRIAN2, Common_Movement_WalkUp4
+# 711 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 713 "data/maps/MareS9/scripts.pory"
+	removeobject LOCALID_MARES9_TYRIAN1
+# 714 "data/maps/MareS9/scripts.pory"
+	removeobject LOCALID_MARES9_TYRIAN2
+# 715 "data/maps/MareS9/scripts.pory"
+	call MareS9_Script_ShowTyriansFixingPristis
+# 716 "data/maps/MareS9/scripts.pory"
+	addobject LOCALID_MARES9_TYRIAN1
+# 717 "data/maps/MareS9/scripts.pory"
+	addobject LOCALID_MARES9_TYRIAN2
+# 719 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_ELISSA, Common_Movement_FaceUp
+# 720 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 721 "data/maps/MareS9/scripts.pory"
+	load_field_pic FIELD_PIC_ELISSA, 190, 98
+# 722 "data/maps/MareS9/scripts.pory"
+	msgbox MareS9_Text_Elissa4
+# 723 "data/maps/MareS9/scripts.pory"
+	destroy_field_pic FIELD_PIC_ELISSA
+# 724 "data/maps/MareS9/scripts.pory"
+	load_field_pic FIELD_PIC_AENEAS, 190, 98
+# 725 "data/maps/MareS9/scripts.pory"
+	msgbox MareS9_Text_Aeneas_GoWithElissa
+# 726 "data/maps/MareS9/scripts.pory"
+	destroy_field_pic FIELD_PIC_AENEAS
+# 727 "data/maps/MareS9/scripts.pory"
+	load_field_pic FIELD_PIC_ELISSA, 190, 98
+# 728 "data/maps/MareS9/scripts.pory"
+	msgbox MareS9_Text_Elissa5
+# 729 "data/maps/MareS9/scripts.pory"
+	destroy_field_pic FIELD_PIC_ELISSA
+# 730 "data/maps/MareS9/scripts.pory"
+	closemessage
+# 732 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_AENEAS, Common_Movement_WalkRight
+# 733 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_ELISSA, Common_Movement_WalkRight
+# 734 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_TYRIAN3, Common_Movement_WalkRight
+# 735 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_TYRIAN4, Common_Movement_WalkRight
+# 736 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 737 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_AENEAS, Common_Movement_WalkUp2
+# 738 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_ELISSA, Common_Movement_WalkUp2
+# 739 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_TYRIAN3, Common_Movement_WalkUp3
+# 740 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_TYRIAN4, Common_Movement_WalkUp3
+# 741 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 742 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_AENEAS, Common_Movement_WalkRight7
+# 743 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_ELISSA, Common_Movement_WalkRight7
+# 744 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_TYRIAN3, Common_Movement_WalkRight7
+# 745 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_TYRIAN4, Common_Movement_WalkRight7
+# 746 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 748 "data/maps/MareS9/scripts.pory"
+	removeobject LOCALID_MARES9_AENEAS
+# 749 "data/maps/MareS9/scripts.pory"
+	removeobject LOCALID_MARES9_ELISSA
+# 750 "data/maps/MareS9/scripts.pory"
+	removeobject LOCALID_MARES9_TYRIAN3
 # 751 "data/maps/MareS9/scripts.pory"
-	setobjectxyperm LOCALID_MARES9_AENEAS, 0, 0
+	removeobject LOCALID_MARES9_TYRIAN4
 # 752 "data/maps/MareS9/scripts.pory"
-	setobjectmovementtype LOCALID_MARES9_AENEAS, MOVEMENT_TYPE_INVISIBLE
+	setobjectxyperm LOCALID_MARES9_AENEAS, 0, 0
 # 753 "data/maps/MareS9/scripts.pory"
-	setobjectxyperm LOCALID_MARES9_ELISSA, 0, 0
+	setobjectmovementtype LOCALID_MARES9_AENEAS, MOVEMENT_TYPE_INVISIBLE
 # 754 "data/maps/MareS9/scripts.pory"
-	setobjectmovementtype LOCALID_MARES9_ELISSA, MOVEMENT_TYPE_INVISIBLE
+	setobjectxyperm LOCALID_MARES9_ELISSA, 0, 0
 # 755 "data/maps/MareS9/scripts.pory"
-	setobjectxyperm LOCALID_MARES9_TYRIAN3, 0, 0
+	setobjectmovementtype LOCALID_MARES9_ELISSA, MOVEMENT_TYPE_INVISIBLE
 # 756 "data/maps/MareS9/scripts.pory"
-	setobjectmovementtype LOCALID_MARES9_TYRIAN3, MOVEMENT_TYPE_INVISIBLE
+	setobjectxyperm LOCALID_MARES9_TYRIAN3, 0, 0
 # 757 "data/maps/MareS9/scripts.pory"
-	setobjectxyperm LOCALID_MARES9_TYRIAN4, 0, 0
+	setobjectmovementtype LOCALID_MARES9_TYRIAN3, MOVEMENT_TYPE_INVISIBLE
 # 758 "data/maps/MareS9/scripts.pory"
+	setobjectxyperm LOCALID_MARES9_TYRIAN4, 0, 0
+# 759 "data/maps/MareS9/scripts.pory"
 	setobjectmovementtype LOCALID_MARES9_TYRIAN4, MOVEMENT_TYPE_INVISIBLE
-# 760 "data/maps/MareS9/scripts.pory"
-	setvar VAR_AENEID_STATE, 1
 # 761 "data/maps/MareS9/scripts.pory"
+	setvar VAR_AENEID_STATE, 1
+# 762 "data/maps/MareS9/scripts.pory"
 	release
 	end
 
 MareS9_Script_DidoScene_3:
-# 581 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_AENEAS, Common_Movement_WalkRight
 # 582 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 583 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_AENEAS, Common_Movement_WalkDown
-# 584 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 585 "data/maps/MareS9/scripts.pory"
 	applymovement LOCALID_MARES9_AENEAS, Common_Movement_WalkRight
+# 583 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
+# 584 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_MARES9_AENEAS, Common_Movement_WalkDown
+# 585 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
 # 586 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_PLAYER, Common_Movement_WalkRight
+	applymovement LOCALID_MARES9_AENEAS, Common_Movement_WalkRight
 # 587 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_PLAYER, Common_Movement_WalkRight
+# 588 "data/maps/MareS9/scripts.pory"
 	waitmovement 0
 	goto MareS9_Script_DidoScene_1
 
 MareS9_Script_DidoScene_4:
-# 589 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_AENEAS, Common_Movement_WalkDown
 # 590 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_PLAYER, Common_Movement_WalkDown
+	applymovement LOCALID_MARES9_AENEAS, Common_Movement_WalkDown
 # 591 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
-# 592 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_AENEAS, Common_Movement_WalkRight
-# 593 "data/maps/MareS9/scripts.pory"
 	applymovement LOCALID_PLAYER, Common_Movement_WalkDown
-# 594 "data/maps/MareS9/scripts.pory"
+# 592 "data/maps/MareS9/scripts.pory"
 	waitmovement 0
-# 595 "data/maps/MareS9/scripts.pory"
+# 593 "data/maps/MareS9/scripts.pory"
 	applymovement LOCALID_MARES9_AENEAS, Common_Movement_WalkRight
+# 594 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_PLAYER, Common_Movement_WalkDown
+# 595 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
 # 596 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_PLAYER, Common_Movement_WalkRight
+	applymovement LOCALID_MARES9_AENEAS, Common_Movement_WalkRight
 # 597 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_PLAYER, Common_Movement_WalkRight
+# 598 "data/maps/MareS9/scripts.pory"
 	waitmovement 0
 	goto MareS9_Script_DidoScene_1
 
 MareS9_Script_DidoScene_5:
-# 599 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_AENEAS, Common_Movement_WalkDown
 # 600 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
+	applymovement LOCALID_MARES9_AENEAS, Common_Movement_WalkDown
 # 601 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_AENEAS, Common_Movement_WalkRight
-# 602 "data/maps/MareS9/scripts.pory"
 	waitmovement 0
-# 603 "data/maps/MareS9/scripts.pory"
+# 602 "data/maps/MareS9/scripts.pory"
 	applymovement LOCALID_MARES9_AENEAS, Common_Movement_WalkRight
+# 603 "data/maps/MareS9/scripts.pory"
+	waitmovement 0
 # 604 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_PLAYER, Common_Movement_WalkDown
+	applymovement LOCALID_MARES9_AENEAS, Common_Movement_WalkRight
 # 605 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_PLAYER, Common_Movement_WalkDown
+# 606 "data/maps/MareS9/scripts.pory"
 	waitmovement 0
 	goto MareS9_Script_DidoScene_1
 
 MareS9_Script_DidoScene_6:
-# 607 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_AENEAS, Common_Movement_WalkDown
 # 608 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_PLAYER, Common_Movement_WalkDown
+	applymovement LOCALID_MARES9_AENEAS, Common_Movement_WalkDown
 # 609 "data/maps/MareS9/scripts.pory"
-	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_WalkDown
 # 610 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_MARES9_AENEAS, Common_Movement_WalkRight2
+	waitmovement 0
 # 611 "data/maps/MareS9/scripts.pory"
-	applymovement LOCALID_PLAYER, Common_Movement_WalkRight2
+	applymovement LOCALID_MARES9_AENEAS, Common_Movement_WalkRight2
 # 612 "data/maps/MareS9/scripts.pory"
+	applymovement LOCALID_PLAYER, Common_Movement_WalkRight2
+# 613 "data/maps/MareS9/scripts.pory"
 	waitmovement 0
 	goto MareS9_Script_DidoScene_1
 
 
-# 765 "data/maps/MareS9/scripts.pory"
+# 766 "data/maps/MareS9/scripts.pory"
 MareS9_Movement_BeginDidoScene:
-# 766 "data/maps/MareS9/scripts.pory"
-	walk_right
-# 766 "data/maps/MareS9/scripts.pory"
-	walk_right
-# 766 "data/maps/MareS9/scripts.pory"
-	walk_right
-# 766 "data/maps/MareS9/scripts.pory"
-	walk_right
-# 766 "data/maps/MareS9/scripts.pory"
+# 767 "data/maps/MareS9/scripts.pory"
 	walk_right
 # 767 "data/maps/MareS9/scripts.pory"
-	walk_down
+	walk_right
 # 767 "data/maps/MareS9/scripts.pory"
-	walk_down
+	walk_right
 # 767 "data/maps/MareS9/scripts.pory"
-	walk_down
+	walk_right
 # 767 "data/maps/MareS9/scripts.pory"
+	walk_right
+# 768 "data/maps/MareS9/scripts.pory"
 	walk_down
-# 767 "data/maps/MareS9/scripts.pory"
+# 768 "data/maps/MareS9/scripts.pory"
 	walk_down
-# 767 "data/maps/MareS9/scripts.pory"
+# 768 "data/maps/MareS9/scripts.pory"
 	walk_down
-# 767 "data/maps/MareS9/scripts.pory"
+# 768 "data/maps/MareS9/scripts.pory"
 	walk_down
-# 767 "data/maps/MareS9/scripts.pory"
+# 768 "data/maps/MareS9/scripts.pory"
 	walk_down
-# 767 "data/maps/MareS9/scripts.pory"
+# 768 "data/maps/MareS9/scripts.pory"
 	walk_down
-# 767 "data/maps/MareS9/scripts.pory"
+# 768 "data/maps/MareS9/scripts.pory"
 	walk_down
-# 767 "data/maps/MareS9/scripts.pory"
+# 768 "data/maps/MareS9/scripts.pory"
+	walk_down
+# 768 "data/maps/MareS9/scripts.pory"
+	walk_down
+# 768 "data/maps/MareS9/scripts.pory"
+	walk_down
+# 768 "data/maps/MareS9/scripts.pory"
 	walk_down
 	step_end
 
-# 770 "data/maps/MareS9/scripts.pory"
+# 771 "data/maps/MareS9/scripts.pory"
 MareS9_Movement_MoveCameraToFuneral:
-# 771 "data/maps/MareS9/scripts.pory"
-	walk_right
-# 771 "data/maps/MareS9/scripts.pory"
-	walk_right
-# 771 "data/maps/MareS9/scripts.pory"
-	walk_right
-# 771 "data/maps/MareS9/scripts.pory"
-	walk_right
-# 771 "data/maps/MareS9/scripts.pory"
-	walk_right
-# 771 "data/maps/MareS9/scripts.pory"
-	walk_right
-# 771 "data/maps/MareS9/scripts.pory"
-	walk_right
-# 771 "data/maps/MareS9/scripts.pory"
-	walk_right
-# 771 "data/maps/MareS9/scripts.pory"
-	walk_right
-# 771 "data/maps/MareS9/scripts.pory"
-	walk_right
-# 771 "data/maps/MareS9/scripts.pory"
-	walk_right
-# 771 "data/maps/MareS9/scripts.pory"
-	walk_right
-# 771 "data/maps/MareS9/scripts.pory"
-	walk_right
-# 771 "data/maps/MareS9/scripts.pory"
-	walk_right
-# 771 "data/maps/MareS9/scripts.pory"
-	walk_right
-# 771 "data/maps/MareS9/scripts.pory"
-	walk_right
-# 771 "data/maps/MareS9/scripts.pory"
-	walk_right
-# 771 "data/maps/MareS9/scripts.pory"
+# 772 "data/maps/MareS9/scripts.pory"
 	walk_right
 # 772 "data/maps/MareS9/scripts.pory"
+	walk_right
+# 772 "data/maps/MareS9/scripts.pory"
+	walk_right
+# 772 "data/maps/MareS9/scripts.pory"
+	walk_right
+# 772 "data/maps/MareS9/scripts.pory"
+	walk_right
+# 772 "data/maps/MareS9/scripts.pory"
+	walk_right
+# 772 "data/maps/MareS9/scripts.pory"
+	walk_right
+# 772 "data/maps/MareS9/scripts.pory"
+	walk_right
+# 772 "data/maps/MareS9/scripts.pory"
+	walk_right
+# 772 "data/maps/MareS9/scripts.pory"
+	walk_right
+# 772 "data/maps/MareS9/scripts.pory"
+	walk_right
+# 772 "data/maps/MareS9/scripts.pory"
+	walk_right
+# 772 "data/maps/MareS9/scripts.pory"
+	walk_right
+# 772 "data/maps/MareS9/scripts.pory"
+	walk_right
+# 772 "data/maps/MareS9/scripts.pory"
+	walk_right
+# 772 "data/maps/MareS9/scripts.pory"
+	walk_right
+# 772 "data/maps/MareS9/scripts.pory"
+	walk_right
+# 772 "data/maps/MareS9/scripts.pory"
+	walk_right
+# 773 "data/maps/MareS9/scripts.pory"
 	walk_up
-# 772 "data/maps/MareS9/scripts.pory"
+# 773 "data/maps/MareS9/scripts.pory"
 	walk_up
-# 772 "data/maps/MareS9/scripts.pory"
+# 773 "data/maps/MareS9/scripts.pory"
 	walk_up
-# 772 "data/maps/MareS9/scripts.pory"
+# 773 "data/maps/MareS9/scripts.pory"
 	walk_up
-# 772 "data/maps/MareS9/scripts.pory"
+# 773 "data/maps/MareS9/scripts.pory"
 	walk_up
-# 772 "data/maps/MareS9/scripts.pory"
+# 773 "data/maps/MareS9/scripts.pory"
 	walk_up
-# 772 "data/maps/MareS9/scripts.pory"
+# 773 "data/maps/MareS9/scripts.pory"
 	walk_up
-# 772 "data/maps/MareS9/scripts.pory"
+# 773 "data/maps/MareS9/scripts.pory"
 	walk_up
-# 772 "data/maps/MareS9/scripts.pory"
+# 773 "data/maps/MareS9/scripts.pory"
 	walk_up
-# 772 "data/maps/MareS9/scripts.pory"
+# 773 "data/maps/MareS9/scripts.pory"
 	walk_up
-# 772 "data/maps/MareS9/scripts.pory"
+# 773 "data/maps/MareS9/scripts.pory"
 	walk_up
-# 772 "data/maps/MareS9/scripts.pory"
+# 773 "data/maps/MareS9/scripts.pory"
 	walk_up
-# 772 "data/maps/MareS9/scripts.pory"
+# 773 "data/maps/MareS9/scripts.pory"
 	walk_up
-# 772 "data/maps/MareS9/scripts.pory"
+# 773 "data/maps/MareS9/scripts.pory"
 	walk_up
-# 772 "data/maps/MareS9/scripts.pory"
+# 773 "data/maps/MareS9/scripts.pory"
 	walk_up
-# 772 "data/maps/MareS9/scripts.pory"
+# 773 "data/maps/MareS9/scripts.pory"
 	walk_up
 	step_end
 
-# 775 "data/maps/MareS9/scripts.pory"
+# 776 "data/maps/MareS9/scripts.pory"
 MareS9_Movement_ReturnCameraFromFuneral:
-# 776 "data/maps/MareS9/scripts.pory"
-	walk_left
-# 776 "data/maps/MareS9/scripts.pory"
-	walk_left
-# 776 "data/maps/MareS9/scripts.pory"
-	walk_left
-# 776 "data/maps/MareS9/scripts.pory"
-	walk_left
-# 776 "data/maps/MareS9/scripts.pory"
-	walk_left
-# 776 "data/maps/MareS9/scripts.pory"
-	walk_left
-# 776 "data/maps/MareS9/scripts.pory"
-	walk_left
-# 776 "data/maps/MareS9/scripts.pory"
-	walk_left
-# 776 "data/maps/MareS9/scripts.pory"
-	walk_left
-# 776 "data/maps/MareS9/scripts.pory"
-	walk_left
-# 776 "data/maps/MareS9/scripts.pory"
-	walk_left
-# 776 "data/maps/MareS9/scripts.pory"
-	walk_left
-# 776 "data/maps/MareS9/scripts.pory"
-	walk_left
-# 776 "data/maps/MareS9/scripts.pory"
-	walk_left
-# 776 "data/maps/MareS9/scripts.pory"
-	walk_left
-# 776 "data/maps/MareS9/scripts.pory"
-	walk_left
-# 776 "data/maps/MareS9/scripts.pory"
-	walk_left
-# 776 "data/maps/MareS9/scripts.pory"
+# 777 "data/maps/MareS9/scripts.pory"
 	walk_left
 # 777 "data/maps/MareS9/scripts.pory"
+	walk_left
+# 777 "data/maps/MareS9/scripts.pory"
+	walk_left
+# 777 "data/maps/MareS9/scripts.pory"
+	walk_left
+# 777 "data/maps/MareS9/scripts.pory"
+	walk_left
+# 777 "data/maps/MareS9/scripts.pory"
+	walk_left
+# 777 "data/maps/MareS9/scripts.pory"
+	walk_left
+# 777 "data/maps/MareS9/scripts.pory"
+	walk_left
+# 777 "data/maps/MareS9/scripts.pory"
+	walk_left
+# 777 "data/maps/MareS9/scripts.pory"
+	walk_left
+# 777 "data/maps/MareS9/scripts.pory"
+	walk_left
+# 777 "data/maps/MareS9/scripts.pory"
+	walk_left
+# 777 "data/maps/MareS9/scripts.pory"
+	walk_left
+# 777 "data/maps/MareS9/scripts.pory"
+	walk_left
+# 777 "data/maps/MareS9/scripts.pory"
+	walk_left
+# 777 "data/maps/MareS9/scripts.pory"
+	walk_left
+# 777 "data/maps/MareS9/scripts.pory"
+	walk_left
+# 777 "data/maps/MareS9/scripts.pory"
+	walk_left
+# 778 "data/maps/MareS9/scripts.pory"
 	walk_down
-# 777 "data/maps/MareS9/scripts.pory"
+# 778 "data/maps/MareS9/scripts.pory"
 	walk_down
-# 777 "data/maps/MareS9/scripts.pory"
+# 778 "data/maps/MareS9/scripts.pory"
 	walk_down
-# 777 "data/maps/MareS9/scripts.pory"
+# 778 "data/maps/MareS9/scripts.pory"
 	walk_down
-# 777 "data/maps/MareS9/scripts.pory"
+# 778 "data/maps/MareS9/scripts.pory"
 	walk_down
-# 777 "data/maps/MareS9/scripts.pory"
+# 778 "data/maps/MareS9/scripts.pory"
 	walk_down
-# 777 "data/maps/MareS9/scripts.pory"
+# 778 "data/maps/MareS9/scripts.pory"
 	walk_down
-# 777 "data/maps/MareS9/scripts.pory"
+# 778 "data/maps/MareS9/scripts.pory"
 	walk_down
-# 777 "data/maps/MareS9/scripts.pory"
+# 778 "data/maps/MareS9/scripts.pory"
 	walk_down
-# 777 "data/maps/MareS9/scripts.pory"
+# 778 "data/maps/MareS9/scripts.pory"
 	walk_down
-# 777 "data/maps/MareS9/scripts.pory"
+# 778 "data/maps/MareS9/scripts.pory"
 	walk_down
-# 777 "data/maps/MareS9/scripts.pory"
+# 778 "data/maps/MareS9/scripts.pory"
 	walk_down
-# 777 "data/maps/MareS9/scripts.pory"
+# 778 "data/maps/MareS9/scripts.pory"
 	walk_down
-# 777 "data/maps/MareS9/scripts.pory"
+# 778 "data/maps/MareS9/scripts.pory"
 	walk_down
-# 777 "data/maps/MareS9/scripts.pory"
+# 778 "data/maps/MareS9/scripts.pory"
 	walk_down
-# 777 "data/maps/MareS9/scripts.pory"
+# 778 "data/maps/MareS9/scripts.pory"
 	walk_down
 	step_end
 
-# 780 "data/maps/MareS9/scripts.pory"
+# 781 "data/maps/MareS9/scripts.pory"
 MareS9_Movement_Pristis1:
-# 781 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 781 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 781 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 781 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 781 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 781 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 781 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 781 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 781 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 781 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 781 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 781 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 781 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 781 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 781 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 781 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 781 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 781 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 781 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 781 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 781 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 781 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 781 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 781 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 781 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 781 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 781 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 781 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 781 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 781 "data/maps/MareS9/scripts.pory"
+# 782 "data/maps/MareS9/scripts.pory"
 	walk_faster_up
 # 782 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 782 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 782 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 782 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 782 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 782 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 782 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 782 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 782 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 782 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 782 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 782 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 782 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 782 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 782 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 782 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 782 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 782 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 782 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 782 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 782 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 782 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 782 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 782 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 782 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
-# 783 "data/maps/MareS9/scripts.pory"
+	walk_faster_up
+# 782 "data/maps/MareS9/scripts.pory"
+	walk_faster_up
+# 782 "data/maps/MareS9/scripts.pory"
+	walk_faster_up
+# 782 "data/maps/MareS9/scripts.pory"
+	walk_faster_up
+# 782 "data/maps/MareS9/scripts.pory"
 	walk_faster_up
 # 783 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_right
 # 783 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_right
 # 783 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_right
 # 783 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_right
 # 783 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_right
 # 783 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_right
 # 783 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_right
 # 783 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_right
 # 783 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 783 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 783 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 783 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 783 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 783 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 783 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 783 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 783 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 783 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 783 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 783 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 783 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 783 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 783 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 783 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 783 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 784 "data/maps/MareS9/scripts.pory"
 	walk_faster_up
 # 784 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_up
 # 784 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_up
 # 784 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_up
 # 784 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_up
 # 784 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_up
 # 784 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_up
 # 784 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_up
 # 784 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_up
 # 784 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
-# 784 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
-# 784 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
-# 784 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
-# 784 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
-# 784 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
-# 784 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
-# 784 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
-# 784 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
-# 784 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
-# 784 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
-# 784 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
-# 784 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
-# 784 "data/maps/MareS9/scripts.pory"
+	walk_faster_up
+# 785 "data/maps/MareS9/scripts.pory"
 	walk_faster_left
 # 785 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_left
 # 785 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_left
 # 785 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_left
 # 785 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_left
 # 785 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_left
 # 785 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_left
 # 785 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_left
 # 785 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_left
 # 785 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_left
 # 785 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_left
 # 785 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_left
 # 785 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_left
 # 785 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_left
 # 785 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_left
 # 785 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_left
 # 785 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_left
 # 785 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_left
 # 785 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
-# 786 "data/maps/MareS9/scripts.pory"
+	walk_faster_left
+# 785 "data/maps/MareS9/scripts.pory"
+	walk_faster_left
+# 785 "data/maps/MareS9/scripts.pory"
+	walk_faster_left
+# 785 "data/maps/MareS9/scripts.pory"
 	walk_faster_left
 # 786 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_down
 # 786 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_down
 # 786 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_down
 # 786 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_down
 # 786 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_down
 # 786 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
-# 787 "data/maps/MareS9/scripts.pory"
+	walk_faster_down
+# 786 "data/maps/MareS9/scripts.pory"
+	walk_faster_down
+# 786 "data/maps/MareS9/scripts.pory"
+	walk_faster_down
+# 786 "data/maps/MareS9/scripts.pory"
+	walk_faster_down
+# 786 "data/maps/MareS9/scripts.pory"
+	walk_faster_down
+# 786 "data/maps/MareS9/scripts.pory"
+	walk_faster_down
+# 786 "data/maps/MareS9/scripts.pory"
+	walk_faster_down
+# 786 "data/maps/MareS9/scripts.pory"
+	walk_faster_down
+# 786 "data/maps/MareS9/scripts.pory"
+	walk_faster_down
+# 786 "data/maps/MareS9/scripts.pory"
+	walk_faster_down
+# 786 "data/maps/MareS9/scripts.pory"
+	walk_faster_down
+# 786 "data/maps/MareS9/scripts.pory"
+	walk_faster_down
+# 786 "data/maps/MareS9/scripts.pory"
 	walk_faster_down
 # 787 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_left
 # 787 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_left
 # 787 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
-# 788 "data/maps/MareS9/scripts.pory"
+	walk_faster_left
+# 787 "data/maps/MareS9/scripts.pory"
+	walk_faster_left
+# 787 "data/maps/MareS9/scripts.pory"
+	walk_faster_left
+# 787 "data/maps/MareS9/scripts.pory"
+	walk_faster_left
+# 787 "data/maps/MareS9/scripts.pory"
 	walk_faster_left
 # 788 "data/maps/MareS9/scripts.pory"
+	walk_faster_down
+# 788 "data/maps/MareS9/scripts.pory"
+	walk_faster_down
+# 788 "data/maps/MareS9/scripts.pory"
+	walk_faster_down
+# 788 "data/maps/MareS9/scripts.pory"
+	walk_faster_down
+# 789 "data/maps/MareS9/scripts.pory"
 	walk_faster_left
 # 789 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
-# 789 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
-# 789 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
-# 789 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
-# 789 "data/maps/MareS9/scripts.pory"
+	walk_faster_left
+# 790 "data/maps/MareS9/scripts.pory"
 	walk_faster_down
 # 790 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 790 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
-# 791 "data/maps/MareS9/scripts.pory"
+	walk_faster_down
+# 790 "data/maps/MareS9/scripts.pory"
+	walk_faster_down
+# 790 "data/maps/MareS9/scripts.pory"
 	walk_faster_down
 # 791 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_right
 # 791 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 792 "data/maps/MareS9/scripts.pory"
 	walk_faster_down
 # 792 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 792 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
-# 792 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
-# 792 "data/maps/MareS9/scripts.pory"
+	walk_faster_down
+# 793 "data/maps/MareS9/scripts.pory"
 	walk_faster_right
 # 793 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 793 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 793 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 794 "data/maps/MareS9/scripts.pory"
 	walk_faster_down
 	step_end
 
-# 796 "data/maps/MareS9/scripts.pory"
+# 797 "data/maps/MareS9/scripts.pory"
 MareS9_Movement_Pristis2:
-# 797 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 797 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 797 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 797 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 797 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 797 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 797 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 797 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 797 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 797 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 797 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 797 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 797 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 797 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 797 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 797 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 797 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 797 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 797 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 797 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 797 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 797 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 797 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 797 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 797 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 797 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 797 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 797 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 797 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 797 "data/maps/MareS9/scripts.pory"
+# 798 "data/maps/MareS9/scripts.pory"
 	walk_faster_up
 # 798 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 798 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 798 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 798 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 798 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 798 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 798 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 798 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 798 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 798 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 798 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 798 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 798 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 798 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 798 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 798 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 798 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 798 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 798 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 798 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 798 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 798 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 798 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 798 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 798 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
-# 799 "data/maps/MareS9/scripts.pory"
+	walk_faster_up
+# 798 "data/maps/MareS9/scripts.pory"
+	walk_faster_up
+# 798 "data/maps/MareS9/scripts.pory"
+	walk_faster_up
+# 798 "data/maps/MareS9/scripts.pory"
+	walk_faster_up
+# 798 "data/maps/MareS9/scripts.pory"
 	walk_faster_up
 # 799 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_right
 # 799 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_right
 # 799 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_right
 # 799 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_right
 # 799 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_right
 # 799 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_right
 # 799 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_right
 # 799 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_right
 # 799 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 799 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 799 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 799 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 799 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 799 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 799 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 799 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 799 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 799 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 799 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 799 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 799 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 799 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 799 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 799 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 799 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 800 "data/maps/MareS9/scripts.pory"
 	walk_faster_up
 # 800 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_up
 # 800 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_up
 # 800 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_up
 # 800 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_up
 # 800 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_up
 # 800 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_up
 # 800 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_up
 # 800 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_up
 # 800 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
-# 800 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
-# 800 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
-# 800 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
-# 801 "data/maps/MareS9/scripts.pory"
 	walk_faster_up
 # 801 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_left
 # 801 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_left
 # 801 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_left
 # 801 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_left
 # 801 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_left
 # 801 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 802 "data/maps/MareS9/scripts.pory"
+	walk_faster_left
+# 801 "data/maps/MareS9/scripts.pory"
+	walk_faster_left
+# 801 "data/maps/MareS9/scripts.pory"
+	walk_faster_left
+# 801 "data/maps/MareS9/scripts.pory"
+	walk_faster_left
+# 801 "data/maps/MareS9/scripts.pory"
+	walk_faster_left
+# 801 "data/maps/MareS9/scripts.pory"
+	walk_faster_left
+# 801 "data/maps/MareS9/scripts.pory"
 	walk_faster_left
 # 802 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_up
 # 802 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_up
 # 802 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_up
 # 802 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_up
 # 802 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_up
 # 802 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_up
 # 802 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
-# 802 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
-# 802 "data/maps/MareS9/scripts.pory"
+	walk_faster_up
+# 803 "data/maps/MareS9/scripts.pory"
 	walk_faster_left
 # 803 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_left
 # 803 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_left
 # 803 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_left
 # 803 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_left
 # 803 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_left
 # 803 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_left
 # 803 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_left
 # 803 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_left
 # 803 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
-# 803 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
-# 803 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
-# 803 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
-# 803 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
-# 803 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
-# 803 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
-# 803 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
-# 803 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
-# 803 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
-# 803 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
-# 803 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
-# 803 "data/maps/MareS9/scripts.pory"
+	walk_faster_left
+# 804 "data/maps/MareS9/scripts.pory"
 	walk_faster_down
 # 804 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 804 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 804 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 804 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 804 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 804 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 804 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 804 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 804 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 804 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 804 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 804 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 804 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 804 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 804 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 804 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 804 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 804 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 804 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 804 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
-# 804 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
-# 804 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
-# 804 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
-# 804 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
-# 804 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
-# 804 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
-# 804 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
-# 804 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
-# 804 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
-# 804 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
-# 804 "data/maps/MareS9/scripts.pory"
+	walk_faster_down
+# 805 "data/maps/MareS9/scripts.pory"
 	walk_faster_right
 # 805 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_right
 # 805 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_right
 # 805 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_right
 # 805 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_right
 # 805 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_right
 # 805 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_right
 # 805 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_right
 # 805 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_right
 # 805 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_right
 # 805 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_right
 # 805 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_right
 # 805 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_right
 # 805 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_right
 # 805 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_right
 # 805 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_right
 # 805 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
-# 806 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 805 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 805 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 805 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 805 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 805 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 805 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 805 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 805 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 805 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 805 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 805 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 805 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 805 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 805 "data/maps/MareS9/scripts.pory"
 	walk_faster_right
 # 806 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_left
 # 806 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_left
 # 806 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_left
 # 806 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_left
 # 806 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_left
 # 806 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_left
 # 806 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_left
 # 806 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_left
 # 806 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_left
 # 806 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_left
 # 806 "data/maps/MareS9/scripts.pory"
+	walk_faster_left
+# 806 "data/maps/MareS9/scripts.pory"
+	walk_faster_left
+# 806 "data/maps/MareS9/scripts.pory"
+	walk_faster_left
+# 806 "data/maps/MareS9/scripts.pory"
+	walk_faster_left
+# 806 "data/maps/MareS9/scripts.pory"
+	walk_faster_left
+# 806 "data/maps/MareS9/scripts.pory"
+	walk_faster_left
+# 807 "data/maps/MareS9/scripts.pory"
 	walk_faster_right
 # 807 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_right
 # 807 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_right
 # 807 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_right
 # 807 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_right
 # 807 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_right
 # 807 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_right
 # 807 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_right
 # 807 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_right
 # 807 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_right
 # 807 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_right
 # 807 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 807 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 807 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 807 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
-# 808 "data/maps/MareS9/scripts.pory"
 	walk_faster_right
 # 808 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 808 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 808 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 808 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 808 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 808 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 808 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 808 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 808 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 808 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 808 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 808 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 808 "data/maps/MareS9/scripts.pory"
+	walk_faster_up
+# 808 "data/maps/MareS9/scripts.pory"
+	walk_faster_up
+# 809 "data/maps/MareS9/scripts.pory"
 	walk_faster_right
 # 809 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_right
 # 809 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_right
 # 809 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_right
 # 809 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_right
 # 809 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_right
 # 809 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_right
 # 809 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_right
 # 809 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_right
 # 809 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_right
 # 809 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_right
 # 809 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_right
 # 809 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
-# 810 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 809 "data/maps/MareS9/scripts.pory"
 	walk_faster_right
 # 810 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 810 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 810 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 810 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 810 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 810 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 810 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 810 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 810 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
-# 811 "data/maps/MareS9/scripts.pory"
+	walk_faster_down
+# 810 "data/maps/MareS9/scripts.pory"
+	walk_faster_down
+# 810 "data/maps/MareS9/scripts.pory"
+	walk_faster_down
+# 810 "data/maps/MareS9/scripts.pory"
 	walk_faster_down
 # 811 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 811 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 811 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 811 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 811 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 811 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 811 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 811 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 811 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 811 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 812 "data/maps/MareS9/scripts.pory"
 	walk_faster_down
 # 812 "data/maps/MareS9/scripts.pory"
+	walk_faster_down
+# 813 "data/maps/MareS9/scripts.pory"
 	walk_faster_right
-# 812 "data/maps/MareS9/scripts.pory"
+# 813 "data/maps/MareS9/scripts.pory"
 	walk_faster_right
-# 812 "data/maps/MareS9/scripts.pory"
+# 813 "data/maps/MareS9/scripts.pory"
 	walk_faster_right
-# 812 "data/maps/MareS9/scripts.pory"
+# 813 "data/maps/MareS9/scripts.pory"
 	walk_faster_right
-# 812 "data/maps/MareS9/scripts.pory"
+# 813 "data/maps/MareS9/scripts.pory"
 	walk_faster_right
-# 812 "data/maps/MareS9/scripts.pory"
+# 813 "data/maps/MareS9/scripts.pory"
 	walk_faster_right
-# 812 "data/maps/MareS9/scripts.pory"
+# 813 "data/maps/MareS9/scripts.pory"
 	walk_faster_right
-# 812 "data/maps/MareS9/scripts.pory"
+# 813 "data/maps/MareS9/scripts.pory"
 	walk_faster_right
-# 812 "data/maps/MareS9/scripts.pory"
+# 813 "data/maps/MareS9/scripts.pory"
 	walk_faster_right
-# 812 "data/maps/MareS9/scripts.pory"
+# 813 "data/maps/MareS9/scripts.pory"
 	walk_faster_right
 	step_end
 
-# 815 "data/maps/MareS9/scripts.pory"
+# 816 "data/maps/MareS9/scripts.pory"
 MareS9_Movement_Pristis3:
-# 816 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
-# 816 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
-# 816 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
-# 816 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
-# 816 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
-# 816 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
-# 816 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
-# 816 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
-# 816 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
-# 816 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
-# 816 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
-# 816 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
-# 816 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
-# 816 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
-# 816 "data/maps/MareS9/scripts.pory"
+# 817 "data/maps/MareS9/scripts.pory"
 	walk_faster_down
 # 817 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_down
 # 817 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_down
 # 817 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_down
 # 817 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_down
 # 817 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_down
 # 817 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_down
 # 817 "data/maps/MareS9/scripts.pory"
-	walk_faster_left
+	walk_faster_down
 # 817 "data/maps/MareS9/scripts.pory"
+	walk_faster_down
+# 817 "data/maps/MareS9/scripts.pory"
+	walk_faster_down
+# 817 "data/maps/MareS9/scripts.pory"
+	walk_faster_down
+# 817 "data/maps/MareS9/scripts.pory"
+	walk_faster_down
+# 817 "data/maps/MareS9/scripts.pory"
+	walk_faster_down
+# 817 "data/maps/MareS9/scripts.pory"
+	walk_faster_down
+# 817 "data/maps/MareS9/scripts.pory"
+	walk_faster_down
+# 818 "data/maps/MareS9/scripts.pory"
 	walk_faster_left
 # 818 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_left
 # 818 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_left
 # 818 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_left
 # 818 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_left
 # 818 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_left
 # 818 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_left
 # 818 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
-# 818 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
-# 818 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
-# 818 "data/maps/MareS9/scripts.pory"
+	walk_faster_left
+# 819 "data/maps/MareS9/scripts.pory"
 	walk_faster_down
 # 819 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 819 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 819 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 819 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 819 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 819 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
-# 820 "data/maps/MareS9/scripts.pory"
+	walk_faster_down
+# 819 "data/maps/MareS9/scripts.pory"
+	walk_faster_down
+# 819 "data/maps/MareS9/scripts.pory"
+	walk_faster_down
+# 819 "data/maps/MareS9/scripts.pory"
 	walk_faster_down
 # 820 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_right
 # 820 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_right
 # 820 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_right
 # 820 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 820 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 820 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 821 "data/maps/MareS9/scripts.pory"
 	walk_faster_down
 # 821 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 821 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 821 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 821 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
-# 821 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
-# 821 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
-# 821 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
-# 821 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
-# 821 "data/maps/MareS9/scripts.pory"
+	walk_faster_down
+# 822 "data/maps/MareS9/scripts.pory"
 	walk_faster_right
 # 822 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_right
 # 822 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_right
 # 822 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_right
 # 822 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_right
 # 822 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_right
 # 822 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_right
 # 822 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 822 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 823 "data/maps/MareS9/scripts.pory"
 	walk_faster_up
 # 823 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_up
 # 823 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_up
 # 823 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_up
 # 823 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_up
 # 823 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_up
 # 823 "data/maps/MareS9/scripts.pory"
+	walk_faster_up
+# 824 "data/maps/MareS9/scripts.pory"
 	walk_faster_down
-# 823 "data/maps/MareS9/scripts.pory"
+# 824 "data/maps/MareS9/scripts.pory"
 	walk_faster_down
 # 824 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 824 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 824 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 824 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_down
 # 824 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
-# 824 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
-# 824 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
-# 824 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
-# 824 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
-# 824 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
-# 824 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
-# 824 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
-# 824 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
-# 824 "data/maps/MareS9/scripts.pory"
+	walk_faster_down
+# 825 "data/maps/MareS9/scripts.pory"
 	walk_faster_right
 # 825 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_right
 # 825 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_right
 # 825 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_right
 # 825 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_right
 # 825 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 825 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 825 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 825 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 825 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 825 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 825 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 825 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 825 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 826 "data/maps/MareS9/scripts.pory"
 	walk_faster_up
 # 826 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 826 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 826 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
+	walk_faster_up
 # 826 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
-# 826 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
-# 826 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
-# 826 "data/maps/MareS9/scripts.pory"
-	walk_faster_right
-# 826 "data/maps/MareS9/scripts.pory"
+	walk_faster_up
+# 827 "data/maps/MareS9/scripts.pory"
 	walk_faster_right
 # 827 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_right
 # 827 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_right
 # 827 "data/maps/MareS9/scripts.pory"
-	walk_faster_down
+	walk_faster_right
 # 827 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 827 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 827 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 827 "data/maps/MareS9/scripts.pory"
+	walk_faster_right
+# 828 "data/maps/MareS9/scripts.pory"
 	walk_faster_down
 # 828 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_down
 # 828 "data/maps/MareS9/scripts.pory"
-	walk_faster_up
+	walk_faster_down
 # 828 "data/maps/MareS9/scripts.pory"
+	walk_faster_down
+# 829 "data/maps/MareS9/scripts.pory"
 	walk_faster_up
-# 828 "data/maps/MareS9/scripts.pory"
+# 829 "data/maps/MareS9/scripts.pory"
 	walk_faster_up
-# 828 "data/maps/MareS9/scripts.pory"
+# 829 "data/maps/MareS9/scripts.pory"
 	walk_faster_up
-# 828 "data/maps/MareS9/scripts.pory"
+# 829 "data/maps/MareS9/scripts.pory"
 	walk_faster_up
-# 828 "data/maps/MareS9/scripts.pory"
+# 829 "data/maps/MareS9/scripts.pory"
 	walk_faster_up
-# 828 "data/maps/MareS9/scripts.pory"
+# 829 "data/maps/MareS9/scripts.pory"
 	walk_faster_up
-# 828 "data/maps/MareS9/scripts.pory"
+# 829 "data/maps/MareS9/scripts.pory"
 	walk_faster_up
-# 828 "data/maps/MareS9/scripts.pory"
+# 829 "data/maps/MareS9/scripts.pory"
 	walk_faster_up
-# 828 "data/maps/MareS9/scripts.pory"
+# 829 "data/maps/MareS9/scripts.pory"
+	walk_faster_up
+# 829 "data/maps/MareS9/scripts.pory"
+	walk_faster_up
+# 829 "data/maps/MareS9/scripts.pory"
 	walk_faster_up
 	step_end
 
 MareS9_Script_Aeneas_Text_0:
-# 326 "data/maps/MareS9/scripts.pory"
+# 327 "data/maps/MareS9/scripts.pory"
 	.string "Aeneas!$"
 
 MareS9_Script_Aeneas_Text_1:
-# 468 "data/maps/MareS9/scripts.pory"
+# 469 "data/maps/MareS9/scripts.pory"
 	.string "AAAAAH!$"
 
 MareS9_Script_DidoScene_Text_0:
-# 614 "data/maps/MareS9/scripts.pory"
+# 615 "data/maps/MareS9/scripts.pory"
 	.string "ERROR: GetPlayer\nFacingDirection OOB$"
 
 MareS9_Text_Aeneas_Help1::
-# 837 "data/maps/MareS9/scripts.pory"
+# 838 "data/maps/MareS9/scripts.pory"
 	.string "My manly pride prevents me from crying\n"
 	.string "but honesty compels me to admit that\l"
 	.string "we are stranded here. Oh, pardon me, my\l"
@@ -2451,7 +2451,7 @@ MareS9_Text_Aeneas_Help1::
 	.string "our quest to found a new city?$"
 
 MareS9_Text_Aeneas_NoHelp::
-# 874 "data/maps/MareS9/scripts.pory"
+# 875 "data/maps/MareS9/scripts.pory"
 	.string "I understand. Your path is yours to\n"
 	.string "choose. We'll find some other way to fix\l"
 	.string "Pristis and sail to glory and Hesperia,\l"
@@ -2459,28 +2459,28 @@ MareS9_Text_Aeneas_NoHelp::
 	.string "with me.$"
 
 MareS9_Text_Aeneas_Help2::
-# 882 "data/maps/MareS9/scripts.pory"
+# 883 "data/maps/MareS9/scripts.pory"
 	.string "Young friend, have you come to help fix\n"
 	.string "Pristis?$"
 
 MareS9_Text_Aeneas_EnterTown::
-# 888 "data/maps/MareS9/scripts.pory"
+# 889 "data/maps/MareS9/scripts.pory"
 	.string "This island is more inhabited than I\n"
 	.string "thought at first. I think we should\l"
 	.string "split up to search for the parts and...$"
 
 MareS9_Text_MakeWay::
-# 894 "data/maps/MareS9/scripts.pory"
+# 895 "data/maps/MareS9/scripts.pory"
 	.string "Make way for Queen Tyrii, Elissa!$"
 
 MareS9_Script_Aeneas_DidoSceneStart::
-# 898 "data/maps/MareS9/scripts.pory"
+# 899 "data/maps/MareS9/scripts.pory"
 	.string "Then let's head into town and try to\n"
 	.string "find the parts and labor we need to set\l"
 	.string "sail.$"
 
 MareS9_Text_Elissa1::
-# 906 "data/maps/MareS9/scripts.pory"
+# 907 "data/maps/MareS9/scripts.pory"
 	.string "What's this? A stranger has come to our\n"
 	.string "land? Someone unknown to us, that much\l"
 	.string "is sure, but how, and why, as well are\l"
@@ -2497,7 +2497,7 @@ MareS9_Text_Elissa1::
 	.string "find its mark?$"
 
 MareS9_Text_AeneasToElissa::
-# 921 "data/maps/MareS9/scripts.pory"
+# 922 "data/maps/MareS9/scripts.pory"
 	.string "Indeed, fair queen, I mean not to\n"
 	.string "intrude. My name is Aeneas, and I am\l"
 	.string "lost. Some time ago I was a prince of\l"
@@ -2514,7 +2514,7 @@ MareS9_Text_AeneasToElissa::
 	.string "island. We come in peace.$"
 
 MareS9_Text_Elissa2::
-# 937 "data/maps/MareS9/scripts.pory"
+# 938 "data/maps/MareS9/scripts.pory"
 	.string "And in peace you will find all that you\n"
 	.string "seek! My name is Elissa, I am the queen\l"
 	.string "of Turris Saltus and the Tyrians. My\l"
@@ -2525,13 +2525,13 @@ MareS9_Text_Elissa2::
 	.string "your princely face brought to smile.$"
 
 MareS9_Text_Elissa3::
-# 948 "data/maps/MareS9/scripts.pory"
+# 949 "data/maps/MareS9/scripts.pory"
 	.string "You two, go to his ship. Spare no\n"
 	.string "expense. Set her afloat as strong as\l"
 	.string "newly built.$"
 
 MareS9_Text_Elissa4::
-# 953 "data/maps/MareS9/scripts.pory"
+# 954 "data/maps/MareS9/scripts.pory"
 	.string "Tell me, Aeneas, prince, will you join me\n"
 	.string "atop Turris Saltus? We might enjoy the\l"
 	.string "pleasant things in life. Good food, fine\l"
@@ -2542,54 +2542,54 @@ MareS9_Text_Elissa4::
 	.string "much as you, fine prince.$"
 
 MareS9_Text_Aeneas_GoWithElissa::
-# 963 "data/maps/MareS9/scripts.pory"
+# 964 "data/maps/MareS9/scripts.pory"
 	.string "Most gracious queen, your offer I\n"
 	.string "accept. I will go with you, and must bow\l"
 	.string "my head, to give my greatest thanks...$"
 
 MareS9_Text_Elissa5::
-# 969 "data/maps/MareS9/scripts.pory"
+# 970 "data/maps/MareS9/scripts.pory"
 	.string "Smile, don't bow! Now come Aeneas,\n"
 	.string "prince, there's much to say, to see, to\l"
 	.string "do, to feel, just you and I.$"
 
 MareS9_Text_Ascanius1::
-# 975 "data/maps/MareS9/scripts.pory"
+# 976 "data/maps/MareS9/scripts.pory"
 	.string "Romulus! Remus! Stop running around!$"
 
 MareS9_Text_Ascanius2::
-# 979 "data/maps/MareS9/scripts.pory"
+# 980 "data/maps/MareS9/scripts.pory"
 	.string "Even shipwrecked parenting's such a\n"
 	.string "chore.$"
 
 MareS9_Text_Romulus::
-# 983 "data/maps/MareS9/scripts.pory"
+# 984 "data/maps/MareS9/scripts.pory"
 	.string "I am the older twin. That mean's I'm\n"
 	.string "first!$"
 
 MareS9_Text_Remus::
-# 987 "data/maps/MareS9/scripts.pory"
+# 988 "data/maps/MareS9/scripts.pory"
 	.string "I am the faster twin. That mean's I'm\n"
 	.string "best!$"
 
 MareS9_Text_Faustulus1::
-# 992 "data/maps/MareS9/scripts.pory"
+# 993 "data/maps/MareS9/scripts.pory"
 	.string "Ka-Aeneas all madays maserve. Island\n"
 	.string "way off kafigure maknow. Big town\l"
 	.string "kafound kadestine taknowya$"
 
 MareS9_Text_Faustulus2::
-# 999 "data/maps/MareS9/scripts.pory"
+# 1000 "data/maps/MareS9/scripts.pory"
 	.string "Ka-Aeneas kaaroundna good mafeelna.\n"
 	.string "Soon kareturn mahope.$"
 
 MareS9_Text_Faustulus3::
-# 1005 "data/maps/MareS9/scripts.pory"
+# 1006 "data/maps/MareS9/scripts.pory"
 	.string "Ka-Aeneas kaback magladya. Kaaround\n"
 	.string "safe mafeelna.$"
 
 MareS9_Text_Beroe1::
-# 1012 "data/maps/MareS9/scripts.pory"
+# 1013 "data/maps/MareS9/scripts.pory"
 	.string "It seems like all we do is fall from one\n"
 	.string "disaster to another! We have been at\l"
 	.string "sea for months and finally when we land\l"
@@ -2601,7 +2601,7 @@ MareS9_Text_Beroe1::
 	.string "exists!$"
 
 MareS9_Text_Beroe2::
-# 1025 "data/maps/MareS9/scripts.pory"
+# 1026 "data/maps/MareS9/scripts.pory"
 	.string "Oh great, Aeneas has gone off again and\n"
 	.string "sent these savages to fix Pristis. I\l"
 	.string "doubt they know how to tie their own\l"
@@ -2610,7 +2610,7 @@ MareS9_Text_Beroe2::
 	.string "mark my words.$"
 
 MareS9_Text_Beroe3::
-# 1034 "data/maps/MareS9/scripts.pory"
+# 1035 "data/maps/MareS9/scripts.pory"
 	.string "Fantastic, now Aeneas thinks the boat\n"
 	.string "is seaworthy again and cannot wait to\l"
 	.string "sail from this beachhead into some new\l"
@@ -2619,35 +2619,35 @@ MareS9_Text_Beroe3::
 	.string "it worse!$"
 
 MareS9_Text_TyrianTowerBlock::
-# 1042 "data/maps/MareS9/scripts.pory"
+# 1043 "data/maps/MareS9/scripts.pory"
 	.string "Turris Saltus, home of the Tyrians and\n"
 	.string "our most noble queen, fair Elissa, is not\l"
 	.string "open to visitors. Goodbye.$"
 
 MareS9_Text_TyrianFixer1::
-# 1048 "data/maps/MareS9/scripts.pory"
+# 1049 "data/maps/MareS9/scripts.pory"
 	.string "Don't worry, I've fixed ships like this\n"
 	.string "before.$"
 
 MareS9_Text_TyrianFixer2::
-# 1052 "data/maps/MareS9/scripts.pory"
+# 1053 "data/maps/MareS9/scripts.pory"
 	.string "I don't love fixing boats, but it's my\n"
 	.string "job. When the Queen says 'do this' it is\l"
 	.string "performed.$"
 
 MareS9_Text_Aeneas_Funeral1::
-# 1057 "data/maps/MareS9/scripts.pory"
+# 1058 "data/maps/MareS9/scripts.pory"
 	.string "Pristis has been repaired and a fair\n"
 	.string "wind is blowing to cast us off of this\l"
 	.string "shore. Thank you, my lad, for reminding\l"
 	.string "me of my sacred duty. Now...$"
 
 MareS9_Text_Elissa_Funeral1::
-# 1064 "data/maps/MareS9/scripts.pory"
+# 1065 "data/maps/MareS9/scripts.pory"
 	.string "Aeneas! Pig!$"
 
 MareS9_Text_Elissa_Funeral2::
-# 1068 "data/maps/MareS9/scripts.pory"
+# 1069 "data/maps/MareS9/scripts.pory"
 	.string "Traitor! Liar! Abuser of my love! Look\n"
 	.string "at wretched Elissa! Once a queen\l"
 	.string "pursued by multitudes of rich suitors, I\l"
@@ -2684,18 +2684,18 @@ MareS9_Text_Elissa_Funeral2::
 	.string "bounds of eternal rage!$"
 
 MareS9_Text_Aeneas_Funeral2::
-# 1105 "data/maps/MareS9/scripts.pory"
+# 1106 "data/maps/MareS9/scripts.pory"
 	.string "In light of the most dreadful loss we\n"
 	.string "have suffered we ought to hold a\l"
 	.string "funeral to celebrate the dead before\l"
 	.string "we leave.$"
 
 MareS9_Text_Beroe_Funeral1::
-# 1112 "data/maps/MareS9/scripts.pory"
+# 1113 "data/maps/MareS9/scripts.pory"
 	.string "That woman, did you love her, Aeneas?$"
 
 MareS9_Text_Aeneas_Funeral3::
-# 1117 "data/maps/MareS9/scripts.pory"
+# 1118 "data/maps/MareS9/scripts.pory"
 	.string "What woman? This is for my dead father,\n"
 	.string "best friend, and sailors lost while on\l"
 	.string "our quest. We dedicate this funeral to\l"
@@ -2707,7 +2707,7 @@ MareS9_Text_Aeneas_Funeral3::
 	.string "among our crew...$"
 
 MareS9_Text_Aeneas_Funeral4::
-# 1129 "data/maps/MareS9/scripts.pory"
+# 1130 "data/maps/MareS9/scripts.pory"
 	.string "against you, Faustulus. If you prevail,\n"
 	.string "I will grant you freedom, and let you\l"
 	.string "freely choose to stay with us as a full\l"
@@ -2716,31 +2716,31 @@ MareS9_Text_Aeneas_Funeral4::
 	.string "whatever way would seem best to you.$"
 
 MareS9_Text_Faustulus_Funeral1::
-# 1139 "data/maps/MareS9/scripts.pory"
+# 1140 "data/maps/MareS9/scripts.pory"
 	.string "Mafree man be? Too kind Ka-are! Gladly\n"
 	.string "will mafight. Honor ma-is$"
 
 MareS9_Text_Aeneas_Funeral5::
-# 1143 "data/maps/MareS9/scripts.pory"
+# 1144 "data/maps/MareS9/scripts.pory"
 	.string "Look to your arms, and let the best man\n"
 	.string "win!$"
 
 MareS9_Text_Faustulus_Funeral2::
-# 1148 "data/maps/MareS9/scripts.pory"
+# 1149 "data/maps/MareS9/scripts.pory"
 	.string "Personalna but tadefeat meneed\n"
 	.string "kaplease and mafreedom makeya.$"
 
 MareS9_Text_FaustulusLost::
-# 1153 "data/maps/MareS9/scripts.pory"
+# 1154 "data/maps/MareS9/scripts.pory"
 	.string "Mastrongna!$"
 
 MareS9_Text_Faustulus_Funeral3::
-# 1158 "data/maps/MareS9/scripts.pory"
+# 1159 "data/maps/MareS9/scripts.pory"
 	.string "Tathank maplace taremind. Kaslave\n"
 	.string "maonly be.$"
 
 MareS9_Text_Aeneas_Funeral6::
-# 1163 "data/maps/MareS9/scripts.pory"
+# 1164 "data/maps/MareS9/scripts.pory"
 	.string "Well fought, {PLAYER}! Your victory\n"
 	.string "pleases me and all the souls of our lost\l"
 	.string "companions. By virtue of your glorious\l"
@@ -2751,7 +2751,7 @@ MareS9_Text_Aeneas_Funeral6::
 	.string "to...$"
 
 MareS9_Text_Beroe_Funeral2::
-# 1174 "data/maps/MareS9/scripts.pory"
+# 1175 "data/maps/MareS9/scripts.pory"
 	.string "We did not cross the unforgiving seas,\n"
 	.string "navigate Scylla Charybdis, escape Isla\l"
 	.string "Solata, or sacrifice the flower of our\l"
@@ -2768,17 +2768,17 @@ MareS9_Text_Beroe_Funeral2::
 	.string "eager for the surf.$"
 
 MareS9_Text_Aeneas_Funeral7::
-# 1191 "data/maps/MareS9/scripts.pory"
+# 1192 "data/maps/MareS9/scripts.pory"
 	.string "These games are a solumn tradition to\n"
 	.string "honor the dead...$"
 
 MareS9_Text_Beroe_Funeral3::
-# 1197 "data/maps/MareS9/scripts.pory"
+# 1198 "data/maps/MareS9/scripts.pory"
 	.string "I will burn this ship to ashes if we do\n"
 	.string "not depart at once!$"
 
 MareS9_Text_Aeneas_Funeral8::
-# 1203 "data/maps/MareS9/scripts.pory"
+# 1204 "data/maps/MareS9/scripts.pory"
 	.string "You'd burn the ship? Let's not be hasty\n"
 	.string "now! There is much reason to your\l"
 	.string "argument. The wind is fair, our party\l"
@@ -2787,35 +2787,35 @@ MareS9_Text_Aeneas_Funeral8::
 	.string "Assemble! To the boat!$"
 
 MareS9_Text_Aeneas_Funeral9::
-# 1211 "data/maps/MareS9/scripts.pory"
+# 1212 "data/maps/MareS9/scripts.pory"
 	.string "May the winds stay fair and may we\n"
 	.string "safely traverse the sea and reach\l"
 	.string "Hesperia.$"
 
 MareS9_Text_Beroe_Boat1::
-# 1216 "data/maps/MareS9/scripts.pory"
+# 1217 "data/maps/MareS9/scripts.pory"
 	.string "Are you sure you know where you're\n"
 	.string "going? We have just gone in a big\l"
 	.string "circle!. I doubt you can sail this ship\l"
 	.string "to Hesperia.$"
 
 MareS9_Text_Aeneas_Boat1::
-# 1222 "data/maps/MareS9/scripts.pory"
+# 1223 "data/maps/MareS9/scripts.pory"
 	.string "Don't question your captain's ability!$"
 
 MareS9_Text_Beroe_Boat2::
-# 1226 "data/maps/MareS9/scripts.pory"
+# 1227 "data/maps/MareS9/scripts.pory"
 	.string "Aeneas! We're about to hit those rocks!$"
 
 MareS9_Text_Aeneas_Boat2::
-# 1230 "data/maps/MareS9/scripts.pory"
+# 1231 "data/maps/MareS9/scripts.pory"
 	.string "I know what I'm doing! I'm the captain,\n"
 	.string "not you! Stop trying to backseat pilot!$"
 
 MareS9_Text_Beroe_Boat3::
-# 1235 "data/maps/MareS9/scripts.pory"
+# 1236 "data/maps/MareS9/scripts.pory"
 	.string "I wish Palinurus were at the helm.$"
 
 MareS9_Text_Aeneas_Boat3::
-# 1239 "data/maps/MareS9/scripts.pory"
+# 1240 "data/maps/MareS9/scripts.pory"
 	.string "Abandon ship! Everyone off the boat!$"

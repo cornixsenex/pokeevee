@@ -206,6 +206,7 @@ script MareS9_Script_Aeneas {
         special (SpawnCameraObject)
         applymovement (LOCALID_CAMERA, MareS9_Movement_MoveCameraToFuneral)
         waitmovement (0)
+		delay (50)
         //setup Ascanius et kids for boat
         removeobject (LOCALID_MARES9_ROMULUS)
         removeobject (LOCALID_MARES9_REMUS)
@@ -215,7 +216,7 @@ script MareS9_Script_Aeneas {
         setobjectmovementtype (LOCALID_MARES9_REMUS, MOVEMENT_TYPE_FACE_UP)
         addobject (LOCALID_MARES9_ROMULUS)
         addobject (LOCALID_MARES9_REMUS)
-        applymovement (LOCALID_MARES9_ASCANIUS, Common_Movement_FaceUp)
+        //applymovement (LOCALID_MARES9_ASCANIUS, Common_Movement_FaceUp)
         waitmovement (0)
         //E: Lament
         load_field_pic (FIELD_PIC_ELISSA, 190, 98)

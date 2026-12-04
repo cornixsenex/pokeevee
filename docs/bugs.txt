@@ -1,0 +1,7 @@
+trainerbattle_no_intro causes crashes...sometimes
+	>Surf School "trigger" battles (not on speak to trainer)
+	>Issue involves trainerbattle macro call inside trainerbattle_no_intro (asm/macros/event.inc)
+	>somewhere down the line ScrCmd_applymovement is being called in reference to LOCALID_NONE 
+	>this triggers the errorf (Trying to apply movement for local id 0 on current map but no object found)
+	>No idea why applymovement is being called so i didn't properly patch
+	>bandaid fix is replace LOCALID_NONE with LOCALID_PLAYER
