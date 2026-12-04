@@ -6794,7 +6794,7 @@ static bool8 IsSpecialCollision(struct ObjectEvent *objectEvent, s16 x, s16 y)
 {
 	// vars
 	struct ObjectEvent *playerObject = &gObjectEvents[gPlayerAvatar.objectEventId];
-	struct ObjectEvent *followerObject = NULL;
+	struct ObjectEvent *followerObject = GetFollowerObject();
 	const u8 *script;
 	
 	// targetX and targetY are used for special collisions between two non player/follower objects (telemachus et tauros)
@@ -6806,13 +6806,11 @@ static bool8 IsSpecialCollision(struct ObjectEvent *objectEvent, s16 x, s16 y)
 
 	// Wrap this to prevent bad assignment when follower does not exist
 	if (followerObject != NULL) {
-		followerObject = GetFollowerObject();
 		followerX = followerObject->currentCoords.x;
 		followerY = followerObject->currentCoords.y;
 	}
 
 	//First we check for collisions with player OR follower mon (most special collisions) so assign target to player xy
-	//Check if there is a special object collision with player
 	if (
 			// Collision with player
 			((playerX == x && playerY == y) && AreElevationsCompatible(objectEvent->currentElevation, playerObject->currentElevation)) || 
