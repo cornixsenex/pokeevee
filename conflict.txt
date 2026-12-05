@@ -20,8 +20,18 @@
 #CONFLICT (content): Merge conflict in src/naming_screen.c
 #CONFLICT (content): Merge conflict in src/overworld.c
 
-
->Name Rival
+>Vs Dark Brenden with Jolteon:
+	>Jolteon still dynamaxing (solved via CanDynamax always false)
+		>At start of second turn:
+			>Time to Dynamax! (STRINGID_TIMETODYNAMAX)
+			>BattleScript_DynamaxBegins
+			>Jolteon is replaced with "dynamax jolteon" and a new symbol
+	>still weird symbols in opponent battle box
+	>Thunder Wave
+	>The opposing Jolteon is storing energy
+	>Crazy anim
+	>New Thunder icon in battle box
+	>The opposing Joleton teratallized into the Electric type!
 			
 >Philosophy
 >Rhetoric

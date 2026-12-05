@@ -34,58 +34,56 @@ LoonixBeach_Script_Sign1::
 # 23 "data/maps/LoonixBeach/scripts.pory"
 	special NameRival
 # 24 "data/maps/LoonixBeach/scripts.pory"
-	trainerbattle_no_intro TRAINER_DARKBRENDAN, LoonixBeach_Text_BlueLost
+	trainerbattle_no_intro TRAINER_RIVAL4, LoonixBeach_Text_BlueLost
 	end
 
 
 LoonixBeach_Script_Sign2::
 # 29 "data/maps/LoonixBeach/scripts.pory"
-	giveitem ITEM_BIG_HAMMER, 1
-# 30 "data/maps/LoonixBeach/scripts.pory"
-	closemessage
+	trainerbattle_no_intro TRAINER_DARKBRENDAN, LoonixBeach_Text_BlueLost
 	end
 
 
 LoonixBeach_Script_Sign3::
-# 35 "data/maps/LoonixBeach/scripts.pory"
+# 34 "data/maps/LoonixBeach/scripts.pory"
 	giveitem ITEM_TRIVIS_POTESTATIS, 1
-# 36 "data/maps/LoonixBeach/scripts.pory"
+# 35 "data/maps/LoonixBeach/scripts.pory"
 	giveitem ITEM_TRIVIS_SAPIENTIAE, 1
-# 37 "data/maps/LoonixBeach/scripts.pory"
+# 36 "data/maps/LoonixBeach/scripts.pory"
 	giveitem ITEM_TRIVIS_FORTITUDINIS, 1
-# 38 "data/maps/LoonixBeach/scripts.pory"
+# 37 "data/maps/LoonixBeach/scripts.pory"
 	giveitem ITEM_TRIVIS_SHARD1, 1
-# 39 "data/maps/LoonixBeach/scripts.pory"
+# 38 "data/maps/LoonixBeach/scripts.pory"
 	giveitem ITEM_TRIVIS_SHARD2, 1
-# 40 "data/maps/LoonixBeach/scripts.pory"
+# 39 "data/maps/LoonixBeach/scripts.pory"
 	giveitem ITEM_TRIVIS_SHARD3, 1
-# 41 "data/maps/LoonixBeach/scripts.pory"
+# 40 "data/maps/LoonixBeach/scripts.pory"
 	giveitem ITEM_TRIVIS_SHARD4, 1
-# 42 "data/maps/LoonixBeach/scripts.pory"
+# 41 "data/maps/LoonixBeach/scripts.pory"
 	giveitem ITEM_TRIVIS_SHARD5, 1
-# 43 "data/maps/LoonixBeach/scripts.pory"
+# 42 "data/maps/LoonixBeach/scripts.pory"
 	giveitem ITEM_TRIVIS_SHARD6, 1
-# 44 "data/maps/LoonixBeach/scripts.pory"
+# 43 "data/maps/LoonixBeach/scripts.pory"
 	giveitem ITEM_TRIVIS_SHARD7, 1
-# 45 "data/maps/LoonixBeach/scripts.pory"
+# 44 "data/maps/LoonixBeach/scripts.pory"
 	giveitem ITEM_TRIVIS_SHARD8, 1
-# 46 "data/maps/LoonixBeach/scripts.pory"
+# 45 "data/maps/LoonixBeach/scripts.pory"
 	closemessage
 	end
 
 
 LoonixBeach_Script_Sign4::
-# 51 "data/maps/LoonixBeach/scripts.pory"
+# 50 "data/maps/LoonixBeach/scripts.pory"
 	giveitem ITEM_POTION, 4
-# 52 "data/maps/LoonixBeach/scripts.pory"
+# 51 "data/maps/LoonixBeach/scripts.pory"
 	closemessage
 	end
 
 
 LoonixBeach_Text_BlueFight::
-# 56 "data/maps/LoonixBeach/scripts.pory"
+# 55 "data/maps/LoonixBeach/scripts.pory"
 	.string "My first Pokeball is a BEAST BALL$"
 
 LoonixBeach_Text_BlueLost::
-# 60 "data/maps/LoonixBeach/scripts.pory"
+# 59 "data/maps/LoonixBeach/scripts.pory"
 	.string "I wonder why my face looks like that.$"
