@@ -3524,11 +3524,9 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst, u32 dstSize)
                 toCpy = gTrainerClasses[GetPartnerClass(gPartnerTrainerId)].name;
                 break;
             case B_TXT_PARTNER_NAME:
-				DebugPrintf("Case B_TXT_PARTNER_NAME");
                 toCpy = BattleStringGetPlayerName(text, GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT));
                 break;
             case B_TXT_PARTNER_NAME_WITH_CLASS:
-				DebugPrintf("Case B_TXT_PARTNER_NAME_WITH_CLASS");
                 toCpy = textStart;
                 classString = gTrainerClasses[GetPartnerClass(gPartnerTrainerId)].name;
                 while (classString[classLength] != EOS)
@@ -3538,11 +3536,10 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst, u32 dstSize)
                 }
                 textStart[classLength] = CHAR_SPACE;
                 textStart += classLength + 1;
-                nameString = BattleStringGetPlayerName(textStart, GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT));
-				// Handle Partner Leaf (Blue??)
-				if (gPartnerTrainerId == PARTNER_LEAF) {
-					DebugPrintf("Partner class IS leaf\n");
-					toCpy = GetExpandedPlaceholder(PLACEHOLDER_ID_LEAF);
+				if (GetPartnerClass(gPartnerTrainerId) == TRAINER_CLASS_LEAF) {
+					nameString = gSaveBlock1Ptr->leafName;
+				} else {
+					nameString = BattleStringGetPlayerName(textStart, GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT));
 				}
                 if (nameString != textStart)
                 {

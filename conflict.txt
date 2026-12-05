@@ -22,11 +22,6 @@
 
 
 >Name Rival
->Name Leaf
-	>Battle name not working (?)
-		>partner
-		>BattleStringExpandPlaceholders
-		>case B_TXT_PARTNER_NAME_WITH_CLASS?
 			
 >Philosophy
 >Rhetoric
