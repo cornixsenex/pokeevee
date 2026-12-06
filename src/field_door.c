@@ -149,6 +149,9 @@ static const u16 sDoorNullPalette48[16] = {};
 static const u8 sDoorAnimTiles_TrainerHillRoofElevator[] = INCGFX_U8("graphics/door_anims/trainer_hill_roof_elevator.png", ".4bpp");
 static const u16 sDoorNullPalette49[16] = {};
 
+// Cornix Custom
+static const u8 sDoorAnimTiles_AltGeneral[] = INCGFX_U8("graphics/door_anims/alt_general.png", ".4bpp");
+
 #if IS_FRLG
 
 static const u8 sDoorAnimTiles_GeneralFrlg[] = INCGFX_U8("graphics/door_anims/general_frlg.png", ".4bpp");
@@ -312,6 +315,10 @@ static const u8 sDoorAnimPalettes_BattleTentInterior[] = {9, 9, 9, 9, 9, 9, 9, 9
 static const u8 sDoorAnimPalettes_TrainerHillLobbyElevator[] = {7, 7, 7, 7, 7, 7, 7, 7};
 static const u8 sDoorAnimPalettes_TrainerHillRoofElevator[] = {9, 9, 7, 7, 7, 7, 7, 7};
 
+// 
+static const u8 sDoorAnimPalettes_AltGeneralPokeCenter[] = {2, 2, 2, 2, 2, 2, 1, 1};
+static const u8 sDoorAnimPalettes_AltGeneralDoor[] = {2, 2, 2, 2, 2, 2, 2, 2};
+
 #if IS_FRLG
 
 static const u8 sDoorAnimPalettes_GeneralFrlg[] = {2, 2, 2, 2, 2, 2, 2, 2};
@@ -346,7 +353,7 @@ static const u8 sDoorAnimPalettes_Sevii67[] = {5, 5, 5, 5, 5, 5, 5, 5};
 static const u8 sDoorAnimPalettes_Teleporter[] = {8, 8, 8, 8, 8, 8, 8, 8};
 static const u8 sDoorAnimPalettes_TrainerTowerLobbyElevator[] = {8, 8, 2, 2, 2, 2, 2, 2};
 static const u8 sDoorAnimPalettes_TrainerTowerRoofElevator[] = {11, 11, 2, 2, 2, 2, 2, 2};
-
+silv
 #endif // IS_FRLG
 
 static const struct DoorGraphics sDoorAnimGraphicsTable[] =
@@ -368,7 +375,7 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .tiles = sDoorAnimTiles_PokeCenter,
         .palettes = sDoorAnimPalettes_PokeCenter
     },
-    {
+   {
         .metatileNum = METATILE_General_Door_Gym,
         .tileset = &gTileset_General,
         .sound = DOOR_SOUND_SLIDING,
@@ -790,6 +797,39 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .size = DOOR_SIZE_1x2,
         .tiles = sDoorAnimTiles_TrainerHillRoofElevator,
         .palettes = sDoorAnimPalettes_TrainerHillRoofElevator
+    },
+	// ALT GENERAL
+    {
+        .metatileNum = METATILE_AltGeneral_Door,
+        .tileset = &gTileset_AltGeneral,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_AltGeneral,
+        .palettes = sDoorAnimPalettes_AltGeneralDoor
+    },
+	{
+        .metatileNum = METATILE_AltGeneral_Door_PokeCenter,
+        .tileset = &gTileset_AltGeneral,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_PokeCenter,
+        .palettes = sDoorAnimPalettes_AltGeneralPokeCenter
+    },
+    {
+        .metatileNum = METATILE_AltGeneral_Door_Gym,
+        .tileset = &gTileset_AltGeneral,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_Gym,
+        .palettes = sDoorAnimPalettes_General
+    },
+	{
+        .metatileNum = METATILE_AltGeneral_Door_PokeMart,
+        .tileset = &gTileset_AltGeneral,
+        .sound = DOOR_SOUND_SLIDING,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_PokeMart,
+        .palettes = sDoorAnimPalettes_Gym
     },
 #else
     {

@@ -2,7 +2,10 @@
 #define GUARD_METATILE_LABELS_H
 
 // gTileset_AltGeneral
-#define METATILE_AltGeneral_Door  0x1A6
+#define METATILE_AltGeneral_Door             0x1A6
+#define METATILE_AltGeneral_Door_Gym         0x191
+#define METATILE_AltGeneral_Door_PokeCenter  0x181
+#define METATILE_AltGeneral_Door_PokeMart    0x185
 
 // gTileset_Argo
 #define METATILE_Argo_FalseFloor              0x8B8
