@@ -230,8 +230,8 @@ MossdeepCity_SpaceCenter_2F_EventScript_ReadyForBattlePrompt::
 	end
 
 MossdeepCity_SpaceCenter_2F_EventScript_ChoosePartyForMultiBattle::
-	applymovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterDown
-	waitmovement 0
+@@	applymovement VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterDown
+@@	waitmovement 0
 	special SavePlayerParty
 	fadescreen FADE_TO_BLACK
 	choosepartyforbattle 3
