@@ -2234,6 +2234,9 @@ static void SetupDarkBrendanBattle(void)
     u8 evZero = 0;
     u32 ivZero = 0;
     u16 stat;
+	u16 itemNone = ITEM_NONE;
+	u32 blockDynamax = BLOCK_AI_DYNAMAX;
+	u32 blockTera    = TYPE_MYSTERY;
     struct Pokemon *playerMon;
     struct Pokemon *enemyMon;
     for (i = 0; i < 6; i++)
@@ -2281,8 +2284,12 @@ static void SetupDarkBrendanBattle(void)
         SetMonData (enemyMon, MON_DATA_SPEED_IV, &ivZero);
         SetMonData (enemyMon, MON_DATA_SPATK_IV, &ivZero);
         SetMonData (enemyMon, MON_DATA_SPDEF_IV, &ivZero);
-        //Remove held itesm
-        SetMonData(enemyMon, MON_DATA_HELD_ITEM, ITEM_NONE);
+        //Remove held items
+        SetMonData(enemyMon, MON_DATA_HELD_ITEM, &itemNone);
+		//Disable Gimmicks
+		SetMonData(enemyMon, MON_DATA_TERA_TYPE, &blockTera);
+		SetMonData(enemyMon, MON_DATA_DYNAMAX_LEVEL, &blockDynamax);
+
     }
 }
 

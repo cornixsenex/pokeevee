@@ -168,8 +168,14 @@ Hospital6F_EventScript_DocPS_DoPS::
 # 138 "data/maps/Hospital6F/scripts.pory"
 	compare VAR_RESULT, SPECIES_EGG
 	goto_if_eq Hospital6F_EventScript_DocPS_DoPS_2
+# 142 "data/maps/Hospital6F/scripts.pory"
+	fadescreenswapbuffers FADE_TO_BLACK
 # 143 "data/maps/Hospital6F/scripts.pory"
 	special MakeShiny
+# 144 "data/maps/Hospital6F/scripts.pory"
+	updatefollowingmon
+# 145 "data/maps/Hospital6F/scripts.pory"
+	fadescreenswapbuffers FADE_FROM_BLACK
 Hospital6F_EventScript_DocPS_DoPS_1:
 	return
 
@@ -180,261 +186,261 @@ Hospital6F_EventScript_DocPS_DoPS_2:
 
 
 Hospital6F_EventScript_DocG::
-# 151 "data/maps/Hospital6F/scripts.pory"
-	lock
-# 152 "data/maps/Hospital6F/scripts.pory"
-	faceplayer
 # 153 "data/maps/Hospital6F/scripts.pory"
-	msgbox Hospital6F_Text_DocG_1, MSGBOX_YESNO
+	lock
 # 154 "data/maps/Hospital6F/scripts.pory"
-	closemessage
+	faceplayer
 # 155 "data/maps/Hospital6F/scripts.pory"
+	msgbox Hospital6F_Text_DocG_1, MSGBOX_YESNO
+# 156 "data/maps/Hospital6F/scripts.pory"
+	closemessage
+# 157 "data/maps/Hospital6F/scripts.pory"
 	compare VAR_RESULT, YES
 	goto_if_eq Hospital6F_EventScript_DocG_2
 Hospital6F_EventScript_DocG_1:
-# 158 "data/maps/Hospital6F/scripts.pory"
-	msgbox Hospital6F_Text_DocLobo_ComeBack
-# 159 "data/maps/Hospital6F/scripts.pory"
-	closemessage
 # 160 "data/maps/Hospital6F/scripts.pory"
+	msgbox Hospital6F_Text_DocLobo_ComeBack
+# 161 "data/maps/Hospital6F/scripts.pory"
+	closemessage
+# 162 "data/maps/Hospital6F/scripts.pory"
 	release
 	end
 
 Hospital6F_EventScript_DocG_2:
-# 156 "data/maps/Hospital6F/scripts.pory"
+# 158 "data/maps/Hospital6F/scripts.pory"
 	call Hospital6F_EventScript_DocG_ChooseMon
 	goto Hospital6F_EventScript_DocG_1
 
 
 Hospital6F_EventScript_DocG_ChooseMon::
-# 165 "data/maps/Hospital6F/scripts.pory"
-	msgbox Hospital6F_Text_DocG_WhichMon
-# 166 "data/maps/Hospital6F/scripts.pory"
-	special ChoosePartyMon
 # 167 "data/maps/Hospital6F/scripts.pory"
+	msgbox Hospital6F_Text_DocG_WhichMon
+# 168 "data/maps/Hospital6F/scripts.pory"
+	special ChoosePartyMon
+# 169 "data/maps/Hospital6F/scripts.pory"
 	compare VAR_0x8004, PARTY_SIZE
 	goto_if_ge Hospital6F_EventScript_DocG_ChooseMon_2
-# 171 "data/maps/Hospital6F/scripts.pory"
+# 173 "data/maps/Hospital6F/scripts.pory"
 	call Hospital6F_EventScript_DocG_DoG
 Hospital6F_EventScript_DocG_ChooseMon_1:
 	return
 
 Hospital6F_EventScript_DocG_ChooseMon_2:
-# 168 "data/maps/Hospital6F/scripts.pory"
+# 170 "data/maps/Hospital6F/scripts.pory"
 	call Hospital6F_EventScript_DocG_DeclineG
 	goto Hospital6F_EventScript_DocG_ChooseMon_1
 
 
 Hospital6F_EventScript_DocG_CantG::
-# 177 "data/maps/Hospital6F/scripts.pory"
+# 179 "data/maps/Hospital6F/scripts.pory"
 	msgbox Hospital6F_Text_DocG_CantG
-# 178 "data/maps/Hospital6F/scripts.pory"
+# 180 "data/maps/Hospital6F/scripts.pory"
 	release
 	return
 
 
 Hospital6F_EventScript_DocG_DeclineG::
-# 184 "data/maps/Hospital6F/scripts.pory"
+# 186 "data/maps/Hospital6F/scripts.pory"
 	msgbox Hospital6F_Text_DocG_DeclineG
-# 185 "data/maps/Hospital6F/scripts.pory"
+# 187 "data/maps/Hospital6F/scripts.pory"
 	release
 	return
 
 
 Hospital6F_EventScript_DocG_DoG::
-# 190 "data/maps/Hospital6F/scripts.pory"
+# 192 "data/maps/Hospital6F/scripts.pory"
 	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
-# 191 "data/maps/Hospital6F/scripts.pory"
+# 193 "data/maps/Hospital6F/scripts.pory"
 	compare VAR_RESULT, SPECIES_EGG
 	goto_if_eq Hospital6F_EventScript_DocG_DoG_2
-# 195 "data/maps/Hospital6F/scripts.pory"
+# 197 "data/maps/Hospital6F/scripts.pory"
 	specialvar VAR_RESULT, CheckMonHasGen
-# 196 "data/maps/Hospital6F/scripts.pory"
+# 198 "data/maps/Hospital6F/scripts.pory"
 	compare VAR_RESULT, TRUE
 	goto_if_eq Hospital6F_EventScript_DocG_DoG_5
-# 200 "data/maps/Hospital6F/scripts.pory"
+# 202 "data/maps/Hospital6F/scripts.pory"
 	call Hospital6F_EventScript_DocG_CantG
 Hospital6F_EventScript_DocG_DoG_1:
 	return
 
 Hospital6F_EventScript_DocG_DoG_2:
-# 192 "data/maps/Hospital6F/scripts.pory"
+# 194 "data/maps/Hospital6F/scripts.pory"
 	call Hospital6F_EventScript_DocG_CantG
 	goto Hospital6F_EventScript_DocG_DoG_1
 
 Hospital6F_EventScript_DocG_DoG_5:
-# 197 "data/maps/Hospital6F/scripts.pory"
+# 199 "data/maps/Hospital6F/scripts.pory"
 	special ChangeGen
 	goto Hospital6F_EventScript_DocG_DoG_1
 
 
 Hospital6F_EventScript_DocP::
-# 209 "data/maps/Hospital6F/scripts.pory"
-	lock
-# 210 "data/maps/Hospital6F/scripts.pory"
-	faceplayer
 # 211 "data/maps/Hospital6F/scripts.pory"
-	msgbox Hospital6F_Text_DocP_1, MSGBOX_YESNO
+	lock
 # 212 "data/maps/Hospital6F/scripts.pory"
-	closemessage
+	faceplayer
 # 213 "data/maps/Hospital6F/scripts.pory"
+	msgbox Hospital6F_Text_DocP_1, MSGBOX_YESNO
+# 214 "data/maps/Hospital6F/scripts.pory"
+	closemessage
+# 215 "data/maps/Hospital6F/scripts.pory"
 	compare VAR_RESULT, YES
 	goto_if_eq Hospital6F_EventScript_DocP_2
 Hospital6F_EventScript_DocP_1:
-# 216 "data/maps/Hospital6F/scripts.pory"
-	msgbox Hospital6F_Text_DocLobo_ComeBack
-# 217 "data/maps/Hospital6F/scripts.pory"
-	closemessage
 # 218 "data/maps/Hospital6F/scripts.pory"
+	msgbox Hospital6F_Text_DocLobo_ComeBack
+# 219 "data/maps/Hospital6F/scripts.pory"
+	closemessage
+# 220 "data/maps/Hospital6F/scripts.pory"
 	release
 	end
 
 Hospital6F_EventScript_DocP_2:
-# 214 "data/maps/Hospital6F/scripts.pory"
+# 216 "data/maps/Hospital6F/scripts.pory"
 	call Hospital6F_EventScript_DocP_ChooseMon
 	goto Hospital6F_EventScript_DocP_1
 
 
 Hospital6F_EventScript_DocP_ChooseMon::
-# 223 "data/maps/Hospital6F/scripts.pory"
-	msgbox Hospital6F_Text_DocP_WhichMon
-# 224 "data/maps/Hospital6F/scripts.pory"
-	special ChoosePartyMon
 # 225 "data/maps/Hospital6F/scripts.pory"
+	msgbox Hospital6F_Text_DocP_WhichMon
+# 226 "data/maps/Hospital6F/scripts.pory"
+	special ChoosePartyMon
+# 227 "data/maps/Hospital6F/scripts.pory"
 	compare VAR_0x8004, PARTY_SIZE
 	goto_if_ge Hospital6F_EventScript_DocP_ChooseMon_2
-# 229 "data/maps/Hospital6F/scripts.pory"
+# 231 "data/maps/Hospital6F/scripts.pory"
 	call Hospital6F_EventScript_DocP_DoP
 Hospital6F_EventScript_DocP_ChooseMon_1:
 	return
 
 Hospital6F_EventScript_DocP_ChooseMon_2:
-# 226 "data/maps/Hospital6F/scripts.pory"
+# 228 "data/maps/Hospital6F/scripts.pory"
 	call Hospital6F_EventScript_DocP_DeclineP
 	goto Hospital6F_EventScript_DocP_ChooseMon_1
 
 
 Hospital6F_EventScript_DocP_CantP::
-# 235 "data/maps/Hospital6F/scripts.pory"
+# 237 "data/maps/Hospital6F/scripts.pory"
 	msgbox Hospital6F_Text_DocP_CantP
-# 236 "data/maps/Hospital6F/scripts.pory"
+# 238 "data/maps/Hospital6F/scripts.pory"
 	release
 	return
 
 
 Hospital6F_EventScript_DocP_DeclineP::
-# 242 "data/maps/Hospital6F/scripts.pory"
+# 244 "data/maps/Hospital6F/scripts.pory"
 	msgbox Hospital6F_Text_DocP_DeclineP
-# 243 "data/maps/Hospital6F/scripts.pory"
+# 245 "data/maps/Hospital6F/scripts.pory"
 	release
 	return
 
 
 Hospital6F_EventScript_DocP_DoP::
-# 248 "data/maps/Hospital6F/scripts.pory"
+# 250 "data/maps/Hospital6F/scripts.pory"
 	specialvar VAR_RESULT, ScriptGetPartyMonSpecies
-# 249 "data/maps/Hospital6F/scripts.pory"
+# 251 "data/maps/Hospital6F/scripts.pory"
 	compare VAR_RESULT, SPECIES_EGG
 	goto_if_eq Hospital6F_EventScript_DocP_DoP_2
-# 253 "data/maps/Hospital6F/scripts.pory"
+# 255 "data/maps/Hospital6F/scripts.pory"
 	special ChangePersonality
 Hospital6F_EventScript_DocP_DoP_1:
 	return
 
 Hospital6F_EventScript_DocP_DoP_2:
-# 250 "data/maps/Hospital6F/scripts.pory"
+# 252 "data/maps/Hospital6F/scripts.pory"
 	call Hospital6F_EventScript_DocP_CantP
 	goto Hospital6F_EventScript_DocP_DoP_1
 
 
 Hospital6F_Text_DocLobo_ComeBack::
-# 259 "data/maps/Hospital6F/scripts.pory"
+# 261 "data/maps/Hospital6F/scripts.pory"
 	.string "Please don't forget I'm here and do\n"
 	.string "come back.$"
 
 Hospital6F_Text_DocLobo_1::
-# 263 "data/maps/Hospital6F/scripts.pory"
+# 265 "data/maps/Hospital6F/scripts.pory"
 	.string "I am a doctor of lobotomy. Would you be\n"
 	.string "interested in my services?$"
 
 Hospital6F_Text_DocLobo_WhichMon::
-# 267 "data/maps/Hospital6F/scripts.pory"
+# 269 "data/maps/Hospital6F/scripts.pory"
 	.string "Which {PKMN} should I lobotomize?$"
 
 Hospital6F_Text_DocLobo_DeclineLobo::
-# 271 "data/maps/Hospital6F/scripts.pory"
+# 273 "data/maps/Hospital6F/scripts.pory"
 	.string "Oh. I guess that means you must have\n"
 	.string "changed your mind.$"
 
 Hospital6F_Text_DocLobo_CantLobo::
-# 275 "data/maps/Hospital6F/scripts.pory"
+# 277 "data/maps/Hospital6F/scripts.pory"
 	.string "I am afraid I can't alter this egg.$"
 
 Hospital6F_Text_DocPS_ComeBack::
-# 279 "data/maps/Hospital6F/scripts.pory"
+# 281 "data/maps/Hospital6F/scripts.pory"
 	.string "Please don't forget I'm here and do\n"
 	.string "come back.$"
 
 Hospital6F_Text_DocPS_1::
-# 283 "data/maps/Hospital6F/scripts.pory"
+# 285 "data/maps/Hospital6F/scripts.pory"
 	.string "Hello. I perform plastic surgery. Would\n"
 	.string "you be interested in my services?$"
 
 Hospital6F_Text_DocPS_WhichMon::
-# 287 "data/maps/Hospital6F/scripts.pory"
+# 289 "data/maps/Hospital6F/scripts.pory"
 	.string "Which {PKMN} should I make beautiful?$"
 
 Hospital6F_Text_DocPS_DeclinePS::
-# 291 "data/maps/Hospital6F/scripts.pory"
+# 293 "data/maps/Hospital6F/scripts.pory"
 	.string "Oh. I guess that means you must have\n"
 	.string "changed your mind.$"
 
 Hospital6F_Text_DocPS_CantPS::
-# 295 "data/maps/Hospital6F/scripts.pory"
+# 297 "data/maps/Hospital6F/scripts.pory"
 	.string "I am afraid I can't alter this egg.$"
 
 Hospital6F_Text_DocG_ComeBack::
-# 299 "data/maps/Hospital6F/scripts.pory"
+# 301 "data/maps/Hospital6F/scripts.pory"
 	.string "Please don't forget I'm here and do\n"
 	.string "come back.$"
 
 Hospital6F_Text_DocG_1::
-# 303 "data/maps/Hospital6F/scripts.pory"
+# 305 "data/maps/Hospital6F/scripts.pory"
 	.string "Would you like to tranform your\n"
 	.string "pokemon?$"
 
 Hospital6F_Text_DocG_WhichMon::
-# 307 "data/maps/Hospital6F/scripts.pory"
+# 309 "data/maps/Hospital6F/scripts.pory"
 	.string "Which {PKMN} should I make beautiful?$"
 
 Hospital6F_Text_DocG_DeclineG::
-# 311 "data/maps/Hospital6F/scripts.pory"
+# 313 "data/maps/Hospital6F/scripts.pory"
 	.string "Oh. I guess that means you must have\n"
 	.string "changed your mind.$"
 
 Hospital6F_Text_DocG_CantG::
-# 315 "data/maps/Hospital6F/scripts.pory"
+# 317 "data/maps/Hospital6F/scripts.pory"
 	.string "I am afraid I can't alter this egg.$"
 
 Hospital6F_Text_DocP_ComeBack::
-# 319 "data/maps/Hospital6F/scripts.pory"
+# 321 "data/maps/Hospital6F/scripts.pory"
 	.string "Please don't forget I'm here and do\n"
 	.string "come back.$"
 
 Hospital6F_Text_DocP_1::
-# 323 "data/maps/Hospital6F/scripts.pory"
+# 325 "data/maps/Hospital6F/scripts.pory"
 	.string "Greetings. I'm a {PKMN} therapist. Are you\n"
 	.string "interested in therapy?$"
 
 Hospital6F_Text_DocP_WhichMon::
-# 327 "data/maps/Hospital6F/scripts.pory"
+# 329 "data/maps/Hospital6F/scripts.pory"
 	.string "Which {PKMN} needs professional help?$"
 
 Hospital6F_Text_DocP_DeclineP::
-# 331 "data/maps/Hospital6F/scripts.pory"
+# 333 "data/maps/Hospital6F/scripts.pory"
 	.string "Oh. I guess that means you must have\n"
 	.string "changed your mind.$"
 
 Hospital6F_Text_DocP_CantP::
-# 335 "data/maps/Hospital6F/scripts.pory"
+# 337 "data/maps/Hospital6F/scripts.pory"
 	.string "I am afraid I can't alter this egg.$"

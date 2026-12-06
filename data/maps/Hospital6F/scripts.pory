@@ -139,8 +139,10 @@ script Hospital6F_EventScript_DocPS_DoPS {
 		call (Hospital6F_EventScript_DocPS_CantPS)
 	}
 	else {
-		
+		fadescreenswapbuffers (FADE_TO_BLACK)
 		special (MakeShiny)
+		updatefollowingmon
+		fadescreenswapbuffers (FADE_FROM_BLACK)
 	}
 	return	
 }
