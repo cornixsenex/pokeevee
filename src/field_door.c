@@ -151,6 +151,7 @@ static const u16 sDoorNullPalette49[16] = {};
 
 // Cornix Custom
 static const u8 sDoorAnimTiles_AltGeneral[] = INCGFX_U8("graphics/door_anims/alt_general.png", ".4bpp");
+static const u8 sDoorAnimTiles_AltGymDoor[] = INCGFX_U8("graphics/door_anims/alt_gym.png", ".4bpp");
 
 #if IS_FRLG
 
@@ -316,8 +317,8 @@ static const u8 sDoorAnimPalettes_TrainerHillLobbyElevator[] = {7, 7, 7, 7, 7, 7
 static const u8 sDoorAnimPalettes_TrainerHillRoofElevator[] = {9, 9, 7, 7, 7, 7, 7, 7};
 
 // 
-static const u8 sDoorAnimPalettes_AltGeneralPokeCenter[] = {2, 2, 2, 2, 2, 2, 1, 1};
 static const u8 sDoorAnimPalettes_AltGeneralDoor[] = {2, 2, 2, 2, 2, 2, 2, 2};
+static const u8 sDoorAnimPalettes_AltGymDoor[] =  {1, 1, 2, 2, 2, 2, 2, 2};
 
 #if IS_FRLG
 
@@ -798,6 +799,8 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .tiles = sDoorAnimTiles_TrainerHillRoofElevator,
         .palettes = sDoorAnimPalettes_TrainerHillRoofElevator
     },
+	// CORNIX CUSTOMS 
+	
 	// ALT GENERAL
     {
         .metatileNum = METATILE_AltGeneral_Door,
@@ -807,21 +810,13 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .tiles = sDoorAnimTiles_AltGeneral,
         .palettes = sDoorAnimPalettes_AltGeneralDoor
     },
-	{
-        .metatileNum = METATILE_AltGeneral_Door_PokeCenter,
-        .tileset = &gTileset_AltGeneral,
-        .sound = DOOR_SOUND_SLIDING,
-        .size = DOOR_SIZE_1x2,
-        .tiles = sDoorAnimTiles_PokeCenter,
-        .palettes = sDoorAnimPalettes_AltGeneralPokeCenter
-    },
     {
         .metatileNum = METATILE_AltGeneral_Door_Gym,
         .tileset = &gTileset_AltGeneral,
         .sound = DOOR_SOUND_SLIDING,
         .size = DOOR_SIZE_1x2,
-        .tiles = sDoorAnimTiles_Gym,
-        .palettes = sDoorAnimPalettes_General
+        .tiles = sDoorAnimTiles_AltGymDoor,
+        .palettes = sDoorAnimPalettes_AltGymDoor
     },
 	{
         .metatileNum = METATILE_AltGeneral_Door_PokeMart,
