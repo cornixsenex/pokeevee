@@ -65,5 +65,6 @@ extern const struct Tileset gTileset_TrainerTower;
 // Cornix Customs
 extern const struct Tileset gTileset_Hospital;
 extern const struct Tileset gTileset_AltGeneral;
+extern const struct Tileset gTileset_Nidea;
 
 #endif //GUARD_tilesets_H

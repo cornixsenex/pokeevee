@@ -602,6 +602,9 @@
 // gTileset_MtEmber
 #define METATILE_MtEmber_CaveEntrance  0x946
 
+// gTileset_Nidea
+#define METATILE_Nidea_GreenHouseDoor  0x8EA
+
 // gTileset_Pacifidlog
 #define METATILE_Pacifidlog_Door                               0x81A
 #define METATILE_Pacifidlog_FloatingLogs_HorizontalLeft        0x850

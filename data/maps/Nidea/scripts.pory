@@ -1,1 +1,8 @@
 mapscripts Nidea_MapScripts {}
+
+script Nidea_Script_Sign {
+	givemon (SPECIES_MEW, 50)
+	giveitem (ITEM_TM51)
+	closemessage
+	end
+}

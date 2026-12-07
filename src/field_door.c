@@ -149,11 +149,26 @@ static const u16 sDoorNullPalette48[16] = {};
 static const u8 sDoorAnimTiles_TrainerHillRoofElevator[] = INCGFX_U8("graphics/door_anims/trainer_hill_roof_elevator.png", ".4bpp");
 static const u16 sDoorNullPalette49[16] = {};
 
-// Cornix Custom
+// Cornix Custom CUSTOM custom CORNIX cornix
+//
+
+// alt general Alt General ALT GENERAL
 static const u8 sDoorAnimTiles_AltGeneral[] = INCGFX_U8("graphics/door_anims/alt_general.png", ".4bpp");
+static const u8 sDoorAnimPalettes_AltGeneralDoor[] = {2, 2, 2, 2, 2, 2, 2, 2};
+
 static const u8 sDoorAnimTiles_AltPokeCenter[] = INCGFX_U8("graphics/door_anims/alt_poke_center.png", ".4bpp");
+static const u8 sDoorAnimPalettes_AltPokeCenter[] =  {2, 2, 2, 2, 2, 2, 1, 1};
+
 static const u8 sDoorAnimTiles_AltGymDoor[] = INCGFX_U8("graphics/door_anims/alt_gym.png", ".4bpp");
+static const u8 sDoorAnimPalettes_AltGymDoor[] =  {1, 1, 2, 2, 2, 2, 2, 2};
+
 static const u8 sDoorAnimTiles_AltPokeMart[] = INCGFX_U8("graphics/door_anims/alt_poke_mart.png", ".4bpp");
+static const u8 sDoorAnimPalettes_AltPokeMart[] = {1, 1, 2, 2, 2, 2, 1, 1};
+
+// Nidea
+static const u8 sDoorAnimTiles_NideaGreenHouse[] = INCGFX_U8("graphics/door_anims/nidea_green_house.png", ".4bpp");
+static const u8 sDoorAnimPalettes_NideaGreenHouse[] = {6, 6, 6, 6, 6, 6, 6, 6};
+
 
 #if IS_FRLG
 
@@ -318,11 +333,6 @@ static const u8 sDoorAnimPalettes_BattleTentInterior[] = {9, 9, 9, 9, 9, 9, 9, 9
 static const u8 sDoorAnimPalettes_TrainerHillLobbyElevator[] = {7, 7, 7, 7, 7, 7, 7, 7};
 static const u8 sDoorAnimPalettes_TrainerHillRoofElevator[] = {9, 9, 7, 7, 7, 7, 7, 7};
 
-// 
-static const u8 sDoorAnimPalettes_AltGeneralDoor[] = {2, 2, 2, 2, 2, 2, 2, 2};
-static const u8 sDoorAnimPalettes_AltPokeCenter[] =  {2, 2, 2, 2, 2, 2, 1, 1};
-static const u8 sDoorAnimPalettes_AltGymDoor[] =  {1, 1, 2, 2, 2, 2, 2, 2};
-static const u8 sDoorAnimPalettes_AltPokeMart[] = {1, 1, 2, 2, 2, 2, 1, 1};
 
 #if IS_FRLG
 
@@ -803,7 +813,7 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .tiles = sDoorAnimTiles_TrainerHillRoofElevator,
         .palettes = sDoorAnimPalettes_TrainerHillRoofElevator
     },
-	// CORNIX CUSTOMS 
+	// CORNIX CUSTOMS cornix custom Cornix Custom
 	
 	// ALT GENERAL
     {
@@ -837,6 +847,15 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .size = DOOR_SIZE_1x2,
         .tiles = sDoorAnimTiles_AltPokeMart,
         .palettes = sDoorAnimPalettes_AltPokeMart
+    },
+	// Nidea
+    {
+        .metatileNum = METATILE_Nidea_GreenHouseDoor,
+        .tileset = &gTileset_Nidea,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_NideaGreenHouse,
+        .palettes = sDoorAnimPalettes_NideaGreenHouse
     },
 #else
     {
