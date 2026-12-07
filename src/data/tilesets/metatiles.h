@@ -514,3 +514,6 @@ const u16 gMetatileAttributes_HallOfFame[] = INCBIN_U16("data/tilesets/secondary
 
 const u16 gMetatiles_AltGeneral[] = INCBIN_U16("data/tilesets/primary/alt_general/metatiles.bin");
 const u16 gMetatileAttributes_AltGeneral[] = INCBIN_U16("data/tilesets/primary/alt_general/metatile_attributes.bin");
+
+const u16 gMetatiles_Nidea[] = INCBIN_U16("data/tilesets/secondary/nidea/metatiles.bin");
+const u16 gMetatileAttributes_Nidea[] = INCBIN_U16("data/tilesets/secondary/nidea/metatile_attributes.bin");

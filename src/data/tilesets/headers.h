@@ -1919,3 +1919,14 @@ const struct Tileset gTileset_AltGeneral =
     .metatileAttributes = gMetatileAttributes_AltGeneral,
     .callback = InitTilesetAnim_AltGeneral,
 };
+
+const struct Tileset gTileset_Nidea =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Nidea,
+    .palettes = gTilesetPalettes_Nidea,
+    .metatiles = gMetatiles_Nidea,
+    .metatileAttributes = gMetatileAttributes_Nidea,
+    .callback = NULL,
+};

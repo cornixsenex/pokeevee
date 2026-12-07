@@ -3717,3 +3717,22 @@ const u16 gTilesetPalettes_AltGeneral[][16] =
 };
 
 const u32 gTilesetTiles_AltGeneral[] = INCBIN_U32("data/tilesets/primary/alt_general/tiles.4bpp.lz");
+
+const u16 gTilesetPalettes_Nidea[][16] =
+{
+    INCBIN_U16("data/tilesets/secondary/nidea/palettes/00.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/nidea/palettes/01.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/nidea/palettes/02.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/nidea/palettes/03.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/nidea/palettes/04.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/nidea/palettes/05.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/nidea/palettes/06.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/nidea/palettes/07.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/nidea/palettes/08.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/nidea/palettes/09.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/nidea/palettes/10.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/nidea/palettes/11.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/nidea/palettes/12.gbapal"),
+};
+
+const u32 gTilesetTiles_Nidea[] = INCBIN_U32("data/tilesets/secondary/nidea/tiles.4bpp.lz");
