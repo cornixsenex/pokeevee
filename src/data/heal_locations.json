@@ -351,8 +351,8 @@
     {
       "id": "HEAL_LOCATION_NIDEA",
       "map": "MAP_NIDEA",
-      "x": -2,
-      "y": -2
+      "x": 16,
+      "y": -3
     }
   ]
 }

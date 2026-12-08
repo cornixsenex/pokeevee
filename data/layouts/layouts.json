@@ -11868,8 +11868,8 @@
     {
       "id": "LAYOUT_NIDEA",
       "name": "Nidea_Layout",
-      "width": 26,
-      "height": 26,
+      "width": 42,
+      "height": 39,
       "primary_tileset": "gTileset_AltGeneral",
       "secondary_tileset": "gTileset_Nidea",
       "border_filepath": "data/layouts/Nidea/border.bin",
