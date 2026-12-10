@@ -34,6 +34,9 @@ alphacerz
 	collum tiles
 deadheroalistair
 	tiles
+	alt general trees
+	alt general sideways stairs
+	ORAS tileset
 alienortilesheet
 	montgomery path tiles
 RavePossum
@@ -57,3 +60,13 @@ thesixthsaint
 	>Ganondorf trainer sprite
 GriffinRichards GriffinR
 	>Invisible Kecleon
+Team Aqua Hangout
+	>Asset repo
+fisham33
+	>alt general white flowers
+	>alt general rock climb tiles
+skidmarc25
+	>alt general trees
+leob0505
+	>ORAS tileset
+
