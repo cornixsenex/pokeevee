@@ -169,6 +169,9 @@ static const u8 sDoorAnimPalettes_AltPokeMart[] = {1, 1, 2, 2, 2, 2, 1, 1};
 static const u8 sDoorAnimTiles_NideaGreenHouse[] = INCGFX_U8("graphics/door_anims/nidea_green_house.png", ".4bpp");
 static const u8 sDoorAnimPalettes_NideaGreenHouse[] = {6, 6, 6, 6, 6, 6, 6, 6};
 
+static const u8 sDoorAnimTiles_NideaLittlerootHouse[] = INCGFX_U8("graphics/door_anims/nidea_littleroot.png", ".4bpp");
+static const u8 sDoorAnimPalettes_NideaLittlerootHouse[] = {8, 8, 8, 8, 8, 8, 8, 8};
+
 
 #if IS_FRLG
 
@@ -856,6 +859,14 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .size = DOOR_SIZE_1x2,
         .tiles = sDoorAnimTiles_NideaGreenHouse,
         .palettes = sDoorAnimPalettes_NideaGreenHouse
+    },
+    {
+        .metatileNum = METATILE_Nidea_LittlerootHouseDoor,
+        .tileset = &gTileset_Nidea,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_NideaLittlerootHouse,
+        .palettes = sDoorAnimPalettes_NideaLittlerootHouse
     },
 #else
     {

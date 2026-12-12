@@ -69,4 +69,7 @@ skidmarc25
 	>alt general trees
 leob0505
 	>ORAS tileset
-
+AGSMGMaster64 
+	>fix tileset animation overlap (empty end of secondary tiles)
+mudskipper13
+	>fix DNS tinting field pics

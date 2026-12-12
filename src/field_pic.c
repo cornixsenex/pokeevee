@@ -1,9 +1,11 @@
 #include "global.h"
 #include "event_data.h"
 #include "decompress.h"
+#include "palette.h"
 #include "sprite.h"
 
 #define TAG_PIC 0x3333
+#define PIC_PAL_TAG(id) ((TAG_PIC + (id)) | BLEND_IMMUNE_FLAG)
 
 struct Pic
 {
@@ -573,7 +575,7 @@ void LoadFieldPic(void)
 
     if (IndexOfSpritePaletteTag(TAG_PIC + id) == 0xFF)
     {
-        palSheet.tag = TAG_PIC + id;
+        palSheet.tag = PIC_PAL_TAG(id);
         palSheet.data = sPics[id].pal;
 
         LoadSpritePalette(&palSheet);
@@ -585,7 +587,8 @@ void LoadFieldPic(void)
 
     spriteTempl = gDummySpriteTemplate;
     spriteTempl.oam = &oam;
-    spriteTempl.paletteTag = spriteTempl.tileTag = TAG_PIC + id;
+	spriteTempl.tileTag = TAG_PIC + id;
+    spriteTempl.paletteTag =  PIC_PAL_TAG(id);
     if (sPics[id].callback)
         spriteTempl.callback = sPics[id].callback;
     if (sPics[id].anims)
@@ -641,7 +644,7 @@ void DestroyFieldPic(void)
 
     if (id != 0xFF)
     {
-        FreeSpritePaletteByTag(TAG_PIC + id);
+        FreeSpritePaletteByTag(PIC_PAL_TAG(id));
         FreeSpriteTilesByTag(TAG_PIC + id);
     }
 }
