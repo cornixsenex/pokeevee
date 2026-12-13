@@ -15,28 +15,28 @@
   "connections": [
     {
       "map": "MAP_VIA_FLOREA",
-      "offset": 6,
+      "offset": 0,
       "direction": "right"
     }
   ],
   "object_events": [],
   "warp_events": [
     {
-      "x": 21,
+      "x": 28,
       "y": 16,
       "elevation": 0,
       "dest_map": "MAP_NIDEA",
       "dest_warp_id": "0"
     },
     {
-      "x": 23,
+      "x": 30,
       "y": 7,
       "elevation": 0,
       "dest_map": "MAP_NIDEA",
       "dest_warp_id": "1"
     },
     {
-      "x": 30,
+      "x": 37,
       "y": 5,
       "elevation": 0,
       "dest_map": "MAP_NIDEA",

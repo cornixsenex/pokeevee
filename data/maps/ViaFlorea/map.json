@@ -15,7 +15,7 @@
   "connections": [
     {
       "map": "MAP_NIDEA",
-      "offset": -6,
+      "offset": 0,
       "direction": "left"
     }
   ],
