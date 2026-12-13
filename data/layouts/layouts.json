@@ -11874,6 +11874,16 @@
       "secondary_tileset": "gTileset_Nidea",
       "border_filepath": "data/layouts/Nidea/border.bin",
       "blockdata_filepath": "data/layouts/Nidea/map.bin"
+    },
+    {
+      "id": "LAYOUT_VIA_FLOREA",
+      "name": "ViaFlorea_Layout",
+      "width": 20,
+      "height": 40,
+      "primary_tileset": "gTileset_AltGeneral",
+      "secondary_tileset": "gTileset_Nidea",
+      "border_filepath": "data/layouts/ViaFlorea/border.bin",
+      "blockdata_filepath": "data/layouts/ViaFlorea/map.bin"
     }
   ]
 }
