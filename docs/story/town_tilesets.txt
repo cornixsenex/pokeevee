@@ -6,22 +6,32 @@ Nidea
 		Littleroot 1 story
 Alba
 	School
+		Littleroot Lab
 	House
+		Lilycove Brown
 Salix
 	Garden
 	House
+		Verdanturn / Mauvill Green House
 Porto
 	House
 		Rustboro
 Peccadum
 	Game Corner
+		Mauville Game Corner
 	House
+		Mauville Purple Yellow
 Robusta
-	Poketech Tower
-	House
+	Poketech Tower (TM and Ball Store)
+		Ever Grande Tower
+	Apartment Buildings
+		Lilycove Department Store
+	Theater
+		Eastern Palace
 Pugna
 	Dojo
 	House
+		Mossdeep House
 Deseret / Arida
 	Museum
 	House
@@ -32,17 +42,22 @@ Quadrae
 Sabina Nova
 	Grave Tower
 	House
+		Lilycove Blue Violet
 Numina
 	House
+		Slateport Purple
 	Sanctuary	
 Baiae
 	House
+		Dewford Blue and White
 	Surf School
 Urbia
 	House
 		Battle Tower Future Houses
 	Rocket Tower
+		Battle Fronteir Tower
 	Hospital / Clinic
+		Battle Frontier "Shop" or Deoxys Tent
 Palmetum
 	House
 		Fortree / Pacifidlog
@@ -122,16 +137,11 @@ Battle Fronteir
 #generic houses
 General Red
 Slateport Purple
-Mauville Purple Yellow
 Mauville Purple Grey
 Mauvill Yellow Brick
-Lilycove Blue
-Lilycove Brown
-Mossdeep Armory 
-Littleroot Lab
-Dewford Blue and White
 TAAR Brick City
 TAAR Small town w/ lab
+
 $Rustboro
 $Fortree Tree Hut
 $Sootopolis Stone huts
@@ -139,6 +149,9 @@ $Littleroot Brenden
 $Fallarbor Slabs
 $Pacifidlog Huts
 $Battlefronteir
-
-
-
+$Verdanturf Green
+$Mauville Purple Yellow
+$Lilycove Brown
+$Dewford Blue and White
+$Lilycove Blue
+$Mossdeep Armory 
