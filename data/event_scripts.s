@@ -2030,3 +2030,5 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/Nidea/scripts.inc"
 
 	.include "data/maps/ViaFlorea/scripts.inc"
+
+	.include "data/maps/Alba/scripts.inc"

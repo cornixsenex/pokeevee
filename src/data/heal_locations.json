@@ -353,6 +353,12 @@
       "map": "MAP_NIDEA",
       "x": 7,
       "y": 0
+    },
+    {
+      "id": "HEAL_LOCATION_VIA_FLOREA",
+      "map": "MAP_VIA_FLOREA",
+      "x": 10,
+      "y": 32
     }
   ]
 }

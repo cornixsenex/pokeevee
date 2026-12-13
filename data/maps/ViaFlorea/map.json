@@ -17,6 +17,11 @@
       "map": "MAP_NIDEA",
       "offset": 0,
       "direction": "left"
+    },
+    {
+      "map": "MAP_ALBA",
+      "offset": 38,
+      "direction": "right"
     }
   ],
   "object_events": [],

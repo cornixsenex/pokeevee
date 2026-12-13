@@ -1,0 +1,144 @@
+#HESPERA
+Nidea
+	Player / Leaf house
+		Littleroot 2 story
+	House
+		Littleroot 1 story
+Alba
+	School
+	House
+Salix
+	Garden
+	House
+Porto
+	House
+		Rustboro
+Peccadum
+	Game Corner
+	House
+Robusta
+	Poketech Tower
+	House
+Pugna
+	Dojo
+	House
+Deseret / Arida
+	Museum
+	House
+		Sootopolis Stone Huts
+Quadrae
+	House
+		Fallarbor Slabs
+Sabina Nova
+	Grave Tower
+	House
+Numina
+	House
+	Sanctuary	
+Baiae
+	House
+	Surf School
+Urbia
+	House
+		Battle Tower Future Houses
+	Rocket Tower
+	Hospital / Clinic
+Palmetum
+	House
+		Fortree / Pacifidlog
+Nix
+	Snow: House / Mart / Center
+	Temple
+Pyramis
+
+
+
+#EMERALD
+General
+Red House
+	Gym
+Slateport
+	Purple House
+	Warehouse 1
+	Warehouse 2
+	Museum / Aquatic
+	Green Canopy
+Deoxy Tent
+Mauville
+	Purple Yellow House
+	Purple Grey House
+	Purple Yellow Brick House
+	Game corner
+	Green House
+	mirage tower
+Rustboro
+Devon
+	Grey Warehouse
+	Beige Warehouse
+	Briney Hut
+	Flower / Fish Building
+Fortree
+Tree Hut
+	Weather Inst.
+Lilycove
+	Museum / Palace
+	Department Store
+	Blue House
+	Brown House
+	Contest Hall 
+	Warehouse
+Mossdeep
+	Red "armory" house
+	Space Center
+Sootopolis
+	Stone Huts
+Ever Grande
+	Red Tower
+Littleroot
+	Brendan House (1 and 2 story!)
+	Lab
+Dewford
+	Blue and White house
+	Pier
+	(unused?) red tower?
+Lavaridge
+	Ski Lift
+Fallarbor
+	Slabs house
+Pacifidlog
+	Wood Huts
+	Rayquaza tower
+Battle Fronteir
+	Red Smooth "future" houses
+	Orange and Blue convention center
+	Yellow "marshmellow" building
+	Snake
+	Huge Tower
+	"deoxys" building (not tent, like a store)
+	Eastern Palace
+	"dojo"
+	Pyramid
+
+#generic houses
+General Red
+Slateport Purple
+Mauville Purple Yellow
+Mauville Purple Grey
+Mauvill Yellow Brick
+Lilycove Blue
+Lilycove Brown
+Mossdeep Armory 
+Littleroot Lab
+Dewford Blue and White
+TAAR Brick City
+TAAR Small town w/ lab
+$Rustboro
+$Fortree Tree Hut
+$Sootopolis Stone huts
+$Littleroot Brenden
+$Fallarbor Slabs
+$Pacifidlog Huts
+$Battlefronteir
+
+
+
