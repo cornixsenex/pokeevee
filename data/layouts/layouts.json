@@ -11888,7 +11888,7 @@
     {
       "id": "LAYOUT_ALBA",
       "name": "Alba_Layout",
-      "width": 20,
+      "width": 27,
       "height": 57,
       "primary_tileset": "gTileset_AltGeneral",
       "secondary_tileset": "gTileset_Nidea",
