@@ -11891,7 +11891,7 @@
       "width": 20,
       "height": 20,
       "primary_tileset": "gTileset_AltGeneral",
-      "secondary_tileset": "gTileset_Petalburg",
+      "secondary_tileset": "gTileset_Nidea",
       "border_filepath": "data/layouts/Alba/border.bin",
       "blockdata_filepath": "data/layouts/Alba/map.bin"
     }
