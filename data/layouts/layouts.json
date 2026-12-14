@@ -11924,6 +11924,26 @@
       "secondary_tileset": "gTileset_BrendansMaysHouse",
       "border_filepath": "data/layouts/Nidea_LeafHouse_1F/border.bin",
       "blockdata_filepath": "data/layouts/Nidea_LeafHouse_1F/map.bin"
+    },
+    {
+      "id": "LAYOUT_NIDEA_LEAF_HOUSE_2F",
+      "name": "Nidea_LeafHouse_2F_Layout",
+      "width": 8,
+      "height": 7,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_BrendansMaysHouse",
+      "border_filepath": "data/layouts/Nidea_LeafHouse_2F/border.bin",
+      "blockdata_filepath": "data/layouts/Nidea_LeafHouse_2F/map.bin"
+    },
+    {
+      "id": "LAYOUT_NIDEA_RIVAL_HOUSE",
+      "name": "Nidea_RivalHouse_Layout",
+      "width": 8,
+      "height": 9,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_BrendansMaysHouse",
+      "border_filepath": "data/layouts/Nidea_RivalHouse/border.bin",
+      "blockdata_filepath": "data/layouts/Nidea_RivalHouse/map.bin"
     }
   ]
 }

@@ -22,11 +22,12 @@
   "object_events": [],
   "warp_events": [
     {
-      "x": 28,
+      "warp_id": "WARP_NIDEA_PLAYERS_HOUSE",
+      "x": 29,
       "y": 16,
       "elevation": 0,
-      "dest_map": "MAP_NIDEA",
-      "dest_warp_id": "0"
+      "dest_map": "MAP_NIDEA_PLAYER_HOUSE_1F",
+      "dest_warp_id": "1"
     },
     {
       "x": 30,
@@ -36,7 +37,7 @@
       "dest_warp_id": "1"
     },
     {
-      "x": 37,
+      "x": 38,
       "y": 5,
       "elevation": 0,
       "dest_map": "MAP_NIDEA",

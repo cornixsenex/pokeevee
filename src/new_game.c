@@ -137,7 +137,7 @@ static void ClearFrontierRecord(void)
 // Should be a different func all together tbh but lazy
 static void WarpToTruck(void)
 {
-    SetWarpDestination(MAP_GROUP(MAP_LOONIX_INSIDE_REAL_F2), MAP_NUM(MAP_LOONIX_INSIDE_REAL_F2), WARP_ID_NONE, 1, 5);
+    SetWarpDestination(MAP_GROUP(MAP_NIDEA_PLAYER_HOUSE_2F), MAP_NUM(MAP_NIDEA_PLAYER_HOUSE_2F), WARP_ID_NONE, 1, 4);
 //    if (IS_FRLG)
 //        SetWarpDestination(MAP_GROUP(MAP_PALLET_TOWN_PLAYERS_HOUSE_2F), MAP_NUM(MAP_PALLET_TOWN_PLAYERS_HOUSE_2F), WARP_ID_NONE, 6, 6);
 //    else
