@@ -2036,3 +2036,5 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/Nidea_PlayerHouse_1F/scripts.inc"
 
 	.include "data/maps/Nidea_PlayerHouse_2F/scripts.inc"
+
+	.include "data/maps/Nidea_LeafHouse_1F/scripts.inc"
