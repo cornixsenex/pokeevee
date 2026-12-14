@@ -11894,6 +11894,16 @@
       "secondary_tileset": "gTileset_Nidea",
       "border_filepath": "data/layouts/Alba/border.bin",
       "blockdata_filepath": "data/layouts/Alba/map.bin"
+    },
+    {
+      "id": "LAYOUT_NIDEA_PLAYER_HOUSE_1F",
+      "name": "Nidea_PlayerHouse_1F_Layout",
+      "width": 10,
+      "height": 10,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_BrendansMaysHouse",
+      "border_filepath": "data/layouts/Nidea_PlayerHouse_1F/border.bin",
+      "blockdata_filepath": "data/layouts/Nidea_PlayerHouse_1F/map.bin"
     }
   ]
 }

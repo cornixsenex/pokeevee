@@ -78,7 +78,8 @@
     "gMapGroup_IndoorTwoIslandRoute_Frlg",
     "gMapGroup_IndoorSixIslandRoute_Frlg",
     "gMapGroup_IndoorSevenIslandRoute_Frlg",
-    "gMapGroup_Hespera"
+    "gMapGroup_Hespera",
+    "gMapGroup_IndoorNidea"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1444,5 +1445,8 @@
     "Nidea",
     "ViaFlorea",
     "Alba"
+  ],
+  "gMapGroup_IndoorNidea": [
+    "Nidea_PlayerHouse_1F"
   ]
 }
