@@ -15,7 +15,7 @@
   "connections": [
     {
       "map": "MAP_VIA_FLOREA",
-      "offset": -35,
+      "offset": -2,
       "direction": "left"
     }
   ],
