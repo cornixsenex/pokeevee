@@ -11898,12 +11898,22 @@
     {
       "id": "LAYOUT_NIDEA_PLAYER_HOUSE_1F",
       "name": "Nidea_PlayerHouse_1F_Layout",
-      "width": 13,
-      "height": 11,
+      "width": 12,
+      "height": 10,
       "primary_tileset": "gTileset_Building",
       "secondary_tileset": "gTileset_BrendansMaysHouse",
       "border_filepath": "data/layouts/Nidea_PlayerHouse_1F/border.bin",
       "blockdata_filepath": "data/layouts/Nidea_PlayerHouse_1F/map.bin"
+    },
+    {
+      "id": "LAYOUT_NIDEA_PLAYER_HOUSE_2F",
+      "name": "Nidea_PlayerHouse_2F_Layout",
+      "width": 8,
+      "height": 7,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_BrendansMaysHouse",
+      "border_filepath": "data/layouts/Nidea_PlayerHouse_2F/border.bin",
+      "blockdata_filepath": "data/layouts/Nidea_PlayerHouse_2F/map.bin"
     }
   ]
 }
