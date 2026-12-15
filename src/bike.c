@@ -1710,10 +1710,11 @@ void Bike_HandleBumpySlopeJump(void)
     }
 }
 
+// I am making it so you can always run - why is this in bike.c? - CS 261214
 bool32 IsRunningDisallowed(u8 metatile)
 {
-    if ((OW_RUNNING_INDOORS == GEN_3 && !gMapHeader.allowRunning) || IsRunningDisallowedByMetatile(metatile) == TRUE)
-        return TRUE;
+//    if ((OW_RUNNING_INDOORS == GEN_3 && !gMapHeader.allowRunning) || IsRunningDisallowedByMetatile(metatile) == TRUE)
+//        return TRUE;
 
     return FALSE;
 }

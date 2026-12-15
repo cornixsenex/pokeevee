@@ -1260,7 +1260,8 @@ bool8 CanUseDigOrEscapeRopeOnCurMap(void)
         return FALSE;
     }
 
-    if (gMapHeader.allowEscaping)
+	// Only use escape rope / dig underground
+    if (gMapHeader.mapType == MAP_TYPE_UNDERGROUND)
         return TRUE;
     else
         return FALSE;

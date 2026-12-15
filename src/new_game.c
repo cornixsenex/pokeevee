@@ -161,6 +161,22 @@ void ResetMenuAndMonGlobals(void)
     ResetPokeblockScrollPositions();
 }
 
+static void Cornix_InitGameData(void)
+{
+	// Enable running from start
+	FlagSet(FLAG_RECEIVED_RUNNING_SHOES);
+	FlagSet(FLAG_SYS_B_DASH);
+	
+	// Start game with auto run DISABLED
+	gSaveBlock2Ptr->autoRun = FALSE;
+
+	// Init Level cap?
+	//	VarSet()
+	
+	return;
+	
+}
+
 void NewGameInitData(void)
 {
 #if IS_FRLG
@@ -237,6 +253,7 @@ void NewGameInitData(void)
     ResetItemFlags();
     ResetDexNav();
     ClearFollowerNPCData();
+	Cornix_InitGameData();// Cornix Set Flags / Vars
 }
 
 static void ResetMiniGamesRecords(void)
