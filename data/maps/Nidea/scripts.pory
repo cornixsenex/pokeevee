@@ -1,8 +1,11 @@
 mapscripts Nidea_MapScripts {}
 
 script Nidea_Script_Sign {
-	givemon (SPECIES_MEW, 50)
-	giveitem (ITEM_TM51)
+	msgbox (Nidea_Text_Sign)
 	closemessage
 	end
+}
+
+text Nidea_Text_Sign {
+	format("Nidea\nWhere Spring Never Ends")
 }

@@ -4,10 +4,13 @@ Nidea_MapScripts::
 
 Nidea_Script_Sign::
 # 4 "data/maps/Nidea/scripts.pory"
-	givemon SPECIES_MEW, 50
+	msgbox Nidea_Text_Sign
 # 5 "data/maps/Nidea/scripts.pory"
-	giveitem ITEM_TM51
-# 6 "data/maps/Nidea/scripts.pory"
 	closemessage
 	end
 
+
+Nidea_Text_Sign::
+# 9 "data/maps/Nidea/scripts.pory"
+	.string "Nidea\n"
+	.string "Where Spring Never Ends$"
