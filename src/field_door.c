@@ -172,6 +172,12 @@ static const u8 sDoorAnimPalettes_NideaGreenHouse[] = {6, 6, 6, 6, 6, 6, 6, 6};
 static const u8 sDoorAnimTiles_NideaLittlerootHouse[] = INCGFX_U8("graphics/door_anims/nidea_littleroot.png", ".4bpp");
 static const u8 sDoorAnimPalettes_NideaLittlerootHouse[] = {8, 8, 8, 8, 8, 8, 8, 8};
 
+static const u8 sDoorAnimTiles_NideaLab[] = INCGFX_U8("graphics/door_anims/nidea_lab.png", ".4bpp");
+static const u8 sDoorAnimPalettes_NideaLab[] = {9, 9, 9, 9, 9, 9, 9, 9};
+
+static const u8 sDoorAnimTiles_NideaWooden[] = INCGFX_U8("graphics/door_anims/nidea_wood.png", ".4bpp");
+static const u8 sDoorAnimPalettes_NideaWooden[] = {10, 10, 10, 10, 10, 10, 10, 10};
+
 
 #if IS_FRLG
 
@@ -867,6 +873,22 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .size = DOOR_SIZE_1x2,
         .tiles = sDoorAnimTiles_NideaLittlerootHouse,
         .palettes = sDoorAnimPalettes_NideaLittlerootHouse
+    },
+    {
+        .metatileNum = METATILE_Nidea_LabDoor,
+        .tileset = &gTileset_Nidea,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_NideaLab,
+        .palettes = sDoorAnimPalettes_NideaLab
+    },
+    {
+        .metatileNum = METATILE_Nidea_WoodenDoor,
+        .tileset = &gTileset_Nidea,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_NideaWooden,
+        .palettes = sDoorAnimPalettes_NideaWooden
     },
 #else
     {

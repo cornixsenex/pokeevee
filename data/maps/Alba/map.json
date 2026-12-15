@@ -20,7 +20,36 @@
     }
   ],
   "object_events": [],
-  "warp_events": [],
+  "warp_events": [
+    {
+      "x": 5,
+      "y": 39,
+      "elevation": 0,
+      "dest_map": "MAP_ALBA",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 15,
+      "y": 36,
+      "elevation": 0,
+      "dest_map": "MAP_ALBA",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 5,
+      "y": 47,
+      "elevation": 0,
+      "dest_map": "MAP_ALBA",
+      "dest_warp_id": "3"
+    },
+    {
+      "x": 13,
+      "y": 44,
+      "elevation": 0,
+      "dest_map": "MAP_ALBA",
+      "dest_warp_id": "4"
+    }
+  ],
   "coord_events": [],
   "bg_events": []
 }

@@ -604,7 +604,9 @@
 
 // gTileset_Nidea
 #define METATILE_Nidea_GreenHouseDoor       0x8EA
+#define METATILE_Nidea_LabDoor              0x974
 #define METATILE_Nidea_LittlerootHouseDoor  0x919
+#define METATILE_Nidea_WoodenDoor           0x9A9
 
 // gTileset_Pacifidlog
 #define METATILE_Pacifidlog_Door                               0x81A
