@@ -29,7 +29,7 @@ Statio Electrica
 		>Guard the powerplant
 Draco Inferior
 Via Pastoralis
-Robusta
+Robusta / Urbia
 [Sewer]
 Techne Corp
 	Blue III
@@ -65,7 +65,7 @@ Numina
 Via Vallonia
 Baiae
 Via Tranquilla
-Urbia
+Urbia (Innovation without limits)
 Arx Regni
 	Blue V
 		Before: Stay back! I got this far I dont need anyone's help. If I can't beat you here and now I dont deserve to face Rex or Mew!

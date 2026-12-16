@@ -1,1 +1,12 @@
 mapscripts Alba_MapScripts {}
+
+script Alba_Script_TownSign {
+	msgbox (Alba_Text_TownSign)
+	closemessage
+	end
+}
+
+text Alba_Text_TownSign {
+	format("ALBA\nWhere Sawsbuck have the right of way.")
+}
+

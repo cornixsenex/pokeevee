@@ -107,7 +107,7 @@
 //ACTUALLY HERE BEGINS THE USABLE VARS
 
 #define VAR_LITTLEROOT_TOWN_STATE                        0x4050
-#define VAR_OLDALE_TOWN_STATE                            0x4051
+#define VAR_STORY                                        0x4051 // Master var - See docs/story/var_story.md
 #define VAR_LEAF_ROAD_TO_ARDOR           			     0x4052 // Track Leaf to Ardor story - Multiple Maps
 																// 0: Start
 																// 1: After Church scene - trigger on the road

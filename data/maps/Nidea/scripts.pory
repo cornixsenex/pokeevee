@@ -1,11 +1,11 @@
 mapscripts Nidea_MapScripts {}
 
-script Nidea_Script_Sign {
-	msgbox (Nidea_Text_Sign)
+script Nidea_Script_TownSign {
+	msgbox (Nidea_Text_TownSign)
 	closemessage
 	end
 }
 
-text Nidea_Text_Sign {
-	format("Nidea\nWhere Spring Never Ends")
+text Nidea_Text_TownSign {
+	format("NIDEA\nA quiet corner of Hespera.")
 }
