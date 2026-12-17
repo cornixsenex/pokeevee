@@ -79,7 +79,8 @@
     "gMapGroup_IndoorSixIslandRoute_Frlg",
     "gMapGroup_IndoorSevenIslandRoute_Frlg",
     "gMapGroup_Hespera",
-    "gMapGroup_IndoorNidea"
+    "gMapGroup_IndoorNidea",
+    "gMapGroup_IndoorAlba"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1452,5 +1453,8 @@
     "Nidea_LeafHouse_1F",
     "Nidea_LeafHouse_2F",
     "Nidea_RivalHouse"
+  ],
+  "gMapGroup_IndoorAlba": [
+    "Alba_PokemonCenter"
   ]
 }
