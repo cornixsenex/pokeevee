@@ -1392,15 +1392,16 @@ static u8 CreatePokecenterMonitorSprite(s16 x, s16 y)
 {
     u8 spriteId;
     struct Sprite *sprite;
-    if (IS_FRLG)
-    {
-        spriteId = CreateSpriteAtEnd(&sSpriteTemplate_PokecenterMonitor_FrLg, x + 4, y, 0);
-    }
-    else
-    {
-        spriteId = CreateSpriteAtEnd(&sSpriteTemplate_PokecenterMonitor, x, y, 0);
-        SetSubspriteTables(&gSprites[spriteId], &sSubspriteTable_PokecenterMonitor);
-    }
+	spriteId = CreateSpriteAtEnd(&sSpriteTemplate_PokecenterMonitor_FrLg, x + 4, y, 0);
+   // if (IS_FRLG)
+   // {
+   //     spriteId = CreateSpriteAtEnd(&sSpriteTemplate_PokecenterMonitor_FrLg, x + 4, y, 0);
+   // }
+   // else
+   // {
+   //     spriteId = CreateSpriteAtEnd(&sSpriteTemplate_PokecenterMonitor, x, y, 0);
+   //     SetSubspriteTables(&gSprites[spriteId], &sSubspriteTable_PokecenterMonitor);
+   // }
     sprite = &gSprites[spriteId];
     sprite->oam.priority = 2;
     sprite->invisible = TRUE;
