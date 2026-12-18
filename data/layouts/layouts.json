@@ -11948,7 +11948,7 @@
     {
       "id": "LAYOUT_ALBA_POKEMON_CENTER",
       "name": "Alba_PokemonCenter_Layout",
-      "width": 15,
+      "width": 13,
       "height": 9,
       "primary_tileset": "gTileset_Building",
       "secondary_tileset": "gTileset_PokemonCenter",

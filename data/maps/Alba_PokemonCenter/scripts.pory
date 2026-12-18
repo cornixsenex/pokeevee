@@ -1,7 +1,6 @@
 mapscripts Alba_PokemonCenter_MapScripts {}
 
 script Common_Script_Nurse {
-	lock
 	faceplayer
 	msgbox (format("Welcome to our POKéMON CENTER!\p Would you like me to heal your POKéMON back to perfect health?"), MSGBOX_YESNO)
 	if (var(VAR_RESULT) == YES) {
@@ -47,7 +46,12 @@ script Common_Script_Nurse_ExplainPokerus {
 script Common_Script_Nurse_Goodbye {
 	msgbox (format("We hope to see you again!"))
 	closemessage
-	release
+	end
+}
+
+script Common_Script_Center_Chansey {
+    playmoncry (SPECIES_CHANSEY, CRY_MODE_ENCOUNTER)
+    waitmoncry 
 	end
 }
 

@@ -459,36 +459,54 @@ static const struct SpriteFrameImage sPicTable_HofMonitor_Frlg[] = {
 */
 static const struct Subsprite sSubsprites_PokecenterMonitor[] =
 {
+    // Top row (y = -8, shifted +8px right)
     {
         .x = -12,
-        .y =  -8,
+        .y = -8,
         .shape = SPRITE_SHAPE(16x8),
         .size = SPRITE_SIZE(16x8),
         .tileOffset = 0,
         .priority = 2
     },
     {
-        .x =  4,
+        .x = 4,
         .y = -8,
-        .shape = SPRITE_SHAPE(8x8),
-        .size = SPRITE_SIZE(8x8),
+        .shape = SPRITE_SHAPE(16x8),
+        .size = SPRITE_SIZE(16x8),
         .tileOffset = 2,
         .priority = 2
     },
     {
+        .x = 20,
+        .y = -8,
+        .shape = SPRITE_SHAPE(8x8),
+        .size = SPRITE_SIZE(8x8),
+        .tileOffset = 4,
+        .priority = 2
+    },
+    // Bottom row (y = 0, shifted +8px right)
+    {
         .x = -12,
-        .y =   0,
+        .y = 0,
         .shape = SPRITE_SHAPE(16x8),
         .size = SPRITE_SIZE(16x8),
-        .tileOffset = 3,
+        .tileOffset = 5,
         .priority = 2
     },
     {
         .x = 4,
         .y = 0,
-        .shape = SPRITE_SHAPE(8x8),
+        .shape = SPRITE_SHAPE(16x8),
+        .size = SPRITE_SIZE(16x8),
+        .tileOffset = 7,
+        .priority = 2
+    },
+    {
+        .x = 20,
+        .y = 0,
+        .shape = SPRITE_SIZE(8x8),
         .size = SPRITE_SIZE(8x8),
-        .tileOffset = 5,
+        .tileOffset = 9,
         .priority = 2
     }
 };
@@ -1392,16 +1410,15 @@ static u8 CreatePokecenterMonitorSprite(s16 x, s16 y)
 {
     u8 spriteId;
     struct Sprite *sprite;
-	spriteId = CreateSpriteAtEnd(&sSpriteTemplate_PokecenterMonitor_FrLg, x + 4, y, 0);
-   // if (IS_FRLG)
-   // {
-   //     spriteId = CreateSpriteAtEnd(&sSpriteTemplate_PokecenterMonitor_FrLg, x + 4, y, 0);
-   // }
-   // else
-   // {
-   //     spriteId = CreateSpriteAtEnd(&sSpriteTemplate_PokecenterMonitor, x, y, 0);
-   //     SetSubspriteTables(&gSprites[spriteId], &sSubspriteTable_PokecenterMonitor);
-   // }
+    if (IS_FRLG)
+    {
+        spriteId = CreateSpriteAtEnd(&sSpriteTemplate_PokecenterMonitor_FrLg, x + 4, y, 0);
+    }
+    else
+    {
+        spriteId = CreateSpriteAtEnd(&sSpriteTemplate_PokecenterMonitor, x, y, 0);
+        SetSubspriteTables(&gSprites[spriteId], &sSubspriteTable_PokecenterMonitor);
+    }
     sprite = &gSprites[spriteId];
     sprite->oam.priority = 2;
     sprite->invisible = TRUE;
