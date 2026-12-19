@@ -1,7 +1,7 @@
 {
-  "id": "MAP_CITY_CLARA_SCHOOL",
-  "name": "CityClara_School",
-  "layout": "LAYOUT_CITY_CLARA_SCHOOL",
+  "id": "MAP_ALBA_SCHOOL",
+  "name": "Alba_School",
+  "layout": "LAYOUT_ALBA_SCHOOL",
   "music": "MUS_SCHOOL",
   "region_map_section": "MAPSEC_OLDALE_TOWN",
   "requires_flash": false,
@@ -24,7 +24,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "CityClara_School_EventScript_Mrs_Sully",
+      "script": "Alba_School_EventScript_Mrs_Sully",
       "flag": "0"
     },
     {
@@ -37,7 +37,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "CityClara_School_EventScript_Mr_Glasman",
+      "script": "Alba_School_EventScript_Mr_Glasman",
       "flag": "0"
     },
     {
@@ -50,7 +50,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "CityClara_School_EventScript_Danny",
+      "script": "Alba_School_EventScript_Danny",
       "flag": "0"
     },
     {
@@ -63,7 +63,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "CityClara_School_EventScript_Ricky",
+      "script": "Alba_School_EventScript_Ricky",
       "flag": "0"
     },
     {
@@ -76,7 +76,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "CityClara_School_EventScript_Karlye",
+      "script": "Alba_School_EventScript_Karlye",
       "flag": "0"
     },
     {
@@ -89,7 +89,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "3",
-      "script": "CityClara_School_EventScript_Sagis",
+      "script": "Alba_School_EventScript_Sagis",
       "flag": "0"
     },
     {
@@ -102,7 +102,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "CityClara_School_EventScript_Peeves",
+      "script": "Alba_School_EventScript_Peeves",
       "flag": "0"
     },
     {
@@ -115,7 +115,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "2",
-      "script": "CityClara_School_Script_Emily",
+      "script": "Alba_School_Script_Emily",
       "flag": "0"
     },
     {
@@ -128,7 +128,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "2",
-      "script": "CityClara_School_EventScript_Ethan",
+      "script": "Alba_School_EventScript_Ethan",
       "flag": "0"
     },
     {
@@ -141,7 +141,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "CityClara_School_EventScript_Tyler",
+      "script": "Alba_School_EventScript_Tyler",
       "flag": "0"
     },
     {
@@ -154,7 +154,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "CityClara_School_EventScript_Gabe",
+      "script": "Alba_School_EventScript_Gabe",
       "flag": "0"
     },
     {
@@ -167,7 +167,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "CityClara_School_EventScript_Peter",
+      "script": "Alba_School_EventScript_Peter",
       "flag": "0"
     }
   ],
@@ -195,7 +195,7 @@
       "elevation": 0,
       "var": "VAR_ALDEON_SCHOOL_STATE",
       "var_value": "0",
-      "script": "CityClara_School_EventScript_GradeTrigger1"
+      "script": "Alba_School_EventScript_GradeTrigger1"
     },
     {
       "type": "trigger",
@@ -204,7 +204,7 @@
       "elevation": 0,
       "var": "VAR_ALDEON_SCHOOL_STATE",
       "var_value": "1",
-      "script": "CityClara_School_EventScript_GradeTrigger1"
+      "script": "Alba_School_EventScript_GradeTrigger1"
     },
     {
       "type": "trigger",
@@ -213,7 +213,7 @@
       "elevation": 0,
       "var": "VAR_ALDEON_SCHOOL_STATE",
       "var_value": "2",
-      "script": "CityClara_School_EventScript_GradeTrigger1"
+      "script": "Alba_School_EventScript_GradeTrigger1"
     },
     {
       "type": "trigger",
@@ -222,7 +222,7 @@
       "elevation": 0,
       "var": "VAR_ALDEON_SCHOOL_STATE",
       "var_value": "3",
-      "script": "CityClara_School_EventScript_GradeTrigger1"
+      "script": "Alba_School_EventScript_GradeTrigger1"
     },
     {
       "type": "trigger",
@@ -231,7 +231,7 @@
       "elevation": 0,
       "var": "VAR_ALDEON_SCHOOL_STATE",
       "var_value": "4",
-      "script": "CityClara_School_EventScript_GradeTrigger1"
+      "script": "Alba_School_EventScript_GradeTrigger1"
     },
     {
       "type": "trigger",
@@ -240,7 +240,7 @@
       "elevation": 0,
       "var": "VAR_ALDEON_SCHOOL_STATE",
       "var_value": "0",
-      "script": "CityClara_School_EventScript_GradeTrigger2"
+      "script": "Alba_School_EventScript_GradeTrigger2"
     },
     {
       "type": "trigger",
@@ -249,7 +249,7 @@
       "elevation": 0,
       "var": "VAR_ALDEON_SCHOOL_STATE",
       "var_value": "1",
-      "script": "CityClara_School_EventScript_GradeTrigger2"
+      "script": "Alba_School_EventScript_GradeTrigger2"
     },
     {
       "type": "trigger",
@@ -258,7 +258,7 @@
       "elevation": 0,
       "var": "VAR_ALDEON_SCHOOL_STATE",
       "var_value": "2",
-      "script": "CityClara_School_EventScript_GradeTrigger2"
+      "script": "Alba_School_EventScript_GradeTrigger2"
     },
     {
       "type": "trigger",
@@ -267,7 +267,7 @@
       "elevation": 0,
       "var": "VAR_ALDEON_SCHOOL_STATE",
       "var_value": "3",
-      "script": "CityClara_School_EventScript_GradeTrigger2"
+      "script": "Alba_School_EventScript_GradeTrigger2"
     },
     {
       "type": "trigger",
@@ -276,7 +276,7 @@
       "elevation": 0,
       "var": "VAR_ALDEON_SCHOOL_STATE",
       "var_value": "4",
-      "script": "CityClara_School_EventScript_GradeTrigger2"
+      "script": "Alba_School_EventScript_GradeTrigger2"
     },
     {
       "type": "trigger",
@@ -285,7 +285,7 @@
       "elevation": 0,
       "var": "VAR_ALDEON_SCHOOL_STATE",
       "var_value": "5",
-      "script": "CityClara_School_EventScript_PeevesFight1"
+      "script": "Alba_School_EventScript_PeevesFight1"
     },
     {
       "type": "trigger",
@@ -294,7 +294,7 @@
       "elevation": 0,
       "var": "VAR_ALDEON_SCHOOL_STATE",
       "var_value": "5",
-      "script": "CityClara_School_EventScript_PeevesFight2"
+      "script": "Alba_School_EventScript_PeevesFight2"
     }
   ],
   "bg_events": [

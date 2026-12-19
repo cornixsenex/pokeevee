@@ -1833,7 +1833,6 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/CityClara_House1/scripts.inc"
 	.include "data/maps/CityClara_House2/scripts.inc"
 	.include "data/maps/CityClara_PokemonCenter/scripts.inc"
-	.include "data/maps/CityClara_School/scripts.inc"
 	.include "data/maps/CityClara_Mart/scripts.inc"
 	.include "data/maps/CityClara_Church/scripts.inc"
 	.include "data/maps/CampLodge/scripts.inc"
@@ -2044,3 +2043,5 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/Nidea_RivalHouse/scripts.inc"
 
 	.include "data/maps/Alba_PokemonCenter/scripts.inc"
+	
+	.include "data/maps/Alba_School/scripts.inc"

@@ -5546,17 +5546,6 @@
       "layout_version": "emerald"
     },
     {
-      "id": "LAYOUT_CITY_CLARA_SCHOOL",
-      "name": "CityClara_School_Layout",
-      "width": 16,
-      "height": 11,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_PokemonSchool",
-      "border_filepath": "data/layouts/CityClara_School/border.bin",
-      "blockdata_filepath": "data/layouts/CityClara_School/map.bin",
-      "layout_version": "emerald"
-    },
-    {
       "id": "LAYOUT_CITY_CLARA_CHURCH",
       "name": "CityClara_Church_Layout",
       "width": 41,
@@ -11954,6 +11943,17 @@
       "secondary_tileset": "gTileset_PokemonCenter",
       "border_filepath": "data/layouts/Alba_PokemonCenter/border.bin",
       "blockdata_filepath": "data/layouts/Alba_PokemonCenter/map.bin"
+    },
+    {
+      "id": "LAYOUT_ALBA_SCHOOL",
+      "name": "Alba_School_Layout",
+      "width": 16,
+      "height": 11,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_PokemonSchool",
+      "border_filepath": "data/layouts/Alba_School/border.bin",
+      "blockdata_filepath": "data/layouts/Alba_School/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

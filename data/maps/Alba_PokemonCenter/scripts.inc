@@ -92,11 +92,103 @@ Common_Script_Nurse_Goodbye::
 
 Common_Script_Center_Chansey::
 # 53 "data/maps/Alba_PokemonCenter/scripts.pory"
-	playmoncry SPECIES_CHANSEY, CRY_MODE_ENCOUNTER
+	lockall
 # 54 "data/maps/Alba_PokemonCenter/scripts.pory"
+	applymovement LOCALID_ALBA_CENTER_CHANSEY, Common_Movement_Center_Chansey
+# 55 "data/maps/Alba_PokemonCenter/scripts.pory"
+	waitmovement LOCALID_ALBA_CENTER_CHANSEY
+# 56 "data/maps/Alba_PokemonCenter/scripts.pory"
+	playmoncry SPECIES_CHANSEY, CRY_MODE_ENCOUNTER
+# 57 "data/maps/Alba_PokemonCenter/scripts.pory"
 	waitmoncry
+# 58 "data/maps/Alba_PokemonCenter/scripts.pory"
+	releaseall
 	end
 
+
+# 63 "data/maps/Alba_PokemonCenter/scripts.pory"
+Common_Movement_Center_Chansey:
+# 64 "data/maps/Alba_PokemonCenter/scripts.pory"
+	walk_in_place_down
+# 64 "data/maps/Alba_PokemonCenter/scripts.pory"
+	walk_in_place_down
+# 64 "data/maps/Alba_PokemonCenter/scripts.pory"
+	walk_in_place_down
+# 64 "data/maps/Alba_PokemonCenter/scripts.pory"
+	walk_in_place_down
+# 64 "data/maps/Alba_PokemonCenter/scripts.pory"
+	walk_in_place_down
+# 64 "data/maps/Alba_PokemonCenter/scripts.pory"
+	walk_in_place_down
+# 64 "data/maps/Alba_PokemonCenter/scripts.pory"
+	walk_in_place_down
+# 64 "data/maps/Alba_PokemonCenter/scripts.pory"
+	walk_in_place_down
+# 64 "data/maps/Alba_PokemonCenter/scripts.pory"
+	walk_in_place_down
+# 64 "data/maps/Alba_PokemonCenter/scripts.pory"
+	walk_in_place_down
+# 64 "data/maps/Alba_PokemonCenter/scripts.pory"
+	walk_in_place_down
+# 64 "data/maps/Alba_PokemonCenter/scripts.pory"
+	walk_in_place_down
+# 64 "data/maps/Alba_PokemonCenter/scripts.pory"
+	walk_in_place_down
+# 64 "data/maps/Alba_PokemonCenter/scripts.pory"
+	walk_in_place_down
+# 64 "data/maps/Alba_PokemonCenter/scripts.pory"
+	walk_in_place_down
+# 64 "data/maps/Alba_PokemonCenter/scripts.pory"
+	walk_in_place_down
+# 64 "data/maps/Alba_PokemonCenter/scripts.pory"
+	walk_in_place_down
+# 64 "data/maps/Alba_PokemonCenter/scripts.pory"
+	walk_in_place_down
+# 64 "data/maps/Alba_PokemonCenter/scripts.pory"
+	walk_in_place_down
+# 64 "data/maps/Alba_PokemonCenter/scripts.pory"
+	walk_in_place_down
+# 64 "data/maps/Alba_PokemonCenter/scripts.pory"
+	walk_in_place_down
+# 64 "data/maps/Alba_PokemonCenter/scripts.pory"
+	walk_in_place_down
+# 64 "data/maps/Alba_PokemonCenter/scripts.pory"
+	walk_in_place_down
+# 64 "data/maps/Alba_PokemonCenter/scripts.pory"
+	walk_in_place_down
+# 64 "data/maps/Alba_PokemonCenter/scripts.pory"
+	walk_in_place_down
+# 64 "data/maps/Alba_PokemonCenter/scripts.pory"
+	walk_in_place_down
+# 64 "data/maps/Alba_PokemonCenter/scripts.pory"
+	walk_in_place_down
+# 64 "data/maps/Alba_PokemonCenter/scripts.pory"
+	walk_in_place_down
+# 64 "data/maps/Alba_PokemonCenter/scripts.pory"
+	walk_in_place_down
+# 64 "data/maps/Alba_PokemonCenter/scripts.pory"
+	walk_in_place_down
+# 64 "data/maps/Alba_PokemonCenter/scripts.pory"
+	walk_in_place_down
+# 64 "data/maps/Alba_PokemonCenter/scripts.pory"
+	walk_in_place_down
+# 64 "data/maps/Alba_PokemonCenter/scripts.pory"
+	walk_in_place_down
+# 64 "data/maps/Alba_PokemonCenter/scripts.pory"
+	walk_in_place_down
+# 64 "data/maps/Alba_PokemonCenter/scripts.pory"
+	walk_in_place_down
+# 64 "data/maps/Alba_PokemonCenter/scripts.pory"
+	walk_in_place_down
+# 64 "data/maps/Alba_PokemonCenter/scripts.pory"
+	walk_in_place_down
+# 64 "data/maps/Alba_PokemonCenter/scripts.pory"
+	walk_in_place_down
+# 64 "data/maps/Alba_PokemonCenter/scripts.pory"
+	walk_in_place_down
+# 64 "data/maps/Alba_PokemonCenter/scripts.pory"
+	walk_in_place_down
+	step_end
 
 Common_Script_Nurse_Text_0:
 # 5 "data/maps/Alba_PokemonCenter/scripts.pory"

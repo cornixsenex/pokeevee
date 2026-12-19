@@ -770,7 +770,6 @@
     "CityClara_CannabisClub",
     "CityClara_House1",
     "CityClara_PokemonCenter",
-    "CityClara_School",
     "Vegas_Hotel1F",
     "Phoenix_Mart",
     "ViaMagnaTerminal_Urbia",
@@ -1455,6 +1454,7 @@
     "Nidea_RivalHouse"
   ],
   "gMapGroup_IndoorAlba": [
-    "Alba_PokemonCenter"
+    "Alba_PokemonCenter",
+    "Alba_School"
   ]
 }

@@ -50,8 +50,16 @@ script Common_Script_Nurse_Goodbye {
 }
 
 script Common_Script_Center_Chansey {
+	lockall
+	applymovement (LOCALID_ALBA_CENTER_CHANSEY, Common_Movement_Center_Chansey)
+	waitmovement (LOCALID_ALBA_CENTER_CHANSEY)
     playmoncry (SPECIES_CHANSEY, CRY_MODE_ENCOUNTER)
     waitmoncry 
+	releaseall
 	end
 }
 
+
+movement Common_Movement_Center_Chansey {
+	walk_in_place_down * 40
+}
