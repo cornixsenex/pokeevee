@@ -2109,6 +2109,21 @@ static const struct SpriteFrameImage sPicTable_ApricornTree[] = {
     overworld_frame(gObjectEventPic_ApricornTree, 2, 2, 0),
 };
 
+// FRLG objects cornix wants
+static const struct SpriteFrameImage sPicTable_NurseFrlg[] = {
+    overworld_frame(gObjectEventPic_NurseFrlg, 2, 4, 0),
+    overworld_frame(gObjectEventPic_NurseFrlg, 2, 4, 1),
+    overworld_frame(gObjectEventPic_NurseFrlg, 2, 4, 2),
+    overworld_frame(gObjectEventPic_NurseFrlg, 2, 4, 0),
+    overworld_frame(gObjectEventPic_NurseFrlg, 2, 4, 0),
+    overworld_frame(gObjectEventPic_NurseFrlg, 2, 4, 1),
+    overworld_frame(gObjectEventPic_NurseFrlg, 2, 4, 1),
+    overworld_frame(gObjectEventPic_NurseFrlg, 2, 4, 2),
+    overworld_frame(gObjectEventPic_NurseFrlg, 2, 4, 2),
+    overworld_frame(gObjectEventPic_NurseFrlg, 2, 4, 3),
+};
+
+
 #if IS_FRLG
 
 static const struct SpriteFrameImage sPicTable_RedNormal[] = {
@@ -2426,19 +2441,6 @@ static const struct SpriteFrameImage sPicTable_Biker[] = {
 
 static const struct SpriteFrameImage sPicTable_GymGuy[] = {
     overworld_ascending_frames(gObjectEventPic_GymGuy, 2, 4),
-};
-
-static const struct SpriteFrameImage sPicTable_NurseFrlg[] = {
-    overworld_frame(gObjectEventPic_NurseFrlg, 2, 4, 0),
-    overworld_frame(gObjectEventPic_NurseFrlg, 2, 4, 1),
-    overworld_frame(gObjectEventPic_NurseFrlg, 2, 4, 2),
-    overworld_frame(gObjectEventPic_NurseFrlg, 2, 4, 0),
-    overworld_frame(gObjectEventPic_NurseFrlg, 2, 4, 0),
-    overworld_frame(gObjectEventPic_NurseFrlg, 2, 4, 1),
-    overworld_frame(gObjectEventPic_NurseFrlg, 2, 4, 1),
-    overworld_frame(gObjectEventPic_NurseFrlg, 2, 4, 2),
-    overworld_frame(gObjectEventPic_NurseFrlg, 2, 4, 2),
-    overworld_frame(gObjectEventPic_NurseFrlg, 2, 4, 3),
 };
 
 static const struct SpriteFrameImage sPicTable_ProfOak[] = {
