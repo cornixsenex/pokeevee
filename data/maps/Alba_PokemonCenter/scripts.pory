@@ -9,6 +9,8 @@ script Common_Script_Nurse {
 			call (Common_Script_Nurse_CheckPokerus)
 		}
 		msgbox (format("Thank you for waiting.\pWe've restored your POKéMON to full health."))
+		applymovement (VAR_LAST_TALKED, Movement_PkmnCenterNurse_Bow)
+		waitmovement (0)
 	}
 	call (Common_Script_Nurse_Goodbye)
 }
@@ -51,9 +53,11 @@ script Common_Script_Nurse_Goodbye {
 
 script Common_Script_Center_Chansey {
 	lockall
-	applymovement (LOCALID_ALBA_CENTER_CHANSEY, Common_Movement_Center_Chansey)
-	waitmovement (LOCALID_ALBA_CENTER_CHANSEY)
     playmoncry (SPECIES_CHANSEY, CRY_MODE_ENCOUNTER)
+	applymovement (VAR_LAST_TALKED, Common_Movement_ExclamationMark)
+	waitmovement (0)
+	applymovement (VAR_LAST_TALKED, Common_Movement_Center_Chansey)
+	waitmovement (VAR_LAST_TALKED)
     waitmoncry 
 	releaseall
 	end
@@ -61,5 +65,5 @@ script Common_Script_Center_Chansey {
 
 
 movement Common_Movement_Center_Chansey {
-	walk_in_place_down * 40
+	walk_in_place_down * 2
 }
