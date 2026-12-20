@@ -716,3 +716,4 @@ gSpecials::
 	def_special GetDynamicMapSec_MareS9_F
 	def_special GetDynamicMapSec_MareS10_F
 	def_special GetDynamicMapSec_OceanPerimeter2_F
+	def_special GetTimeOfDay

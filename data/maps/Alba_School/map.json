@@ -6,7 +6,7 @@
   "region_map_section": "MAPSEC_OLDALE_TOWN",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
-  "map_type": "MAP_TYPE_INDOOR",
+  "map_type": "MAP_TYPE_TOWN",
   "allow_cycling": false,
   "allow_escaping": false,
   "allow_running": true,
@@ -94,7 +94,7 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
-      "x": 8,
+      "x": 7,
       "y": 8,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
@@ -190,7 +190,7 @@
   "coord_events": [
     {
       "type": "trigger",
-      "x": 8,
+      "x": 7,
       "y": 9,
       "elevation": 0,
       "var": "VAR_ALDEON_SCHOOL_STATE",
@@ -199,7 +199,7 @@
     },
     {
       "type": "trigger",
-      "x": 8,
+      "x": 7,
       "y": 9,
       "elevation": 0,
       "var": "VAR_ALDEON_SCHOOL_STATE",
@@ -208,7 +208,7 @@
     },
     {
       "type": "trigger",
-      "x": 8,
+      "x": 7,
       "y": 9,
       "elevation": 0,
       "var": "VAR_ALDEON_SCHOOL_STATE",
@@ -217,7 +217,7 @@
     },
     {
       "type": "trigger",
-      "x": 8,
+      "x": 7,
       "y": 9,
       "elevation": 0,
       "var": "VAR_ALDEON_SCHOOL_STATE",
@@ -226,7 +226,7 @@
     },
     {
       "type": "trigger",
-      "x": 8,
+      "x": 7,
       "y": 9,
       "elevation": 0,
       "var": "VAR_ALDEON_SCHOOL_STATE",
@@ -235,7 +235,7 @@
     },
     {
       "type": "trigger",
-      "x": 8,
+      "x": 7,
       "y": 10,
       "elevation": 0,
       "var": "VAR_ALDEON_SCHOOL_STATE",
@@ -244,7 +244,7 @@
     },
     {
       "type": "trigger",
-      "x": 8,
+      "x": 7,
       "y": 10,
       "elevation": 0,
       "var": "VAR_ALDEON_SCHOOL_STATE",
@@ -253,7 +253,7 @@
     },
     {
       "type": "trigger",
-      "x": 8,
+      "x": 7,
       "y": 10,
       "elevation": 0,
       "var": "VAR_ALDEON_SCHOOL_STATE",
@@ -262,7 +262,7 @@
     },
     {
       "type": "trigger",
-      "x": 8,
+      "x": 7,
       "y": 10,
       "elevation": 0,
       "var": "VAR_ALDEON_SCHOOL_STATE",
@@ -271,7 +271,7 @@
     },
     {
       "type": "trigger",
-      "x": 8,
+      "x": 7,
       "y": 10,
       "elevation": 0,
       "var": "VAR_ALDEON_SCHOOL_STATE",
@@ -280,7 +280,7 @@
     },
     {
       "type": "trigger",
-      "x": 8,
+      "x": 7,
       "y": 9,
       "elevation": 0,
       "var": "VAR_ALDEON_SCHOOL_STATE",
@@ -289,7 +289,7 @@
     },
     {
       "type": "trigger",
-      "x": 8,
+      "x": 7,
       "y": 10,
       "elevation": 0,
       "var": "VAR_ALDEON_SCHOOL_STATE",

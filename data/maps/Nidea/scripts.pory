@@ -1,10 +1,37 @@
-mapscripts Nidea_MapScripts {}
+mapscripts Nidea_MapScripts {
+
+	MAP_SCRIPT_ON_TRANSITION {
+
+		// Show Pidgey / Hoothoot
+		specialvar (VAR_RESULT, GetTimeOfDay)
+		if (var(VAR_RESULT) == TIME_EVENING || var(VAR_RESULT) == TIME_NIGHT) {
+			call (Nidea_Script_ShowHoothoot)
+		} else {
+			call (Nidea_Script_ShowPidgey)
+		}
+
+	}
+
+}
+
+script Nidea_Script_ShowPidgey {
+	setobjectxyperm (LOCALID_NIDEA_PIDGEY, 23, 2)
+	setobjectmovementtype (LOCALID_NIDEA_PIDGEY, MOVEMENT_TYPE_WANDER_AROUND)
+	return
+}
+
+script Nidea_Script_ShowHoothoot {
+	setobjectxyperm (LOCALID_NIDEA_HOOTHOOT, 23, 2)
+	setobjectmovementtype (LOCALID_NIDEA_HOOTHOOT, MOVEMENT_TYPE_WANDER_AROUND)
+	return
+}
 
 script Nidea_Script_TownSign {
 	msgbox (Nidea_Text_TownSign)
 	closemessage
 	end
 }
+
 
 text Nidea_Text_TownSign {
 	format("NIDEA\nA quiet corner of Hespera.")

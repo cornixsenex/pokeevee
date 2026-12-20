@@ -269,7 +269,7 @@ P_FAMILY_FLAMIGO                :   Lake
 
 # ROUTES / MAIN ENCOUTNER AREAS
 
-Granny Puddle (d = 2-3, n = 6-10)
+Nidea (d = 2-3, n = 6-10)
 	rattata (a)        20, 20 (40)
 	                   
 	pidgey   (d)       10, 10, 10, 10 (40)

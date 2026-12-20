@@ -1,1 +1,27 @@
 mapscripts Alba_Mart_MapScripts {}
+
+script Alba_Mart_Script_Clerk {
+	faceplayer
+	message (Common_Text_ClerkPre)
+	waitmessage
+	pokemart (Alba_Mart_Mart)
+	msgbox (Common_Text_ClerkPost, MSGBOX_DEFAULT)
+	closemessage
+	end
+}
+
+text Common_Text_ClerkPre {
+	format("Welcome!\pHow may I serve you?")
+}
+
+text Common_Text_ClerkPost {
+	format("Please come again!")
+}
+
+mart Alba_Mart_Mart {
+	ITEM_POKE_BALL
+	ITEM_POTION
+	ITEM_AWAKENING
+	ITEM_ANTIDOTE
+	ITEM_PARALYZE_HEAL
+}
