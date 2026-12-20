@@ -6221,7 +6221,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ApricornTree = {
 // FRLG objects Cornix wants - began 261219
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NurseFrlg = {
     .tileTag = TAG_NONE,
-    .paletteTag = OBJ_EVENT_PAL_TAG_NPC_PINK,
+    .paletteTag = OBJ_EVENT_PAL_TAG_NURSE_FRLG_CS,
     .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
     .size = 256,
     .width = 16,

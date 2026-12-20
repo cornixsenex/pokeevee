@@ -796,6 +796,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_BROCK_LYING_DOWN        0x1197
 #define OBJ_EVENT_PAL_TAG_OLD_MAN_FIRERED         0x1198
 #define OBJ_EVENT_PAL_TAG_BUTLER                  0x1199
+#define OBJ_EVENT_PAL_TAG_NURSE_FRLG_CS           0x11A0
 
 //MAX is (prolly) 0x11FF
 

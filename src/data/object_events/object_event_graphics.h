@@ -634,6 +634,9 @@ const u16 gObjectEventPal_OldManFirered[] = INCGFX_U16("graphics/object_events/p
 
 const u32 gObjectEventPic_Butler[] = INCGFX_U32("graphics/object_events/pics/people/butler.png", ".4bpp", "-mwidth 2 -mheight 4"); 
 const u16 gObjectEventPal_Butler[] = INCGFX_U16("graphics/object_events/pics/people/butler.png", ".gbapal");    
+
+// Pic is from FRLG but I need a pal
+const u16 gObjectEventPal_NurseFrlgCS[] = INCGFX_U16("graphics/object_events/palettes/nurse_frlg_cs.pal", ".gbapal");
 // KUSTOMS END
 
 const u16 gObjectEventPal_HoOh[] = INCGFX_U16("graphics/object_events/palettes/ho_oh.pal", ".gbapal");

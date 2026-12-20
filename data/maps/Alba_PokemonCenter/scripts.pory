@@ -8,7 +8,8 @@ script Common_Script_Nurse {
 		if (!flag(FLAG_POKERUS_EXPLAINED)) {
 			call (Common_Script_Nurse_CheckPokerus)
 		}
-		msgbox (format("Thank you for waiting.\pWe've restored your POKéMON to full health."))
+		message(format("Thank you for waiting.\pWe've restored your POKéMON to full health."))
+		waitmessage
 		applymovement (VAR_LAST_TALKED, Movement_PkmnCenterNurse_Bow)
 		waitmovement (0)
 	}
@@ -19,7 +20,7 @@ script Common_Script_Nurse_DoHeal {
 	incrementgamestat (GAME_STAT_USED_POKECENTER)
 	message (format("Okay, I'll take your POKéMON for a few seconds."))
 	waitmessage
-	hidefollower (0)
+	hidefollower
 	applymovement (VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterLeft)
 	waitmovement (0)
 	dofieldeffect (FLDEFF_POKECENTER_HEAL)
@@ -27,7 +28,7 @@ script Common_Script_Nurse_DoHeal {
 	applymovement (VAR_LAST_TALKED, Common_Movement_WalkInPlaceFasterDown)
 	waitmovement (0)
 	special (HealPlayerParty)
-	callnative (UpdateFollowingPokemon)
+	updatefollowingmon
 	return
 }
 
@@ -46,8 +47,10 @@ script Common_Script_Nurse_ExplainPokerus {
 }
 
 script Common_Script_Nurse_Goodbye {
-	msgbox (format("We hope to see you again!"))
-	closemessage
+	message (format("We hope to see you again!"))
+	waitmessage
+	waitbuttonpress
+	releaseall
 	end
 }
 
