@@ -11954,6 +11954,16 @@
       "border_filepath": "data/layouts/Alba_School/border.bin",
       "blockdata_filepath": "data/layouts/Alba_School/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ALBA_HOUSE",
+      "name": "Alba_House_Layout",
+      "width": 11,
+      "height": 8,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_GenericBuilding",
+      "border_filepath": "data/layouts/Alba_House/border.bin",
+      "blockdata_filepath": "data/layouts/Alba_House/map.bin"
     }
   ]
 }
