@@ -11964,6 +11964,16 @@
       "secondary_tileset": "gTileset_GenericBuilding",
       "border_filepath": "data/layouts/Alba_House/border.bin",
       "blockdata_filepath": "data/layouts/Alba_House/map.bin"
+    },
+    {
+      "id": "LAYOUT_ALBA_MART",
+      "name": "Alba_Mart_Layout",
+      "width": 11,
+      "height": 8,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_Shop",
+      "border_filepath": "data/layouts/Alba_Mart/border.bin",
+      "blockdata_filepath": "data/layouts/Alba_Mart/map.bin"
     }
   ]
 }

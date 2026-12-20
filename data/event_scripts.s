@@ -2047,3 +2047,5 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/maps/Alba_School/scripts.inc"
 
 	.include "data/maps/Alba_House/scripts.inc"
+
+	.include "data/maps/Alba_Mart/scripts.inc"
