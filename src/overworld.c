@@ -9,6 +9,7 @@
 #include "credits_frlg.h"
 #include "clock.h"
 #include "dexnav.h"
+#include "dynamic_map.h" // Cornix dynamic map
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "event_scripts.h"
@@ -1674,9 +1675,9 @@ u16 GetWarpDestinationMusic(bool32 useWarpData)
 	if (music == MUS_DYNAMIC) 
 	{
 		if (useWarpData)
-			music = GetDynamicMusic(TRUE);
+			music = DynamicMap_GetMusic(TRUE);
 		else
-			music = GetDynamicMusic(FALSE);
+			music = DynamicMap_GetMusic(FALSE);
 	}
 	DebugPrintf("Warp Dest Music: %d", music);
 	return music;
@@ -5054,6 +5055,7 @@ u32 DetermineDynamicMapsecValue(void) //CornixSenex Custom to accomodate custom 
 
 }
 
+// Cornix is deprecating this. This was for old game - new see DynamicMap_GetMusic() 261220
 u16 GetDynamicMusic(bool32 useWarpInfo) 
 {
 	s32 mapGroup, mapNum;
