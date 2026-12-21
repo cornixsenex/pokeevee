@@ -96,7 +96,7 @@ Portunia                            MUS_RUSTBORO
 Peccatum                            MUS_RG_CYCLING
 Urbia                               MUS_RG_FUCHSIA
 Pugna / Rustica                     MUS_RG_SEVII_67
-Arida                               XXX
+Arida                               MUS_GERUDO_VALLEY
 Sabina Nova                         MUS_RG_LAVENDER
 Baiae                               MUS_SLATEPORT
 Silex                               MUS_AQUA_MAGMA_HIDEOUT

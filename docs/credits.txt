@@ -73,3 +73,5 @@ AGSMGMaster64
 	>fix tileset animation overlap (empty end of secondary tiles)
 mudskipper13
 	>fix DNS tinting field pics
+jorts
+	>Gerudo valley midi

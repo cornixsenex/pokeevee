@@ -74,3 +74,4 @@ porymap.user.cfg
 __pycache__
 .map_version
 memory
+.porydaw/
