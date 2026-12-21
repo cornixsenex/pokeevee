@@ -366,6 +366,8 @@ Silvan Woods - (
 	Farfetchd (*) - cut
 	Foongus   (***) - fake items
 
+Salix
+
 Pre / Post Swamp
 	bidoof  (20)
 	foongus (20)

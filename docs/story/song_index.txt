@@ -1,0 +1,79 @@
+LOCATION                     SONG
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+Nidea                        MUS_RG_PALLET
+Via Florea                   XXX Littleroot
+Alba                         XXX MUS_OLDALE
+Schola                       XXX MUS_SCHOOL
+Via Arborea                  XXX MUS_ROUTE101
+Silva Obscura                RG_VIRIDIAN_FOREST
+Salix / Pinetum / Pinea      XXX Fortree, fallarbor, 
+Via Stagnalis                XXX
+Palus                        XXX
+Portunia                     MUS_RUSTBORO
+Via Litoralis                XXX
+Caverna Marina               XXX
+Peccatum                     XXX Petalburg, Game Corner, RG game corner, rg net center
+Statio Electrica             MUS_RG_POKE_MANSION
+Draco Inferior               XXX
+Via Pastoralis               XXX
+Urbia                        XXX EverGrande, Fuchsia, 
+Techne Corp Occupation       XXX AquaMagmaHideout, Silph
+Techne Corp Peace            XXX Just mart?
+Hospital                     XXX NetCenter? C_COMM_CENTER
+Via Saxosa                   XXX Route11
+Pugna                        XXX Pewter?
+Gymnasium                    XXX B_ARENA
+Cuniculus                    MUS_RG_MT_MOON
+Arida                        XXX Desert / Custom tbh
+Museum                       XXX One of those slow ones
+Via Deserta                  XXX 
+Solitudo                     XXX MUS_DESERT
+Turris Perdita               XXX MtPyreExterior, Poke Tower
+Tabulae                      XXX
+Via Dumosa                   XXX 113
+Sabina Nova                  RG_Lavender
+Turris Mortuorum             MUS_MT_PYRE Silph
+Via Quieta                   XXX
+Pons Carminum                XXX 119
+Numina                       XXX Birch Lab
+Via Vallonia                 XXX
+Baiae                        XXX lilycove, slateport, celadon
+Via Tranquilla               XXX lilycove, slateport, 104
+Silex                        XXX AquaMagmaHideout, B_PIKE?
+Arx Regni                    MUS_RG_ROCKET_HIDEOUT
+Surf School (Schola Undarum) XXX lilycove
+Mare North                   XXX Surf, SurfFRLG, Abandon Ship, Cave of Origin, lilycove, 113, Dewford, sailing
+Mare South                   XXX
+Mare East                    XXX
+Mare West                    XXX
+Tropicana                    XXX slateport
+Palmetum                     XXX slateport
+Ignis Mons (exterior)        XXX
+Vulcanus (interior)          XXX B_DOME?
+Dracus Superior              XXX
+Lacus Dracus                 XXX
+Cisterna                     XXX B_Palace?
+Antrum Draconis              XXX Victory Road,
+Via Nivalis                  XXX Smth slow
+Nix                          XXX Verdanturf
+Caverna Gelida               XXX
+Apex                         XXX
+Pyramis                      XXX BattlePyramid? RG_Victory_Road
+                             XXX
+                             XXX
+                             
+Intro                        Route122 / route24
+Center                       MUS_RG_POKE_CENTER
+Mart                         MUS_POKE_MART
+Deluge / Dream               MUS_UNDERWATER, AbnormalWeather,
+Game Over                    MUS_SLOW_PALLET
+Mewtwo escape                Awaken Legend?
+
+Encounter & Vs Leaf
+Encounter & Vs Blue
+Encounter & Vs Team Regnum 
+Encounter & Vs Jessee And James
+Encounter & Vs Rex
+Encounter & Vs Mewtwo
+
+

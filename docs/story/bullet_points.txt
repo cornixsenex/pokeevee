@@ -2,7 +2,7 @@ Nidea D (2-3)
 Via Florea D (3-5)
 Alba
 Leaf1 (5)
-School (9)
+Schola (9)
 	>Blue: I dont need school or friends you're both weak, what a pathetic battle lol
 Via Florea N (5-8)
 Nidea N (6-10)
@@ -12,7 +12,7 @@ Via Arborea I (9-14)
 Leaf2 (15)
 Silva Obscura (13-18)
 Via Arborea II (10-15)
-Salix
+Salix / Pinetum / Pinea
 Garden (20) / Hortus
 Via Stagnalis I
 Palus
@@ -29,7 +29,7 @@ Statio Electrica
 		>Guard the powerplant
 Draco Inferior
 Via Pastoralis
-Robusta / Urbia
+Urbia
 [Sewer]
 Techne Corp
 	Blue III
