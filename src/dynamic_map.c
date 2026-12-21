@@ -19,7 +19,8 @@ enum DynamicMapID {
 	DYNMAP_COUNT
 };
 
-struct DynamicMapData {
+struct DynamicMapData 
+{
 	u8 weather;
 	u16 music;
 	u32 mapSection;
@@ -31,11 +32,14 @@ struct DynamicMapData {
 
 static enum DynamicMapID GetDynamicMapID(bool32 useWarpInfo);
 
+static enum DynamicMapID GetDynamicMapID_Alba(s16 x, s16 y);
+
 // ================================== //
 // STATIC FUNC INITIALIZATION  //
 // ================================== //
 
-static const struct DynamicMapData sDynamicMapInfo[DYNMAP_COUNT] = {
+static const struct DynamicMapData sDynamicMapInfo[DYNMAP_COUNT] = 
+{
 
 	// This indicates an error
 	[DYNMAP_NONE] = {
@@ -58,31 +62,65 @@ static const struct DynamicMapData sDynamicMapInfo[DYNMAP_COUNT] = {
 };
 
 // ================================== //
-// FUNCTION DEFINITIONS  //
+// MASTER DETERMINER
 // ================================== //
 
-enum DynamicMapID GetDynamicMapID(bool32 useWarpInfo) {
+enum DynamicMapID GetDynamicMapID(bool32 useWarpInfo) 
+{
 	s32 mapGroup, mapNum;
+	s16 x, y;
     
 	DebugPrintf("GetDynamicMapID()");
 
-    if (useWarpInfo)
-    {
+	// Should we use the current map, or the map we're warping to
+	// BTW sWarpDestination is global data - grep for it! XD CS 261220
+	
+    if (useWarpInfo) {
+		// We're warping to a dynamic map = use dest warp coords
         mapGroup = sWarpDestination.mapGroup;
         mapNum = sWarpDestination.mapNum;
-    }
-    else {
-        mapGroup = gSaveBlock1Ptr->location.mapGroup;
+		x = sWarpDestination.x;
+		y = sWarpDestination.y;
+    } else { 
+		// We're already on or camera transitioning to a dynamic map 
+		// So use player coords
+		mapGroup = gSaveBlock1Ptr->location.mapGroup;
         mapNum   = gSaveBlock1Ptr->location.mapNum;	
+		x = gSaveBlock1Ptr->pos.x;
+		y = gSaveBlock1Ptr->pos.y;
     }
 
-	//Determine the sub loc via actual map group et num + location (x, y)
+	// First fetch the actual map, then use xy coords to determine "SubMap"
+	
+	if (mapGroup == MAP_GROUP(MAP_ALBA) && mapNum == MAP_NUM(MAP_ALBA)) {
+		return GetDynamicMapID_Alba(x, y);
+	}
 
 	// Fallback to DYNMAP_NONE to indicate something went wrong (fail loudly!)
 	return DYNMAP_NONE;
 
 }
 
+// ================================== //
+// HELPER DETERMINERS
+// ================================== //
+
+static enum DynamicMapID GetDynamicMapID_Alba(s16 x, s16 y)
+{
+	// Via Florea up top
+	// Alba in the lower area
+	
+	if (y > 25) {
+		return DYNMAP_ALBA;
+	} else {
+		return DYNMAP_VIA_FLOREA;
+	}
+
+}
+
+// ================================== //
+// GLOBAL ACCESSORS
+// ================================== //
 
 u16 DynamicMap_GetMusic(bool32 useWarpInfo)
 {
