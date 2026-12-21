@@ -90,7 +90,6 @@ Tabulae                             MUS_SOOTOPOLIS
 Numina                              MUS_BIRCH_LAB
 Nix                                 MUS_FALLARBOR
 
-
 #City
 Portunia                            MUS_RUSTBORO
 Peccatum                            MUS_RG_CYCLING
@@ -104,65 +103,77 @@ Tropicana                           MUS_RG_OAK_LAB
 
 #Route                              
 Via Florea                          MUS_ROUTE101
-Via Arborea                         XXX
-Via Stagnalis                       XXX
-Via Litoralis                       XXX
-Draco Inferior                      XXX
+Via Arborea                         MUS_RG_CELADON
+Via Stagnalis                       MUS_RG_ROUTE3
+Via Litoralis                       MUS_RG_ROUTE11
+Draco Inferior                      MUS_RG_VERMILLION
 Via Pastoralis                      MUS_RG_ROUTE1
-Via Saxosa                          XXX
+Via Saxosa                          MUS_GSC_ROUTE38
 Solitudo                            MUS_DESERT
-Via Dumosa                          XXX
-Via Quieta                          XXX
-Pons Carminum                       XXX
-Via Vallonia                        XXX
-Via Tranquilla                      XXX
-Palmetum                            XXX   
+Via Dumosa                          MUS_ROUTE110
+Via Quieta                          MUS_RG_SEVII_45
+Pons Carminum                       MUS_CYCLING
+Via Vallonia                        MUS_ROUTE104
+Via Tranquilla                      MUS_RG_CINNABAR
+Palmetum                            MUS_RG_SEVII_ROUTE   
 Ignis Mons                          MUS_FIRE_ON_THE_MOUNTAIN2
-Dracus Superior                     XXX
-Via Nivalis                         XXX
+Dracus Superior                     MUS_ROUTE119
+Via Nivalis                         MUS_ROUTE113
 
-#Surf
-Mare N (Mare E <> Mare W            XXX
-Mare S (Below Tropicana)            XXX
-Mare E (tranq <> Tropicana)         XXX
-Mare W (Portunia <> Isla Tropica)   XXX
+#Surf (in order of easy -> hard route difficulty)
+Mare E (tranq <> Tropicana)         MUS_RG_SURF
+Mare W (Portunia <> Isla Tropica)   MUS_LILYCOVE
+Mare N (Mare E <> Mare W            MUS_DEWFORD
+Mare S (Below Tropicana)            MUS_SURF
                                    
 #Dungeon                            
 Schola                              MUS_SCHOOL
-Silva Obscura                       XXX
-Palus                               XXX
-Caverna Marina                      XXX
+Silva Obscura                       MUS_PETALBURG_WOODS
+Palus                               MUS_RG_VIRIDIAN_FOREST
+Caverna Marina                      MUS_UNDERWATER
 Statio Electrica                    MUS_RG_POKE_MANSION
 Techne Corp Occupied                MUS_RG_SILPH
 Gymnasium                           MUS_GYM
 Cuniculus                           MUS_RG_MT_MOON
-Turris Perdita                      XXX
+Turris Perdita                      MUS_B_PYRAMID
 Turris Mortuorum                    MUS_RG_POKE_TOWER
-Arx Regni                           XXX
-Schola Undarum                      XXX
+Arx Regni                           MUS_RG_ROCKET_HIDEOUT
+Schola Undarum                      MUS_LILYCOVE_MUSEUM
 Volcanus                            MUS_B_DOME
-Cisterna                            XXX
-Antrum Draconis                     XXX
-Caverna gelida                      XXX
-Pyramis                             XXX
+Cisterna                            MUS_SEALED_CHAMBER
+Antrum Draconis                     MUS_VICTORY_ROAD
+Caverna gelida                      MUS_B_PALACE
+Pyramis                             MUS_RG_VICTORY_ROAD
                                    
 #Special                            
-Intro / main menu etc               XXX
+Intro                               XXX (Kashmir?)
+New Game                            MUS_RG_ROUTE24
 Center                              MUS_RG_POKE_CENTER
 Mart                                MUS_RG_PEWTER
-Storm                               XXX
-Dream                               XXX
+Storm                               MUS_ABNORMAL_WEATHER
+News Alert							MUS_ENCOUNTER_INTERVIEWER
 Game Corner                         MUS_RG_GAME_CORNER
 Hospital                            MUS_C_COMM_CENTER
 Dep. Store                          MUS_GSC_PEWTER
-Museum                              XXX
+Museum                              MUS_RG_SS_ANNE
 Sailing in Boat                     MUS_SAILING
-Apex                                XXX
-Mewtwo peak                         XXX
-Credits                             XXX
+Apex                                MUS_RAYQUAZA_APPEARS
+Credits                             MUS_RG_CREDITS
 Game Over                           MUS_RG_SLOW_PALLET
+Mewtwo Unleashed                    MUS_AWAKEN_LEGEND
 
-#Trainers
+#########################################################################
+Trainers           Encounter                  Battle
+#########################################################################
+Leaf                MUS_ENCOUNTER_MAY          MUS_VS_RIVAL
+Blue                MUS_RG_ENCOUNTER_RIVAL     MUS_RG_VS_GYM_LEADER & MUS_RG_VS_CHAMPION
+Jesse James         MUS_B_PIKE                 MUS_VS_FRONTIER_BRAIN
+Regnum              MUS_ENCOUNTER_AQUA         MUS_VS_AQUA_MAGMA
+Rex                 MUS_ENCOUNTER_ELITE_FOUR   MUS_VS_AQUA_MAGMA_LEADER
+Pyramis elite       ust leave victory road     ADD GSC CHAMP MUSIC
+Mewtwo              n/a leave apex             MUS_VS_RAYQUAZA (trainer) & MUS_RG_VS_MEWTWO (mon)
+Mew 				n/a					   	   MUS_VS_MEW
+
 
 
 SONG INDEX BY ORDER
@@ -405,78 +416,52 @@ MUS_OLDALE                  363          Old Timey happy`
 City 
 ##################
 MUS_PETALBURG               362          Upbeat happy
-MUS_CYCLING                 403          Ramp up to high energy
 MUS_EVER_GRANDE             422          low key intro then upbeat keyboards
 MUS_GAME_CORNER             426          upbeat carefree
 MUS_B_PIKE                  468          Evil gangstern creepy etc (Can be regnum theme)
-MUS_RG_CINNABAR             491          A fun song idk
-MUS_RG_SEVII_45             548          Sorta a lowkey / night town theme
 
 
 
 ##################
 Route
 ##################
-MUS_GSC_ROUTE38             351          Horn march
-MUS_ROUTE110                360          Trumpet
+                360          Trumpet
 MUS_ROUTE120                361          Swirling Trumpet
-MUS_ROUTE104                401          Drum roll into trumpet
-MUS_ROUTE119                402          Many Trumpets
-MUS_MT_CHIMNEY              406          Sorta like an alert music
 MUS_CONTEST_LOBBY           452          Drums, horn, march
 MUS_B_FRONTIER              457          March / parade? IDK
 MUS_B_DOME_LOBBY            473          Like Dome but just the drum beat
-MUS_RG_ROUTE3               505          A real test
-MUS_RG_ROUTE11              506          we're cruisin on the road
-MUS_RG_CELADON              521          City, more happy than Fuchsia, this can be an early route
-MUS_RG_VERMILLION           525          Kinda a march tbh
-MUS_RG_SEVII_ROUTE          545          Good route theme
+
+#Mountain Style Route
+MUS_MT_CHIMNEY              406          Sorta like an alert music
 
 ##################
 Surf
 ##################
-MUS_SURF                    365          XXX
-MUS_LILYCOVE                408          This a surfing song bouncy
-MUS_DEWFORD                 427          surfing music idk horns
-MUS_RG_SURF                 517          Enjoying the sea
 
 ##################
 Dungeon
 ##################
-MUS_PETALBURG_WOODS         366          Woods
 MUS_ABANDONED_SHIP          381          Sea / Dungeon / Town idk nostalgic idk
 MUS_CAVE_OF_ORIGIN          386          Spooky / floaty
-MUS_VICTORY_ROAD            429          Gong, climactic then epic march - Antrum Draconis
 MUS_MT_PYRE                 432          Creepy / smoky / slow
 MUS_MT_PYRE_EXTERIOR        434          drums, reveal, eastern, high tempo
-MUS_SEALED_CHAMBER          438          Slow, creepy, mysterious
-MUS_B_PYRAMID               461          Oh this could be a desert theme, dungeon I guess
-MUS_B_PALACE                463          Mysterious Echoey
 MUS_B_FACTORY               469          High speed techno
-MUS_RG_ROCKET_HIDEOUT       486          arx regni.
-MUS_RG_VIRIDIAN_FOREST      499          Forest - more night / creepy than petalburg
-MUS_RG_VICTORY_ROAD         507          Pyramis...prolly
 
 
 ##################
 Special
 ##################
 MUS_POKE_MART               404          XXX
-MUS_UNDERWATER              411          Spooky bell and harp and stuff (storm?)
-MUS_ABNORMAL_WEATHER        443          Techno, spooky, evil
 MUS_WEATHER_GROUDON         444          Like space, dissonent etc
 MUS_B_ARENA                 458          Eastern showdown
-MUS_RG_ROUTE24              504          oak intro
 
 
 ##################
 MISC IDK
 ##################
 MUS_ROUTE122                374          Slow intro
-MUS_ABANDONED_SHIP          381          Sea / Dungeon / Town idk nostalgic idk
 MUS_B_TOWER_RS              384          Sorta an alt gym vibe
 MUS_POKE_CENTER             400          XXX
-MUS_ROUTE113                418          "cool" that rain route
 MUS_SAFARI_ZONE             428          high speed drums
 MUS_TRICK_HOUSE             448          Game show?
 MUS_B_TOWER                 465          Also sorta a gym++ but then a piano thing idk
@@ -485,12 +470,10 @@ MUS_RG_UNION_ROOM           539          Game Corner but diff
 ##################
 Slow
 ##################
-MUS_LILYCOVE_MUSEUM         373          Tuba classical slow
 MUS_OCEANIC_MUSEUM          375          Piano classical slow
 MUS_VERDANTURF              398          Piano slow
 MUS_CREDITS                 455          Piano VERY Slow
-MUS_RG_CREDITS              502          flute retrospective
-MUS_RG_SS_ANNE              516          Piano slow
+
 
 
 
