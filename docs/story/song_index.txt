@@ -117,7 +117,7 @@ Pons Carminum                       XXX
 Via Vallonia                        XXX
 Via Tranquilla                      XXX
 Palmetum                            XXX   
-Ignis Mons                          MUS_FOTM
+Ignis Mons                          MUS_FIRE_ON_THE_MOUNTAIN2
 Dracus Superior                     XXX
 Via Nivalis                         XXX
 
