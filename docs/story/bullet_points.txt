@@ -44,10 +44,9 @@ Pugna
 Arena / Gymnasium
 Cuniculus
 Arida
-Via Deserta
+Via Deserta / Solitudo (need strength to reach Quadrae)
 	Regnum III
 		>They're in disguise, say that by defeating you they'll be back in the boss' good graces
-Solitudo
 Turris Perdita
 Quadrae / Tabulae
 Via Dumosa

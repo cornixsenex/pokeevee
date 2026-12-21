@@ -204,3 +204,4 @@
 .include "sound/voicegroups/voicegroup191.inc"
 .include "sound/voicegroups/voicegroup192.inc"
 .include "sound/voicegroups/voicegroup193.inc"
+.include "sound/voicegroups/mus_gerudo_valley.inc"
