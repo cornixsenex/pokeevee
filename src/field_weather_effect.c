@@ -17,6 +17,7 @@
 #include "gpu_regs.h"
 #include "constants/rgb.h"
 #include "palette.h"
+#include "dynamic_map.h" // Cornix
 
 EWRAM_DATA static u8 sCurrentAbnormalWeather = 0;
 
@@ -2689,6 +2690,7 @@ static enum OverworldWeather TranslateWeatherNum(enum OverworldWeather weather)
     case WEATHER_ROUTE119_CYCLE:     return sWeatherCycleRoute119[gSaveBlock1Ptr->weatherCycleStage];
     case WEATHER_ROUTE123_CYCLE:     return sWeatherCycleRoute123[gSaveBlock1Ptr->weatherCycleStage];
     case WEATHER_DYNAMIC:            return GetDynamicWeather();
+	case WEATHER_DYNAMIC_CS:         return DynamicMap_GetWeather();
     }
 
     return WEATHER_NONE;

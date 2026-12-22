@@ -24,6 +24,7 @@
 #include "regions.h"
 #include "region_map.h"
 #include "decompress.h"
+#include "dynamic_map.h" // Cornix
 #include "constants/region_map_sections.h"
 #include "heal_location.h"
 #include "constants/field_specials.h"
@@ -1924,815 +1925,816 @@ u8 *GetMapNameGeneric(u8 *dest, mapsec_u16_t mapSecId)
     }
 }
 
+// OLD FUNC - removed
 // TODO: probably needs a better name
-u8 *GetMapNameGeneric(u8 *dest, mapsec_u16_t mapSecId)
-{
-	s32 mapGroup, mapNum;
-	u32 n;
-
-	mapGroup = gSaveBlock1Ptr->location.mapGroup;
-	mapNum   = gSaveBlock1Ptr->location.mapNum;
-    switch (mapSecId)
-    {
-    case MAPSEC_DYNAMIC:
-		//Route3CS - Cove, Delta, River
-		if (mapGroup == MAP_GROUP(MAP_ROUTE3CS) && mapNum == MAP_NUM(MAP_ROUTE3CS)) 
-		{
-			if (IsRoute3CSRiverDelta(FALSE))
-				return StringCopy(dest, COMPOUND_STRING("DELTA DRACI"));
-			else  // Default part of map => Cove
-				return StringCopy(dest, COMPOUND_STRING("SINVS CAMELVS"));
-		}
-		//MareWWW - Mare Occidens or River Delta
-		if (mapGroup == MAP_GROUP(MAP_MARE_WWW) && mapNum == MAP_NUM(MAP_MARE_WWW))
-		{
-			n = GetDynamicMapSec_MareWWW(FALSE);
-			switch (n)
-			{
-				case 0:
-					return StringCopy(dest, gText_Ferry);
-				case 1:
-					return StringCopy(dest, COMPOUND_STRING("MARE OCCIDENS"));
-				case 2:
-					return StringCopy(dest, COMPOUND_STRING("DELTA DRACI"));
-				case 3:
-					return StringCopy(dest, COMPOUND_STRING("ACTA ECHONA"));
-				default:
-					return StringCopy(dest, gText_Ferry);
-			}
-
-		}
-		//Route17CS
-		if (mapGroup == MAP_GROUP(MAP_ROUTE17CS) && mapNum == MAP_NUM(MAP_ROUTE17CS))
-		{
-			n = GetDynamicMapSec_Route17CS(FALSE);
-			switch (n)
-			{
-				case 0:
-					return StringCopy(dest, gText_Ferry);
-				case 1:
-					return StringCopy(dest, COMPOUND_STRING("LACVS DRACVS"));
-				case 2:
-					return StringCopy(dest, COMPOUND_STRING("LITVS LACVS"));
-				case 3:
-					return StringCopy(dest, COMPOUND_STRING("DRACVS SVPERIOR"));
-				case 4:
-					return StringCopy(dest, COMPOUND_STRING("DRACVS INFERIOR"));
-				case 5:
-					return StringCopy(dest, COMPOUND_STRING("UPPER EAST DRAKE"));
-				case 6:
-					return StringCopy(dest, COMPOUND_STRING("LOWER EAST DRAKE"));
-				case 7:
-					return StringCopy(dest, COMPOUND_STRING("UPPER WEST DRAKE"));
-				case 8:
-					return StringCopy(dest, COMPOUND_STRING("LOWER WEST DRAKE"));
-				default:
-					return StringCopy(dest, gText_Ferry);
-			}
-		}
-		//Lake Ira
-		if (mapGroup == MAP_GROUP(MAP_LAKE_IRA) && mapNum == MAP_NUM(MAP_LAKE_IRA))
-		{
-			n = GetDynamicMapSec_LakeIra(FALSE);
-			switch (n)
-			{
-				case 0:
-					return StringCopy(dest, gText_Ferry);
-				case 1:
-					return StringCopy(dest, COMPOUND_STRING("LACVS DRACVS"));
-				case 2:
-					return StringCopy(dest, COMPOUND_STRING("LITVS LACVS"));
-				case 3:
-					return StringCopy(dest, COMPOUND_STRING("SALIX"));
-				default:
-					return StringCopy(dest, gText_Ferry);
-			}
-		}
-		//Lake Ira South
-		if (mapGroup == MAP_GROUP(MAP_LAKE_IRA_SOUTH) && mapNum == MAP_NUM(MAP_LAKE_IRA_SOUTH)) 	
-		{
-			if (IsLakeIraSouthUpperDracoWest(FALSE))
-				return StringCopy(dest, COMPOUND_STRING("UPPER WEST DRAKE"));
-			else  // Default part of map => Cove
-				return StringCopy(dest, COMPOUND_STRING("LOWER WEST DRAKE"));
-		}
-
-		//Silvan Woods N
-		if (mapGroup == MAP_GROUP(MAP_SILVAN_WOODS_N) && mapNum == MAP_NUM(MAP_SILVAN_WOODS_N)) 	
-		{		
-			if (IsSilvanWoodsNUpperDracoEast(FALSE))
-				return StringCopy(dest, COMPOUND_STRING("UPPER EAST DRAKE"));
-			else  // Default part of map => Cove
-				return StringCopy(dest, COMPOUND_STRING("LOWER EAST DRAKE"));
-		}
-		//Silvan Woods
-		if (mapGroup == MAP_GROUP(MAP_SILVAN_WOODS) && mapNum == MAP_NUM(MAP_SILVAN_WOODS))
-		{
-			n = GetDynamicMapSec_SilvanWoods(FALSE);
-			switch (n)
-			{
-				case 0:
-					return StringCopy(dest, gText_Ferry);
-				case 1:
-					return StringCopy(dest, COMPOUND_STRING("SILVA"));
-				case 2:
-					return StringCopy(dest, COMPOUND_STRING("DRACVS INFERIOR"));
-				case 3:
-					return StringCopy(dest, COMPOUND_STRING("SILVA PROFVNDA"));
-				default:
-					return StringCopy(dest, gText_Ferry);
-			}
-		}
-		//MareS6
-		if (mapGroup == MAP_GROUP(MAP_MARE_S6) && mapNum == MAP_NUM(MAP_MARE_S6))
-		{
-			n = GetDynamicMapSec_MareS6(FALSE);
-			switch (n)
-			{
-				case 0:
-					return StringCopy(dest, gText_Ferry);
-				case 1:
-					return StringCopy(dest, COMPOUND_STRING("ISLA PINEA"));
-				case 2:
-					return StringCopy(dest, COMPOUND_STRING("MARE OCCIDENS"));
-				case 3:
-					return StringCopy(dest, COMPOUND_STRING("MARE TROPICVM"));
-				case 4:
-					return StringCopy(dest, COMPOUND_STRING("ACTA ECHONA"));
-				default:
-					return StringCopy(dest, gText_Ferry);
-			}
-		}
-		//MareWW
-		if (mapGroup == MAP_GROUP(MAP_MARE_WW) && mapNum == MAP_NUM(MAP_MARE_WW))
-		{
-			n = GetDynamicMapSec_MareWW(FALSE);
-			switch (n)
-			{
-				case 0:
-					return StringCopy(dest, gText_Ferry);
-				case 1:
-					return StringCopy(dest, COMPOUND_STRING("DELTA DRACI"));
-				case 2:
-					return StringCopy(dest, COMPOUND_STRING("MARE TROPICVM"));
-				case 3:
-					return StringCopy(dest, COMPOUND_STRING("ACTA ECHONA"));
-				default:
-					return StringCopy(dest, gText_Ferry);
-			}
-		}
-		//City Clara
-		if (mapGroup == MAP_GROUP(MAP_CITY_CLARA) && mapNum == MAP_NUM(MAP_CITY_CLARA))
-		{
-			n = GetDynamicMapSec_CityClara(FALSE);
-			switch (n)
-			{
-				case 0:
-					return StringCopy(dest, gText_Ferry);
-				case 1:
-					return StringCopy(dest, COMPOUND_STRING("ACTA ECHONA"));
-				case 2:
-					return StringCopy(dest, COMPOUND_STRING("SILVA"));
-				case 3:
-					return StringCopy(dest, COMPOUND_STRING("VIA FIDELIVM"));
-				case 4:
-					return StringCopy(dest, COMPOUND_STRING("SINVS CLARVS"));
-				case 5:
-					return StringCopy(dest, COMPOUND_STRING("CASTALIA"));
-				case 6:
-					return StringCopy(dest, COMPOUND_STRING("DELTA DRACI"));
-				default:
-					return StringCopy(dest, gText_Ferry);
-			}
-		}
-		//MareW
-		if (mapGroup == MAP_GROUP(MAP_MARE_W) && mapNum == MAP_NUM(MAP_MARE_W))
-		{
-			n = GetDynamicMapSec_MareW(FALSE);
-			switch (n)
-			{
-				case 0:
-					return StringCopy(dest, gText_Ferry);
-				case 1:
-					return StringCopy(dest, COMPOUND_STRING("ACTA ECHONA"));
-				case 2:
-					return StringCopy(dest, COMPOUND_STRING("MARE INTERNVM"));
-				case 3:
-					return StringCopy(dest, COMPOUND_STRING("MARE TRANQVILLVM"));
-				case 4:
-					return StringCopy(dest, COMPOUND_STRING("MARE TROPICVM"));
-				default:
-					return StringCopy(dest, gText_Ferry);
-			}
-		}
-		//SRoute18
-		if (mapGroup == MAP_GROUP(MAP_SROUTE18) && mapNum == MAP_NUM(MAP_SROUTE18))
-		{
-			n = GetDynamicMapSec_SRoute18(FALSE);
-			switch (n)
-			{
-				case 0:
-					return StringCopy(dest, gText_Ferry);
-				case 1:
-					return StringCopy(dest, COMPOUND_STRING("SINVS PACIFICVS"));
-				case 2:
-					return StringCopy(dest, COMPOUND_STRING("CASTRVM"));
-				case 3:
-					return StringCopy(dest, COMPOUND_STRING("SINVS CLARVS"));
-				case 4:
-					return StringCopy(dest, COMPOUND_STRING("MARE INTERNVM"));
-				default:
-					return StringCopy(dest, gText_Ferry);
-			}
-		}
-        //MareS5
-		if (mapGroup == MAP_GROUP(MAP_MARE_S5) && mapNum == MAP_NUM(MAP_MARE_S5))
-		{
-			n = GetDynamicMapSec_MareS5(FALSE);
-			switch (n)
-			{
-				case 1:
-					return StringCopy(dest, COMPOUND_STRING("MARE TROPICVM"));
-				case 2:
-					return StringCopy(dest, COMPOUND_STRING("ACTA ECHONA"));
-				case 3:
-					return StringCopy(dest, COMPOUND_STRING("ISLA PINEA"));
-				case 4:
-					return StringCopy(dest, COMPOUND_STRING("SIRENVM SCOPVLI"));
-				default:
-					return StringCopy(dest, gText_Ferry);
-            }
-        }
-		//Route4CS
-		if (mapGroup == MAP_GROUP(MAP_ROUTE4CS) && mapNum == MAP_NUM(MAP_ROUTE4CS))
-		{
-			n = GetDynamicMapSec_Route4CS(FALSE);
-			switch (n)
-			{
-				case 0:
-					return StringCopy(dest, gText_Ferry);
-				case 1:
-					return StringCopy(dest, COMPOUND_STRING("VIA FIDELIVM"));
-				case 2:
-					return StringCopy(dest, COMPOUND_STRING("VIA LITORALIS"));
-				case 3:
-					return StringCopy(dest, COMPOUND_STRING("SINVS PACIFICVS"));
-				default:
-					return StringCopy(dest, gText_Ferry);
-			}
-		}
-		//Route6CS
-		if (mapGroup == MAP_GROUP(MAP_ROUTE6CS) && mapNum == MAP_NUM(MAP_ROUTE6CS))
-		{
-			n = GetDynamicMapSec_Route6CS(FALSE);
-			switch (n)
-			{
-				case 0:
-					return StringCopy(dest, gText_Ferry);
-				case 1:
-					return StringCopy(dest, COMPOUND_STRING("VIA LITORALIS"));
-				case 2:
-					return StringCopy(dest, COMPOUND_STRING("VILLA VIVARIA"));
-				case 3:
-					return StringCopy(dest, COMPOUND_STRING("SINVS PACIFICVS"));
-				default:
-					return StringCopy(dest, gText_Ferry);
-			}
-		}
-		//Route7CS
-		if (mapGroup == MAP_GROUP(MAP_ROUTE7CS) && mapNum == MAP_NUM(MAP_ROUTE7CS))
-		{
-			n = GetDynamicMapSec_Route7CS(FALSE);
-			switch (n)
-			{
-				case 1:
-					return StringCopy(dest, COMPOUND_STRING("VIA LITORALIS"));
-				case 2:
-					return StringCopy(dest, COMPOUND_STRING("MARE INTERNVM"));
-				case 3:
-					return StringCopy(dest, COMPOUND_STRING("MONTES VIGILIAE"));
-				case 4:
-					return StringCopy(dest, COMPOUND_STRING("VILLA VALLIS"));
-				case 5:
-					return StringCopy(dest, COMPOUND_STRING("SABINA NOVA"));
-				default:
-					return StringCopy(dest, gText_Ferry);
-			}
-		}
-		//Route5CS
-		if (mapGroup == MAP_GROUP(MAP_ROUTE5CS) && mapNum == MAP_NUM(MAP_ROUTE5CS))
-		{
-			n = GetDynamicMapSec_Route5CS(FALSE);
-			switch (n)
-			{
-				case 1:
-					return StringCopy(dest, COMPOUND_STRING("VENATOR MONS"));
-				case 2:
-					return StringCopy(dest, COMPOUND_STRING("VIA LITORALIS"));
-				case 3:
-					return StringCopy(dest, COMPOUND_STRING("VILLA VENATORVM"));
-				default:
-					return StringCopy(dest, gText_Ferry);
-			}
-		}
-	  	//Sanjo
-		if (mapGroup == MAP_GROUP(MAP_SANJO) && mapNum == MAP_NUM(MAP_SANJO))
-		{
-			if (IsSanjoSabinaNova(FALSE))
-                return StringCopy(dest, COMPOUND_STRING("SABINA NOVA"));
-            else
-                return StringCopy(dest, COMPOUND_STRING("VIA MAGNA"));
-        }
-		//Doak Town
-		if (mapGroup == MAP_GROUP(MAP_DOAK_TOWN) && mapNum == MAP_NUM(MAP_DOAK_TOWN))
-		{
-			if (IsDoakTownRobustica(FALSE))
-                return StringCopy(dest, COMPOUND_STRING("ROBVSTICA"));
-            else
-                return StringCopy(dest, COMPOUND_STRING("VIA MAGNA"));
-        }
-		//SRoute19 - Mare Internum or Montes Vigiliae
-		if (mapGroup == MAP_GROUP(MAP_SROUTE19) && mapNum == MAP_NUM(MAP_SROUTE19))
-		{
-			if (IsSRoute19MareInternum(FALSE))
-                return StringCopy(dest, COMPOUND_STRING("MARE INTERNVM"));
-            else
-                return StringCopy(dest, COMPOUND_STRING("MONTES VIGILIAE"));
-        }
-        //Route9CS - Via Saxosa or Montes Vigiliae
-		if (mapGroup == MAP_GROUP(MAP_ROUTE9CS) && mapNum == MAP_NUM(MAP_ROUTE9CS))
-        {
-            if (IsRoute9CSViaSaxosa(FALSE))
-                return StringCopy(dest, COMPOUND_STRING("VIA SAXOSA"));
-            else
-                return StringCopy(dest, COMPOUND_STRING("MONTES VIGILIAE"));
-        }
-		//Route16CS - Venator Mons or D. Columnaris 
-		if (mapGroup == MAP_GROUP(MAP_ROUTE16CS) && mapNum == MAP_NUM(MAP_ROUTE16CS))
-        {
-            if (IsRoute16CSVenatorMons(FALSE))
-                return StringCopy(dest, COMPOUND_STRING("VENATOR MONS"));
-            else
-                return StringCopy(dest, COMPOUND_STRING("D. COLVMNARIS"));
-        }
-		//Tucson - Via Magna, Oasis, Deseret
-		if (mapGroup == MAP_GROUP(MAP_TUCSON) && mapNum == MAP_NUM(MAP_TUCSON))
-		{
-			n = GetDynamicMapSec_Tucson(FALSE);
-			switch (n)
-			{
-				case 1:
-					return StringCopy(dest, COMPOUND_STRING("VIA MAGNA"));
-				case 2:
-					return StringCopy(dest, COMPOUND_STRING("OASIS"));
-				case 3:
-					return StringCopy(dest, COMPOUND_STRING("DESERET"));
-				default:
-					return StringCopy(dest, gText_Ferry);
-			}
-		}
-		//Pyramids - D Cactorum or Vallis Pyramidis 
-		if (mapGroup == MAP_GROUP(MAP_PYRAMIDS) && mapNum == MAP_NUM(MAP_PYRAMIDS))
-        {
-            if (IsPyramidsDCactorum(FALSE))
-                return StringCopy(dest, COMPOUND_STRING("D. CACTORVM"));
-            else
-                return StringCopy(dest, COMPOUND_STRING("VALLIS PYRAMIDIS"));
-        }
-		//Vegas - Peccatum or Via Magna
-		if (mapGroup == MAP_GROUP(MAP_VEGAS) && mapNum == MAP_NUM(MAP_VEGAS))
-        {
-			n = GetDynamicMapSec_Vegas(FALSE);
-			switch (n)
-			{
-				case 1:
-					return StringCopy(dest, COMPOUND_STRING("PECCATVM"));
-				case 2:
-					return StringCopy(dest, COMPOUND_STRING("VIA MAGNA"));
-				case 3:
-					return StringCopy(dest, COMPOUND_STRING("D. COLVMNARIS"));
-				default:
-					return StringCopy(dest, gText_Ferry);
-			}
-        }
-        //Elicius Beach - Via Saxosa, Tranquillitas, Montes Vigilliae, Acta Tranquilla, Mare Tranquillum
-		if (mapGroup == MAP_GROUP(MAP_ELICIUS_BEACH) && mapNum == MAP_NUM(MAP_ELICIUS_BEACH))
-        {
-			n = GetDynamicMapSec_EliciusBeach(FALSE);
-			switch (n)
-			{
-				case 1:
-					return StringCopy(dest, COMPOUND_STRING("VIA SAXOSA"));
-				case 2:
-					return StringCopy(dest, COMPOUND_STRING("TRANQVILLITAS"));
-				case 3:
-					return StringCopy(dest, COMPOUND_STRING("MONTES VIGILIAE"));
-				case 4:
-					return StringCopy(dest, COMPOUND_STRING("ACTA TRANQVILLA"));
-				case 5:
-					return StringCopy(dest, COMPOUND_STRING("MARE TRANQVILLVM"));
-				default:
-					return StringCopy(dest, gText_Ferry);
-			}
-        }
-        //Route10CS - Tranquillitas, Acta Tranquilla, Mare Tranquillum
-		if (mapGroup == MAP_GROUP(MAP_ROUTE10CS) && mapNum == MAP_NUM(MAP_ROUTE10CS))
-        {
-			n = GetDynamicMapSec_Route10CS(FALSE);
-			switch (n)
-			{
-				case 1:
-					return StringCopy(dest, COMPOUND_STRING("TRANQVILLITAS"));
-				case 2:
-					return StringCopy(dest, COMPOUND_STRING("ACTA TRANQVILLA"));
-				case 3:
-					return StringCopy(dest, COMPOUND_STRING("MARE TRANQVILLVM"));
-				default:
-					return StringCopy(dest, gText_Ferry);
-			}
-        }
-		//Route11CS - Portus Urbis, Acta Tranquilla, Mare Tranquillum
-		if (mapGroup == MAP_GROUP(MAP_ROUTE11CS) && mapNum == MAP_NUM(MAP_ROUTE11CS))
-        {
-			n = GetDynamicMapSec_Route11CS(FALSE);
-			switch (n)
-			{
-				case 1:
-					return StringCopy(dest, COMPOUND_STRING("PORTVS VRBIS"));
-				case 2:
-					return StringCopy(dest, COMPOUND_STRING("ACTA TRANQVILLA"));
-				case 3:
-					return StringCopy(dest, COMPOUND_STRING("MARE TRANQVILLVM"));
-				default:
-					return StringCopy(dest, gText_Ferry);
-			}
-        }
-		//PenninsulaE - Castrum or Mare Tranquillum 
-		if (mapGroup == MAP_GROUP(MAP_PENNINSULA_E) && mapNum == MAP_NUM(MAP_PENNINSULA_E))
-        {
-            if (IsPenninsulaECastrum(FALSE))
-                return StringCopy(dest, COMPOUND_STRING("CASTRVM"));
-            else
-                return StringCopy(dest, COMPOUND_STRING("MARE TRANQVILLVM"));
-        }
-		//Hippodrome 
-		if (mapGroup == MAP_GROUP(MAP_HIPPODROME) && mapNum == MAP_NUM(MAP_HIPPODROME))
-        {
-			//1: Villae Rusticae
-			//2: Circus
-			//3: Ilium
-			//4: Urbia
-			n = GetDynamicMapSec_Hippodrome(FALSE);
-			switch (n)
-			{
-				case 1:
-					return StringCopy(dest, COMPOUND_STRING("VILLAE RVSTICAE"));
-				case 2:
-					return StringCopy(dest, COMPOUND_STRING("CIRCVS"));
-				case 3:
-					return StringCopy(dest, COMPOUND_STRING("ILIVM"));
-				case 4:
-					return StringCopy(dest, COMPOUND_STRING("VRBIA"));
-				default:
-					return StringCopy(dest, gText_Ferry);
-			}
-        }
-        //BikeMapE - Via Magna or Villae Rusticae
-		if (mapGroup == MAP_GROUP(MAP_BIKE_MAP_E) && mapNum == MAP_NUM(MAP_BIKE_MAP_E))
-        {
-            if (IsBikeMapEViaMagna(FALSE))
-                return StringCopy(dest, COMPOUND_STRING("VIA MAGNA"));
-            else
-                return StringCopy(dest, COMPOUND_STRING("VILLAE RVSTICAE"));
-        }
-        //BikeMapW - Via Magna or Villae Rusticae
-		if (mapGroup == MAP_GROUP(MAP_BIKE_MAP_W) && mapNum == MAP_NUM(MAP_BIKE_MAP_W))
-        {
-            if (IsBikeMapWViaMagna(FALSE))
-                return StringCopy(dest, COMPOUND_STRING("VIA MAGNA"));
-            else
-                return StringCopy(dest, COMPOUND_STRING("VILLAE RVSTICAE"));
-        }
-        //BikeRouteFarm - Via Magna or Villae Rusticae
-		if (mapGroup == MAP_GROUP(MAP_BIKE_ROUTE_FARM) && mapNum == MAP_NUM(MAP_BIKE_ROUTE_FARM))
-        {
-            if (IsBikeRouteFarmViaMagna(FALSE))
-                return StringCopy(dest, COMPOUND_STRING("VIA MAGNA"));
-            else
-                return StringCopy(dest, COMPOUND_STRING("VILLAE RVSTICAE"));
-        }
-        //SanjoRockFiller - Sabina Nova or Villae Rusticae 
-		if (mapGroup == MAP_GROUP(MAP_SANJO_ROCK_FILLER) && mapNum == MAP_NUM(MAP_SANJO_ROCK_FILLER))
-        {
-            if (IsSanjoRockFillerSabinaNova(FALSE))
-                return StringCopy(dest, COMPOUND_STRING("SABINA NOVA"));
-            else
-                return StringCopy(dest, COMPOUND_STRING("VILLAE RVSTICAE"));
-        }
-		//GatoCityParkN - Thermae or Hortus Publicus 
-		if (mapGroup == MAP_GROUP(MAP_GATO_CITY_PARK_N) && mapNum == MAP_NUM(MAP_GATO_CITY_PARK_N))
-        {
-            if (IsGatoCityParkNThermae(FALSE))
-                return StringCopy(dest, COMPOUND_STRING("THERMAE"));
-            else
-                return StringCopy(dest, COMPOUND_STRING("HORTVS PVBLICVS"));
-        }
-		//MareS4 
-		if (mapGroup == MAP_GROUP(MAP_MARE_S4) && mapNum == MAP_NUM(MAP_MARE_S4))
-        {
-			//1: Mare Tropicum
-			//2: Mare Tranquillum
-			//3: Mare Subtropicum
-			//4: Isla Herba Bona
-            //5: Isla Hesperia
-            //6: Scylla Charybdis
-			n = GetDynamicMapSec_MareS4(FALSE);
-			switch (n)
-			{
-				case 1:
-					return StringCopy(dest, COMPOUND_STRING("MARE TROPICVM"));
-				case 2:
-					return StringCopy(dest, COMPOUND_STRING("MARE TRANQVILLVM"));
-				case 3:
-					return StringCopy(dest, COMPOUND_STRING("MARE SVBTROPICVM"));
-				case 4:
-					return StringCopy(dest, COMPOUND_STRING("ISLA HERBA BONA"));
-				case 5:
-					return StringCopy(dest, COMPOUND_STRING("ISLA HESPERIA"));
-				case 6:
-					return StringCopy(dest, COMPOUND_STRING("SCYLLA CHARYBDIS"));
-				default:
-					return StringCopy(dest, gText_Ferry);
-			}
-        }
-		//MareS3
-		if (mapGroup == MAP_GROUP(MAP_MARE_S3) && mapNum == MAP_NUM(MAP_MARE_S3))
-        {
-			//1: Mare Tranquillum
-			//2: Mare Subtropicum
-			//3: Isla Herba Bona
-			n = GetDynamicMapSec_MareS3(FALSE);
-			switch (n)
-			{
-				case 1:
-					return StringCopy(dest, COMPOUND_STRING("MARE TRANQVILLVM"));
-				case 2:
-					return StringCopy(dest, COMPOUND_STRING("MARE SVBTROPICVM"));
-				case 3:
-					return StringCopy(dest, COMPOUND_STRING("ISLA HERBA BONA"));
-				default:
-					return StringCopy(dest, gText_Ferry);
-			}
-        }
-		//MareS2
-		if (mapGroup == MAP_GROUP(MAP_MARE_S2) && mapNum == MAP_NUM(MAP_MARE_S2))
-        {
-			//1: Mare Tranquillum
-			//2: Mare Mortuorum
-			//3: Mare Subtropicum
-			//4: Isla Herba Bona
-			//5: Mortia
-			n = GetDynamicMapSec_MareS2(FALSE);
-			switch (n)
-			{
-				case 1:
-					return StringCopy(dest, COMPOUND_STRING("MARE TRANQVILLVM"));
-				case 2:
-					return StringCopy(dest, COMPOUND_STRING("MARE MORTVORVM"));
-				case 3:
-					return StringCopy(dest, COMPOUND_STRING("MARE SVBTROPICVM"));
-				case 4:
-					return StringCopy(dest, COMPOUND_STRING("ISLA HERBA BONA"));
-				case 5:
-					return StringCopy(dest, COMPOUND_STRING("MORTIA"));
-				default:
-					return StringCopy(dest, gText_Ferry);
-			}
-        }
-		//MareS1
-		if (mapGroup == MAP_GROUP(MAP_MARE_S1) && mapNum == MAP_NUM(MAP_MARE_S1))
-        {
-            //1: Mortia
-			//2: Mare Mortuorum
-			n = GetDynamicMapSec_MareS1(FALSE);
-			switch (n)
-			{
-				case 1:
-					return StringCopy(dest, COMPOUND_STRING("MORTIA"));
-				case 2:
-					return StringCopy(dest, COMPOUND_STRING("MARE MORTVORVM"));
-				default:
-					return StringCopy(dest, gText_Ferry);
-			}
-        }
-		//BigIslandN
-		if (mapGroup == MAP_GROUP(MAP_BIG_ISLAND_N) && mapNum == MAP_NUM(MAP_BIG_ISLAND_N))
-        {
-			//1: Mare Mortuorum
-            //2: Mare Oriens
-            //3: Mare Subtropicum
-            //4: Isla Ignifera
-			n = GetDynamicMapSec_BigIslandN(FALSE);
-			switch (n)
-			{
-				case 1:
-					return StringCopy(dest, COMPOUND_STRING("MARE MORTVORVM"));
-				case 2:
-					return StringCopy(dest, COMPOUND_STRING("MARE ORIENS"));
-				case 3:
-					return StringCopy(dest, COMPOUND_STRING("MARE SVBTROPICVM"));
-				case 4:
-					return StringCopy(dest, COMPOUND_STRING("ISLA IGNIFERA"));
-				default:
-					return StringCopy(dest, gText_Ferry);
-			}
-        }
-		//BigIslandS
-		if (mapGroup == MAP_GROUP(MAP_BIG_ISLAND_S) && mapNum == MAP_NUM(MAP_BIG_ISLAND_S))
-        {
-			//1: Ignis Mons
-            //2: Isla Ignifera
-            //3: Mare Subtropicum
-            //4: Mare Oriens
-			n = GetDynamicMapSec_BigIslandS(FALSE);
-			switch (n)
-			{
-				case 1:
-					return StringCopy(dest, COMPOUND_STRING("IGNIS MONS"));
-				case 2:
-					return StringCopy(dest, COMPOUND_STRING("ISLA IGNIFERA"));
-				case 3:
-					return StringCopy(dest, COMPOUND_STRING("MARE SVBTROPICVM"));
-				case 4:
-					return StringCopy(dest, COMPOUND_STRING("MARE ORIENS"));
-				default:
-					return StringCopy(dest, gText_Ferry);
-			}
-        }
-		//OceanPerimeterBigIslandS
-		if (mapGroup == MAP_GROUP(MAP_OCEAN_PERIMETER_BIG_ISALND_S) && mapNum == MAP_NUM(MAP_OCEAN_PERIMETER_BIG_ISALND_S))
-        {
-			//1: Isla Ignifera
-            //2: Mare Subtropicum
-            //3: Mare Oriens 
-			n = GetDynamicMapSec_OceanPerimeterBigIslandS(FALSE);
-			switch (n)
-			{
-				case 1:
-					return StringCopy(dest, COMPOUND_STRING("ISLA IGNIFERA"));
-				case 2:
-					return StringCopy(dest, COMPOUND_STRING("MARE SVBTROPICVM"));
-				case 3:
-					return StringCopy(dest, COMPOUND_STRING("MARE ORIENS"));
-				default:
-					return StringCopy(dest, gText_Ferry);
-			}
-        }
-		//BigIslandFillerW
-		if (mapGroup == MAP_GROUP(MAP_BIG_ISLAND_FILLER_W) && mapNum == MAP_NUM(MAP_BIG_ISLAND_FILLER_W))
-        {
-			//1: Isla Ignifera
-            //2: Mare Subtropicum
-			n = GetDynamicMapSec_BigIslandFillerW(FALSE);
-			switch (n)
-			{
-				case 1:
-					return StringCopy(dest, COMPOUND_STRING("ISLA IGNIFERA"));
-				case 2:
-					return StringCopy(dest, COMPOUND_STRING("MARE SVBTROPICVM"));
-				default:
-					return StringCopy(dest, gText_Ferry);
-			}
-        }
-		//MareS7
-		if (mapGroup == MAP_GROUP(MAP_MARE_S7) && mapNum == MAP_NUM(MAP_MARE_S7))
-        {
-			//1: Isla Ithaca
-			//2: Mare Subtropicum
-			//3: Isla Herba Bona
-			//4: Isla Arida
-			//5: Isla Ignifera
-			n = GetDynamicMapSec_MareS7(FALSE);
-			switch (n)
-			{
-				case 1:
-					return StringCopy(dest, COMPOUND_STRING("ISLA ITHACA"));
-				case 2:
-					return StringCopy(dest, COMPOUND_STRING("MARE SVBTROPICVM"));
-				case 3:
-					return StringCopy(dest, COMPOUND_STRING("ISLA HERBA BONA"));
-				case 4:
-					return StringCopy(dest, COMPOUND_STRING("ISLA ARIDA"));
-				case 5:
-					return StringCopy(dest, COMPOUND_STRING("ISLA IGNIFERA"));
-				default:
-					return StringCopy(dest, gText_Ferry);
-			}
-        }
-		//MareS8
-		if (mapGroup == MAP_GROUP(MAP_MARE_S8) && mapNum == MAP_NUM(MAP_MARE_S8))
-        {
-			//1: Isla Ithaca
-			//2: Mare Subtropicum
-			//3: Mare Tropicum
-			//4: Isla Hesperia
-			//5: Isla Tropica
-			//6: Isla Elenna
-			n = GetDynamicMapSec_MareS8(FALSE);
-			switch (n)
-			{
-				case 1:
-					return StringCopy(dest, COMPOUND_STRING("ISLA ITHACA"));
-				case 2:
-					return StringCopy(dest, COMPOUND_STRING("MARE SVBTROPICVM"));
-				case 3:
-					return StringCopy(dest, COMPOUND_STRING("MARE TROPICVM"));
-				case 4:
-					return StringCopy(dest, COMPOUND_STRING("ISLA HESPERIA"));
-				case 5:
-					return StringCopy(dest, COMPOUND_STRING("ISLA TROPICA"));
-				case 6:
-					return StringCopy(dest, COMPOUND_STRING("ISLA ELENNA"));
-				default:
-					return StringCopy(dest, gText_Ferry);
-			}
-        }
-		//MareS9
-		if (mapGroup == MAP_GROUP(MAP_MARE_S9) && mapNum == MAP_NUM(MAP_MARE_S9))
-        {
-			//1: Isla Tropica 
-			//2: Mare Subtropicum
-			//3: Mare Tropicum
-			//4: Isla Hesperia
-			//5: Tropicana
-			n = GetDynamicMapSec_MareS9(FALSE);
-			switch (n)
-			{
-				case 1:
-					return StringCopy(dest, COMPOUND_STRING("ISLA TROPICA"));
-				case 2:
-					return StringCopy(dest, COMPOUND_STRING("MARE SVBTROPICVM"));
-				case 3:
-					return StringCopy(dest, COMPOUND_STRING("MARE TROPICVM"));
-				case 4:
-					return StringCopy(dest, COMPOUND_STRING("ISLA HESPERIA"));
-				case 5:
-					return StringCopy(dest, COMPOUND_STRING("TROPICANA"));
-				default:
-					return StringCopy(dest, gText_Ferry);
-			}
-        }
-		//MareS10
-		if (mapGroup == MAP_GROUP(MAP_MARE_S10) && mapNum == MAP_NUM(MAP_MARE_S10))
-        {
-			//1 Isla Tropica
-			//2 Mare Occidens
-			//3 Mare Tropicum
-			//4 Isla Solata
-			//5 Mare Subtropicum
-			n = GetDynamicMapSec_MareS10(FALSE);
-			switch (n)
-			{
-				case 1:
-					return StringCopy(dest, COMPOUND_STRING("ISLA TROPICA"));
-				case 2:
-					return StringCopy(dest, COMPOUND_STRING("MARE OCCIDENS"));
-				case 3:
-					return StringCopy(dest, COMPOUND_STRING("MARE TROPICVM"));
-				case 4:
-					return StringCopy(dest, COMPOUND_STRING("ISLA SOLATA"));
-				case 5:
-					return StringCopy(dest, COMPOUND_STRING("MARE SVBTROPICVM"));
-				default:
-					return StringCopy(dest, gText_Ferry);
-			}
-        }
-		//OceanPerimeter2
-		if (mapGroup == MAP_GROUP(MAP_OCEAN_PERIMETER2) && mapNum == MAP_NUM(MAP_OCEAN_PERIMETER2))
-        {
-			//1 Mare Subtropicum
-			//2 Mare Occidens
-			n = GetDynamicMapSec_OceanPerimeter2(FALSE);
-			switch (n)
-			{
-				case 1:
-					return StringCopy(dest, COMPOUND_STRING("MARE SVBTROPICVM"));
-				case 2:
-					return StringCopy(dest, COMPOUND_STRING("MARE OCCIDENS"));
-				default:
-					return StringCopy(dest, gText_Ferry);
-			}
-        }
-
-		//Default Map - Should never be reached
-		else
-			return StringCopy(dest, gText_Ferry);
-    case MAPSEC_SECRET_BASE:
-        return StringCopy(dest, gText_SecretBase);
-    default:
-        return GetMapName(dest, mapSecId, 0);
-    }
-}
+//u8 *GetMapNameGeneric(u8 *dest, mapsec_u16_t mapSecId)
+//{
+//	s32 mapGroup, mapNum;
+//	u32 n;
+//
+//	mapGroup = gSaveBlock1Ptr->location.mapGroup;
+//	mapNum   = gSaveBlock1Ptr->location.mapNum;
+//    switch (mapSecId)
+//    {
+//    case MAPSEC_DYNAMIC:
+//		//Route3CS - Cove, Delta, River
+//		if (mapGroup == MAP_GROUP(MAP_ROUTE3CS) && mapNum == MAP_NUM(MAP_ROUTE3CS)) 
+//		{
+//			if (IsRoute3CSRiverDelta(FALSE))
+//				return StringCopy(dest, COMPOUND_STRING("DELTA DRACI"));
+//			else  // Default part of map => Cove
+//				return StringCopy(dest, COMPOUND_STRING("SINVS CAMELVS"));
+//		}
+//		//MareWWW - Mare Occidens or River Delta
+//		if (mapGroup == MAP_GROUP(MAP_MARE_WWW) && mapNum == MAP_NUM(MAP_MARE_WWW))
+//		{
+//			n = GetDynamicMapSec_MareWWW(FALSE);
+//			switch (n)
+//			{
+//				case 0:
+//					return StringCopy(dest, gText_Ferry);
+//				case 1:
+//					return StringCopy(dest, COMPOUND_STRING("MARE OCCIDENS"));
+//				case 2:
+//					return StringCopy(dest, COMPOUND_STRING("DELTA DRACI"));
+//				case 3:
+//					return StringCopy(dest, COMPOUND_STRING("ACTA ECHONA"));
+//				default:
+//					return StringCopy(dest, gText_Ferry);
+//			}
+//
+//		}
+//		//Route17CS
+//		if (mapGroup == MAP_GROUP(MAP_ROUTE17CS) && mapNum == MAP_NUM(MAP_ROUTE17CS))
+//		{
+//			n = GetDynamicMapSec_Route17CS(FALSE);
+//			switch (n)
+//			{
+//				case 0:
+//					return StringCopy(dest, gText_Ferry);
+//				case 1:
+//					return StringCopy(dest, COMPOUND_STRING("LACVS DRACVS"));
+//				case 2:
+//					return StringCopy(dest, COMPOUND_STRING("LITVS LACVS"));
+//				case 3:
+//					return StringCopy(dest, COMPOUND_STRING("DRACVS SVPERIOR"));
+//				case 4:
+//					return StringCopy(dest, COMPOUND_STRING("DRACVS INFERIOR"));
+//				case 5:
+//					return StringCopy(dest, COMPOUND_STRING("UPPER EAST DRAKE"));
+//				case 6:
+//					return StringCopy(dest, COMPOUND_STRING("LOWER EAST DRAKE"));
+//				case 7:
+//					return StringCopy(dest, COMPOUND_STRING("UPPER WEST DRAKE"));
+//				case 8:
+//					return StringCopy(dest, COMPOUND_STRING("LOWER WEST DRAKE"));
+//				default:
+//					return StringCopy(dest, gText_Ferry);
+//			}
+//		}
+//		//Lake Ira
+//		if (mapGroup == MAP_GROUP(MAP_LAKE_IRA) && mapNum == MAP_NUM(MAP_LAKE_IRA))
+//		{
+//			n = GetDynamicMapSec_LakeIra(FALSE);
+//			switch (n)
+//			{
+//				case 0:
+//					return StringCopy(dest, gText_Ferry);
+//				case 1:
+//					return StringCopy(dest, COMPOUND_STRING("LACVS DRACVS"));
+//				case 2:
+//					return StringCopy(dest, COMPOUND_STRING("LITVS LACVS"));
+//				case 3:
+//					return StringCopy(dest, COMPOUND_STRING("SALIX"));
+//				default:
+//					return StringCopy(dest, gText_Ferry);
+//			}
+//		}
+//		//Lake Ira South
+//		if (mapGroup == MAP_GROUP(MAP_LAKE_IRA_SOUTH) && mapNum == MAP_NUM(MAP_LAKE_IRA_SOUTH)) 	
+//		{
+//			if (IsLakeIraSouthUpperDracoWest(FALSE))
+//				return StringCopy(dest, COMPOUND_STRING("UPPER WEST DRAKE"));
+//			else  // Default part of map => Cove
+//				return StringCopy(dest, COMPOUND_STRING("LOWER WEST DRAKE"));
+//		}
+//
+//		//Silvan Woods N
+//		if (mapGroup == MAP_GROUP(MAP_SILVAN_WOODS_N) && mapNum == MAP_NUM(MAP_SILVAN_WOODS_N)) 	
+//		{		
+//			if (IsSilvanWoodsNUpperDracoEast(FALSE))
+//				return StringCopy(dest, COMPOUND_STRING("UPPER EAST DRAKE"));
+//			else  // Default part of map => Cove
+//				return StringCopy(dest, COMPOUND_STRING("LOWER EAST DRAKE"));
+//		}
+//		//Silvan Woods
+//		if (mapGroup == MAP_GROUP(MAP_SILVAN_WOODS) && mapNum == MAP_NUM(MAP_SILVAN_WOODS))
+//		{
+//			n = GetDynamicMapSec_SilvanWoods(FALSE);
+//			switch (n)
+//			{
+//				case 0:
+//					return StringCopy(dest, gText_Ferry);
+//				case 1:
+//					return StringCopy(dest, COMPOUND_STRING("SILVA"));
+//				case 2:
+//					return StringCopy(dest, COMPOUND_STRING("DRACVS INFERIOR"));
+//				case 3:
+//					return StringCopy(dest, COMPOUND_STRING("SILVA PROFVNDA"));
+//				default:
+//					return StringCopy(dest, gText_Ferry);
+//			}
+//		}
+//		//MareS6
+//		if (mapGroup == MAP_GROUP(MAP_MARE_S6) && mapNum == MAP_NUM(MAP_MARE_S6))
+//		{
+//			n = GetDynamicMapSec_MareS6(FALSE);
+//			switch (n)
+//			{
+//				case 0:
+//					return StringCopy(dest, gText_Ferry);
+//				case 1:
+//					return StringCopy(dest, COMPOUND_STRING("ISLA PINEA"));
+//				case 2:
+//					return StringCopy(dest, COMPOUND_STRING("MARE OCCIDENS"));
+//				case 3:
+//					return StringCopy(dest, COMPOUND_STRING("MARE TROPICVM"));
+//				case 4:
+//					return StringCopy(dest, COMPOUND_STRING("ACTA ECHONA"));
+//				default:
+//					return StringCopy(dest, gText_Ferry);
+//			}
+//		}
+//		//MareWW
+//		if (mapGroup == MAP_GROUP(MAP_MARE_WW) && mapNum == MAP_NUM(MAP_MARE_WW))
+//		{
+//			n = GetDynamicMapSec_MareWW(FALSE);
+//			switch (n)
+//			{
+//				case 0:
+//					return StringCopy(dest, gText_Ferry);
+//				case 1:
+//					return StringCopy(dest, COMPOUND_STRING("DELTA DRACI"));
+//				case 2:
+//					return StringCopy(dest, COMPOUND_STRING("MARE TROPICVM"));
+//				case 3:
+//					return StringCopy(dest, COMPOUND_STRING("ACTA ECHONA"));
+//				default:
+//					return StringCopy(dest, gText_Ferry);
+//			}
+//		}
+//		//City Clara
+//		if (mapGroup == MAP_GROUP(MAP_CITY_CLARA) && mapNum == MAP_NUM(MAP_CITY_CLARA))
+//		{
+//			n = GetDynamicMapSec_CityClara(FALSE);
+//			switch (n)
+//			{
+//				case 0:
+//					return StringCopy(dest, gText_Ferry);
+//				case 1:
+//					return StringCopy(dest, COMPOUND_STRING("ACTA ECHONA"));
+//				case 2:
+//					return StringCopy(dest, COMPOUND_STRING("SILVA"));
+//				case 3:
+//					return StringCopy(dest, COMPOUND_STRING("VIA FIDELIVM"));
+//				case 4:
+//					return StringCopy(dest, COMPOUND_STRING("SINVS CLARVS"));
+//				case 5:
+//					return StringCopy(dest, COMPOUND_STRING("CASTALIA"));
+//				case 6:
+//					return StringCopy(dest, COMPOUND_STRING("DELTA DRACI"));
+//				default:
+//					return StringCopy(dest, gText_Ferry);
+//			}
+//		}
+//		//MareW
+//		if (mapGroup == MAP_GROUP(MAP_MARE_W) && mapNum == MAP_NUM(MAP_MARE_W))
+//		{
+//			n = GetDynamicMapSec_MareW(FALSE);
+//			switch (n)
+//			{
+//				case 0:
+//					return StringCopy(dest, gText_Ferry);
+//				case 1:
+//					return StringCopy(dest, COMPOUND_STRING("ACTA ECHONA"));
+//				case 2:
+//					return StringCopy(dest, COMPOUND_STRING("MARE INTERNVM"));
+//				case 3:
+//					return StringCopy(dest, COMPOUND_STRING("MARE TRANQVILLVM"));
+//				case 4:
+//					return StringCopy(dest, COMPOUND_STRING("MARE TROPICVM"));
+//				default:
+//					return StringCopy(dest, gText_Ferry);
+//			}
+//		}
+//		//SRoute18
+//		if (mapGroup == MAP_GROUP(MAP_SROUTE18) && mapNum == MAP_NUM(MAP_SROUTE18))
+//		{
+//			n = GetDynamicMapSec_SRoute18(FALSE);
+//			switch (n)
+//			{
+//				case 0:
+//					return StringCopy(dest, gText_Ferry);
+//				case 1:
+//					return StringCopy(dest, COMPOUND_STRING("SINVS PACIFICVS"));
+//				case 2:
+//					return StringCopy(dest, COMPOUND_STRING("CASTRVM"));
+//				case 3:
+//					return StringCopy(dest, COMPOUND_STRING("SINVS CLARVS"));
+//				case 4:
+//					return StringCopy(dest, COMPOUND_STRING("MARE INTERNVM"));
+//				default:
+//					return StringCopy(dest, gText_Ferry);
+//			}
+//		}
+//        //MareS5
+//		if (mapGroup == MAP_GROUP(MAP_MARE_S5) && mapNum == MAP_NUM(MAP_MARE_S5))
+//		{
+//			n = GetDynamicMapSec_MareS5(FALSE);
+//			switch (n)
+//			{
+//				case 1:
+//					return StringCopy(dest, COMPOUND_STRING("MARE TROPICVM"));
+//				case 2:
+//					return StringCopy(dest, COMPOUND_STRING("ACTA ECHONA"));
+//				case 3:
+//					return StringCopy(dest, COMPOUND_STRING("ISLA PINEA"));
+//				case 4:
+//					return StringCopy(dest, COMPOUND_STRING("SIRENVM SCOPVLI"));
+//				default:
+//					return StringCopy(dest, gText_Ferry);
+//            }
+//        }
+//		//Route4CS
+//		if (mapGroup == MAP_GROUP(MAP_ROUTE4CS) && mapNum == MAP_NUM(MAP_ROUTE4CS))
+//		{
+//			n = GetDynamicMapSec_Route4CS(FALSE);
+//			switch (n)
+//			{
+//				case 0:
+//					return StringCopy(dest, gText_Ferry);
+//				case 1:
+//					return StringCopy(dest, COMPOUND_STRING("VIA FIDELIVM"));
+//				case 2:
+//					return StringCopy(dest, COMPOUND_STRING("VIA LITORALIS"));
+//				case 3:
+//					return StringCopy(dest, COMPOUND_STRING("SINVS PACIFICVS"));
+//				default:
+//					return StringCopy(dest, gText_Ferry);
+//			}
+//		}
+//		//Route6CS
+//		if (mapGroup == MAP_GROUP(MAP_ROUTE6CS) && mapNum == MAP_NUM(MAP_ROUTE6CS))
+//		{
+//			n = GetDynamicMapSec_Route6CS(FALSE);
+//			switch (n)
+//			{
+//				case 0:
+//					return StringCopy(dest, gText_Ferry);
+//				case 1:
+//					return StringCopy(dest, COMPOUND_STRING("VIA LITORALIS"));
+//				case 2:
+//					return StringCopy(dest, COMPOUND_STRING("VILLA VIVARIA"));
+//				case 3:
+//					return StringCopy(dest, COMPOUND_STRING("SINVS PACIFICVS"));
+//				default:
+//					return StringCopy(dest, gText_Ferry);
+//			}
+//		}
+//		//Route7CS
+//		if (mapGroup == MAP_GROUP(MAP_ROUTE7CS) && mapNum == MAP_NUM(MAP_ROUTE7CS))
+//		{
+//			n = GetDynamicMapSec_Route7CS(FALSE);
+//			switch (n)
+//			{
+//				case 1:
+//					return StringCopy(dest, COMPOUND_STRING("VIA LITORALIS"));
+//				case 2:
+//					return StringCopy(dest, COMPOUND_STRING("MARE INTERNVM"));
+//				case 3:
+//					return StringCopy(dest, COMPOUND_STRING("MONTES VIGILIAE"));
+//				case 4:
+//					return StringCopy(dest, COMPOUND_STRING("VILLA VALLIS"));
+//				case 5:
+//					return StringCopy(dest, COMPOUND_STRING("SABINA NOVA"));
+//				default:
+//					return StringCopy(dest, gText_Ferry);
+//			}
+//		}
+//		//Route5CS
+//		if (mapGroup == MAP_GROUP(MAP_ROUTE5CS) && mapNum == MAP_NUM(MAP_ROUTE5CS))
+//		{
+//			n = GetDynamicMapSec_Route5CS(FALSE);
+//			switch (n)
+//			{
+//				case 1:
+//					return StringCopy(dest, COMPOUND_STRING("VENATOR MONS"));
+//				case 2:
+//					return StringCopy(dest, COMPOUND_STRING("VIA LITORALIS"));
+//				case 3:
+//					return StringCopy(dest, COMPOUND_STRING("VILLA VENATORVM"));
+//				default:
+//					return StringCopy(dest, gText_Ferry);
+//			}
+//		}
+//	  	//Sanjo
+//		if (mapGroup == MAP_GROUP(MAP_SANJO) && mapNum == MAP_NUM(MAP_SANJO))
+//		{
+//			if (IsSanjoSabinaNova(FALSE))
+//                return StringCopy(dest, COMPOUND_STRING("SABINA NOVA"));
+//            else
+//                return StringCopy(dest, COMPOUND_STRING("VIA MAGNA"));
+//        }
+//		//Doak Town
+//		if (mapGroup == MAP_GROUP(MAP_DOAK_TOWN) && mapNum == MAP_NUM(MAP_DOAK_TOWN))
+//		{
+//			if (IsDoakTownRobustica(FALSE))
+//                return StringCopy(dest, COMPOUND_STRING("ROBVSTICA"));
+//            else
+//                return StringCopy(dest, COMPOUND_STRING("VIA MAGNA"));
+//        }
+//		//SRoute19 - Mare Internum or Montes Vigiliae
+//		if (mapGroup == MAP_GROUP(MAP_SROUTE19) && mapNum == MAP_NUM(MAP_SROUTE19))
+//		{
+//			if (IsSRoute19MareInternum(FALSE))
+//                return StringCopy(dest, COMPOUND_STRING("MARE INTERNVM"));
+//            else
+//                return StringCopy(dest, COMPOUND_STRING("MONTES VIGILIAE"));
+//        }
+//        //Route9CS - Via Saxosa or Montes Vigiliae
+//		if (mapGroup == MAP_GROUP(MAP_ROUTE9CS) && mapNum == MAP_NUM(MAP_ROUTE9CS))
+//        {
+//            if (IsRoute9CSViaSaxosa(FALSE))
+//                return StringCopy(dest, COMPOUND_STRING("VIA SAXOSA"));
+//            else
+//                return StringCopy(dest, COMPOUND_STRING("MONTES VIGILIAE"));
+//        }
+//		//Route16CS - Venator Mons or D. Columnaris 
+//		if (mapGroup == MAP_GROUP(MAP_ROUTE16CS) && mapNum == MAP_NUM(MAP_ROUTE16CS))
+//        {
+//            if (IsRoute16CSVenatorMons(FALSE))
+//                return StringCopy(dest, COMPOUND_STRING("VENATOR MONS"));
+//            else
+//                return StringCopy(dest, COMPOUND_STRING("D. COLVMNARIS"));
+//        }
+//		//Tucson - Via Magna, Oasis, Deseret
+//		if (mapGroup == MAP_GROUP(MAP_TUCSON) && mapNum == MAP_NUM(MAP_TUCSON))
+//		{
+//			n = GetDynamicMapSec_Tucson(FALSE);
+//			switch (n)
+//			{
+//				case 1:
+//					return StringCopy(dest, COMPOUND_STRING("VIA MAGNA"));
+//				case 2:
+//					return StringCopy(dest, COMPOUND_STRING("OASIS"));
+//				case 3:
+//					return StringCopy(dest, COMPOUND_STRING("DESERET"));
+//				default:
+//					return StringCopy(dest, gText_Ferry);
+//			}
+//		}
+//		//Pyramids - D Cactorum or Vallis Pyramidis 
+//		if (mapGroup == MAP_GROUP(MAP_PYRAMIDS) && mapNum == MAP_NUM(MAP_PYRAMIDS))
+//        {
+//            if (IsPyramidsDCactorum(FALSE))
+//                return StringCopy(dest, COMPOUND_STRING("D. CACTORVM"));
+//            else
+//                return StringCopy(dest, COMPOUND_STRING("VALLIS PYRAMIDIS"));
+//        }
+//		//Vegas - Peccatum or Via Magna
+//		if (mapGroup == MAP_GROUP(MAP_VEGAS) && mapNum == MAP_NUM(MAP_VEGAS))
+//        {
+//			n = GetDynamicMapSec_Vegas(FALSE);
+//			switch (n)
+//			{
+//				case 1:
+//					return StringCopy(dest, COMPOUND_STRING("PECCATVM"));
+//				case 2:
+//					return StringCopy(dest, COMPOUND_STRING("VIA MAGNA"));
+//				case 3:
+//					return StringCopy(dest, COMPOUND_STRING("D. COLVMNARIS"));
+//				default:
+//					return StringCopy(dest, gText_Ferry);
+//			}
+//        }
+//        //Elicius Beach - Via Saxosa, Tranquillitas, Montes Vigilliae, Acta Tranquilla, Mare Tranquillum
+//		if (mapGroup == MAP_GROUP(MAP_ELICIUS_BEACH) && mapNum == MAP_NUM(MAP_ELICIUS_BEACH))
+//        {
+//			n = GetDynamicMapSec_EliciusBeach(FALSE);
+//			switch (n)
+//			{
+//				case 1:
+//					return StringCopy(dest, COMPOUND_STRING("VIA SAXOSA"));
+//				case 2:
+//					return StringCopy(dest, COMPOUND_STRING("TRANQVILLITAS"));
+//				case 3:
+//					return StringCopy(dest, COMPOUND_STRING("MONTES VIGILIAE"));
+//				case 4:
+//					return StringCopy(dest, COMPOUND_STRING("ACTA TRANQVILLA"));
+//				case 5:
+//					return StringCopy(dest, COMPOUND_STRING("MARE TRANQVILLVM"));
+//				default:
+//					return StringCopy(dest, gText_Ferry);
+//			}
+//        }
+//        //Route10CS - Tranquillitas, Acta Tranquilla, Mare Tranquillum
+//		if (mapGroup == MAP_GROUP(MAP_ROUTE10CS) && mapNum == MAP_NUM(MAP_ROUTE10CS))
+//        {
+//			n = GetDynamicMapSec_Route10CS(FALSE);
+//			switch (n)
+//			{
+//				case 1:
+//					return StringCopy(dest, COMPOUND_STRING("TRANQVILLITAS"));
+//				case 2:
+//					return StringCopy(dest, COMPOUND_STRING("ACTA TRANQVILLA"));
+//				case 3:
+//					return StringCopy(dest, COMPOUND_STRING("MARE TRANQVILLVM"));
+//				default:
+//					return StringCopy(dest, gText_Ferry);
+//			}
+//        }
+//		//Route11CS - Portus Urbis, Acta Tranquilla, Mare Tranquillum
+//		if (mapGroup == MAP_GROUP(MAP_ROUTE11CS) && mapNum == MAP_NUM(MAP_ROUTE11CS))
+//        {
+//			n = GetDynamicMapSec_Route11CS(FALSE);
+//			switch (n)
+//			{
+//				case 1:
+//					return StringCopy(dest, COMPOUND_STRING("PORTVS VRBIS"));
+//				case 2:
+//					return StringCopy(dest, COMPOUND_STRING("ACTA TRANQVILLA"));
+//				case 3:
+//					return StringCopy(dest, COMPOUND_STRING("MARE TRANQVILLVM"));
+//				default:
+//					return StringCopy(dest, gText_Ferry);
+//			}
+//        }
+//		//PenninsulaE - Castrum or Mare Tranquillum 
+//		if (mapGroup == MAP_GROUP(MAP_PENNINSULA_E) && mapNum == MAP_NUM(MAP_PENNINSULA_E))
+//        {
+//            if (IsPenninsulaECastrum(FALSE))
+//                return StringCopy(dest, COMPOUND_STRING("CASTRVM"));
+//            else
+//                return StringCopy(dest, COMPOUND_STRING("MARE TRANQVILLVM"));
+//        }
+//		//Hippodrome 
+//		if (mapGroup == MAP_GROUP(MAP_HIPPODROME) && mapNum == MAP_NUM(MAP_HIPPODROME))
+//        {
+//			//1: Villae Rusticae
+//			//2: Circus
+//			//3: Ilium
+//			//4: Urbia
+//			n = GetDynamicMapSec_Hippodrome(FALSE);
+//			switch (n)
+//			{
+//				case 1:
+//					return StringCopy(dest, COMPOUND_STRING("VILLAE RVSTICAE"));
+//				case 2:
+//					return StringCopy(dest, COMPOUND_STRING("CIRCVS"));
+//				case 3:
+//					return StringCopy(dest, COMPOUND_STRING("ILIVM"));
+//				case 4:
+//					return StringCopy(dest, COMPOUND_STRING("VRBIA"));
+//				default:
+//					return StringCopy(dest, gText_Ferry);
+//			}
+//        }
+//        //BikeMapE - Via Magna or Villae Rusticae
+//		if (mapGroup == MAP_GROUP(MAP_BIKE_MAP_E) && mapNum == MAP_NUM(MAP_BIKE_MAP_E))
+//        {
+//            if (IsBikeMapEViaMagna(FALSE))
+//                return StringCopy(dest, COMPOUND_STRING("VIA MAGNA"));
+//            else
+//                return StringCopy(dest, COMPOUND_STRING("VILLAE RVSTICAE"));
+//        }
+//        //BikeMapW - Via Magna or Villae Rusticae
+//		if (mapGroup == MAP_GROUP(MAP_BIKE_MAP_W) && mapNum == MAP_NUM(MAP_BIKE_MAP_W))
+//        {
+//            if (IsBikeMapWViaMagna(FALSE))
+//                return StringCopy(dest, COMPOUND_STRING("VIA MAGNA"));
+//            else
+//                return StringCopy(dest, COMPOUND_STRING("VILLAE RVSTICAE"));
+//        }
+//        //BikeRouteFarm - Via Magna or Villae Rusticae
+//		if (mapGroup == MAP_GROUP(MAP_BIKE_ROUTE_FARM) && mapNum == MAP_NUM(MAP_BIKE_ROUTE_FARM))
+//        {
+//            if (IsBikeRouteFarmViaMagna(FALSE))
+//                return StringCopy(dest, COMPOUND_STRING("VIA MAGNA"));
+//            else
+//                return StringCopy(dest, COMPOUND_STRING("VILLAE RVSTICAE"));
+//        }
+//        //SanjoRockFiller - Sabina Nova or Villae Rusticae 
+//		if (mapGroup == MAP_GROUP(MAP_SANJO_ROCK_FILLER) && mapNum == MAP_NUM(MAP_SANJO_ROCK_FILLER))
+//        {
+//            if (IsSanjoRockFillerSabinaNova(FALSE))
+//                return StringCopy(dest, COMPOUND_STRING("SABINA NOVA"));
+//            else
+//                return StringCopy(dest, COMPOUND_STRING("VILLAE RVSTICAE"));
+//        }
+//		//GatoCityParkN - Thermae or Hortus Publicus 
+//		if (mapGroup == MAP_GROUP(MAP_GATO_CITY_PARK_N) && mapNum == MAP_NUM(MAP_GATO_CITY_PARK_N))
+//        {
+//            if (IsGatoCityParkNThermae(FALSE))
+//                return StringCopy(dest, COMPOUND_STRING("THERMAE"));
+//            else
+//                return StringCopy(dest, COMPOUND_STRING("HORTVS PVBLICVS"));
+//        }
+//		//MareS4 
+//		if (mapGroup == MAP_GROUP(MAP_MARE_S4) && mapNum == MAP_NUM(MAP_MARE_S4))
+//        {
+//			//1: Mare Tropicum
+//			//2: Mare Tranquillum
+//			//3: Mare Subtropicum
+//			//4: Isla Herba Bona
+//            //5: Isla Hesperia
+//            //6: Scylla Charybdis
+//			n = GetDynamicMapSec_MareS4(FALSE);
+//			switch (n)
+//			{
+//				case 1:
+//					return StringCopy(dest, COMPOUND_STRING("MARE TROPICVM"));
+//				case 2:
+//					return StringCopy(dest, COMPOUND_STRING("MARE TRANQVILLVM"));
+//				case 3:
+//					return StringCopy(dest, COMPOUND_STRING("MARE SVBTROPICVM"));
+//				case 4:
+//					return StringCopy(dest, COMPOUND_STRING("ISLA HERBA BONA"));
+//				case 5:
+//					return StringCopy(dest, COMPOUND_STRING("ISLA HESPERIA"));
+//				case 6:
+//					return StringCopy(dest, COMPOUND_STRING("SCYLLA CHARYBDIS"));
+//				default:
+//					return StringCopy(dest, gText_Ferry);
+//			}
+//        }
+//		//MareS3
+//		if (mapGroup == MAP_GROUP(MAP_MARE_S3) && mapNum == MAP_NUM(MAP_MARE_S3))
+//        {
+//			//1: Mare Tranquillum
+//			//2: Mare Subtropicum
+//			//3: Isla Herba Bona
+//			n = GetDynamicMapSec_MareS3(FALSE);
+//			switch (n)
+//			{
+//				case 1:
+//					return StringCopy(dest, COMPOUND_STRING("MARE TRANQVILLVM"));
+//				case 2:
+//					return StringCopy(dest, COMPOUND_STRING("MARE SVBTROPICVM"));
+//				case 3:
+//					return StringCopy(dest, COMPOUND_STRING("ISLA HERBA BONA"));
+//				default:
+//					return StringCopy(dest, gText_Ferry);
+//			}
+//        }
+//		//MareS2
+//		if (mapGroup == MAP_GROUP(MAP_MARE_S2) && mapNum == MAP_NUM(MAP_MARE_S2))
+//        {
+//			//1: Mare Tranquillum
+//			//2: Mare Mortuorum
+//			//3: Mare Subtropicum
+//			//4: Isla Herba Bona
+//			//5: Mortia
+//			n = GetDynamicMapSec_MareS2(FALSE);
+//			switch (n)
+//			{
+//				case 1:
+//					return StringCopy(dest, COMPOUND_STRING("MARE TRANQVILLVM"));
+//				case 2:
+//					return StringCopy(dest, COMPOUND_STRING("MARE MORTVORVM"));
+//				case 3:
+//					return StringCopy(dest, COMPOUND_STRING("MARE SVBTROPICVM"));
+//				case 4:
+//					return StringCopy(dest, COMPOUND_STRING("ISLA HERBA BONA"));
+//				case 5:
+//					return StringCopy(dest, COMPOUND_STRING("MORTIA"));
+//				default:
+//					return StringCopy(dest, gText_Ferry);
+//			}
+//        }
+//		//MareS1
+//		if (mapGroup == MAP_GROUP(MAP_MARE_S1) && mapNum == MAP_NUM(MAP_MARE_S1))
+//        {
+//            //1: Mortia
+//			//2: Mare Mortuorum
+//			n = GetDynamicMapSec_MareS1(FALSE);
+//			switch (n)
+//			{
+//				case 1:
+//					return StringCopy(dest, COMPOUND_STRING("MORTIA"));
+//				case 2:
+//					return StringCopy(dest, COMPOUND_STRING("MARE MORTVORVM"));
+//				default:
+//					return StringCopy(dest, gText_Ferry);
+//			}
+//        }
+//		//BigIslandN
+//		if (mapGroup == MAP_GROUP(MAP_BIG_ISLAND_N) && mapNum == MAP_NUM(MAP_BIG_ISLAND_N))
+//        {
+//			//1: Mare Mortuorum
+//            //2: Mare Oriens
+//            //3: Mare Subtropicum
+//            //4: Isla Ignifera
+//			n = GetDynamicMapSec_BigIslandN(FALSE);
+//			switch (n)
+//			{
+//				case 1:
+//					return StringCopy(dest, COMPOUND_STRING("MARE MORTVORVM"));
+//				case 2:
+//					return StringCopy(dest, COMPOUND_STRING("MARE ORIENS"));
+//				case 3:
+//					return StringCopy(dest, COMPOUND_STRING("MARE SVBTROPICVM"));
+//				case 4:
+//					return StringCopy(dest, COMPOUND_STRING("ISLA IGNIFERA"));
+//				default:
+//					return StringCopy(dest, gText_Ferry);
+//			}
+//        }
+//		//BigIslandS
+//		if (mapGroup == MAP_GROUP(MAP_BIG_ISLAND_S) && mapNum == MAP_NUM(MAP_BIG_ISLAND_S))
+//        {
+//			//1: Ignis Mons
+//            //2: Isla Ignifera
+//            //3: Mare Subtropicum
+//            //4: Mare Oriens
+//			n = GetDynamicMapSec_BigIslandS(FALSE);
+//			switch (n)
+//			{
+//				case 1:
+//					return StringCopy(dest, COMPOUND_STRING("IGNIS MONS"));
+//				case 2:
+//					return StringCopy(dest, COMPOUND_STRING("ISLA IGNIFERA"));
+//				case 3:
+//					return StringCopy(dest, COMPOUND_STRING("MARE SVBTROPICVM"));
+//				case 4:
+//					return StringCopy(dest, COMPOUND_STRING("MARE ORIENS"));
+//				default:
+//					return StringCopy(dest, gText_Ferry);
+//			}
+//        }
+//		//OceanPerimeterBigIslandS
+//		if (mapGroup == MAP_GROUP(MAP_OCEAN_PERIMETER_BIG_ISALND_S) && mapNum == MAP_NUM(MAP_OCEAN_PERIMETER_BIG_ISALND_S))
+//        {
+//			//1: Isla Ignifera
+//            //2: Mare Subtropicum
+//            //3: Mare Oriens 
+//			n = GetDynamicMapSec_OceanPerimeterBigIslandS(FALSE);
+//			switch (n)
+//			{
+//				case 1:
+//					return StringCopy(dest, COMPOUND_STRING("ISLA IGNIFERA"));
+//				case 2:
+//					return StringCopy(dest, COMPOUND_STRING("MARE SVBTROPICVM"));
+//				case 3:
+//					return StringCopy(dest, COMPOUND_STRING("MARE ORIENS"));
+//				default:
+//					return StringCopy(dest, gText_Ferry);
+//			}
+//        }
+//		//BigIslandFillerW
+//		if (mapGroup == MAP_GROUP(MAP_BIG_ISLAND_FILLER_W) && mapNum == MAP_NUM(MAP_BIG_ISLAND_FILLER_W))
+//        {
+//			//1: Isla Ignifera
+//            //2: Mare Subtropicum
+//			n = GetDynamicMapSec_BigIslandFillerW(FALSE);
+//			switch (n)
+//			{
+//				case 1:
+//					return StringCopy(dest, COMPOUND_STRING("ISLA IGNIFERA"));
+//				case 2:
+//					return StringCopy(dest, COMPOUND_STRING("MARE SVBTROPICVM"));
+//				default:
+//					return StringCopy(dest, gText_Ferry);
+//			}
+//        }
+//		//MareS7
+//		if (mapGroup == MAP_GROUP(MAP_MARE_S7) && mapNum == MAP_NUM(MAP_MARE_S7))
+//        {
+//			//1: Isla Ithaca
+//			//2: Mare Subtropicum
+//			//3: Isla Herba Bona
+//			//4: Isla Arida
+//			//5: Isla Ignifera
+//			n = GetDynamicMapSec_MareS7(FALSE);
+//			switch (n)
+//			{
+//				case 1:
+//					return StringCopy(dest, COMPOUND_STRING("ISLA ITHACA"));
+//				case 2:
+//					return StringCopy(dest, COMPOUND_STRING("MARE SVBTROPICVM"));
+//				case 3:
+//					return StringCopy(dest, COMPOUND_STRING("ISLA HERBA BONA"));
+//				case 4:
+//					return StringCopy(dest, COMPOUND_STRING("ISLA ARIDA"));
+//				case 5:
+//					return StringCopy(dest, COMPOUND_STRING("ISLA IGNIFERA"));
+//				default:
+//					return StringCopy(dest, gText_Ferry);
+//			}
+//        }
+//		//MareS8
+//		if (mapGroup == MAP_GROUP(MAP_MARE_S8) && mapNum == MAP_NUM(MAP_MARE_S8))
+//        {
+//			//1: Isla Ithaca
+//			//2: Mare Subtropicum
+//			//3: Mare Tropicum
+//			//4: Isla Hesperia
+//			//5: Isla Tropica
+//			//6: Isla Elenna
+//			n = GetDynamicMapSec_MareS8(FALSE);
+//			switch (n)
+//			{
+//				case 1:
+//					return StringCopy(dest, COMPOUND_STRING("ISLA ITHACA"));
+//				case 2:
+//					return StringCopy(dest, COMPOUND_STRING("MARE SVBTROPICVM"));
+//				case 3:
+//					return StringCopy(dest, COMPOUND_STRING("MARE TROPICVM"));
+//				case 4:
+//					return StringCopy(dest, COMPOUND_STRING("ISLA HESPERIA"));
+//				case 5:
+//					return StringCopy(dest, COMPOUND_STRING("ISLA TROPICA"));
+//				case 6:
+//					return StringCopy(dest, COMPOUND_STRING("ISLA ELENNA"));
+//				default:
+//					return StringCopy(dest, gText_Ferry);
+//			}
+//        }
+//		//MareS9
+//		if (mapGroup == MAP_GROUP(MAP_MARE_S9) && mapNum == MAP_NUM(MAP_MARE_S9))
+//        {
+//			//1: Isla Tropica 
+//			//2: Mare Subtropicum
+//			//3: Mare Tropicum
+//			//4: Isla Hesperia
+//			//5: Tropicana
+//			n = GetDynamicMapSec_MareS9(FALSE);
+//			switch (n)
+//			{
+//				case 1:
+//					return StringCopy(dest, COMPOUND_STRING("ISLA TROPICA"));
+//				case 2:
+//					return StringCopy(dest, COMPOUND_STRING("MARE SVBTROPICVM"));
+//				case 3:
+//					return StringCopy(dest, COMPOUND_STRING("MARE TROPICVM"));
+//				case 4:
+//					return StringCopy(dest, COMPOUND_STRING("ISLA HESPERIA"));
+//				case 5:
+//					return StringCopy(dest, COMPOUND_STRING("TROPICANA"));
+//				default:
+//					return StringCopy(dest, gText_Ferry);
+//			}
+//        }
+//		//MareS10
+//		if (mapGroup == MAP_GROUP(MAP_MARE_S10) && mapNum == MAP_NUM(MAP_MARE_S10))
+//        {
+//			//1 Isla Tropica
+//			//2 Mare Occidens
+//			//3 Mare Tropicum
+//			//4 Isla Solata
+//			//5 Mare Subtropicum
+//			n = GetDynamicMapSec_MareS10(FALSE);
+//			switch (n)
+//			{
+//				case 1:
+//					return StringCopy(dest, COMPOUND_STRING("ISLA TROPICA"));
+//				case 2:
+//					return StringCopy(dest, COMPOUND_STRING("MARE OCCIDENS"));
+//				case 3:
+//					return StringCopy(dest, COMPOUND_STRING("MARE TROPICVM"));
+//				case 4:
+//					return StringCopy(dest, COMPOUND_STRING("ISLA SOLATA"));
+//				case 5:
+//					return StringCopy(dest, COMPOUND_STRING("MARE SVBTROPICVM"));
+//				default:
+//					return StringCopy(dest, gText_Ferry);
+//			}
+//        }
+//		//OceanPerimeter2
+//		if (mapGroup == MAP_GROUP(MAP_OCEAN_PERIMETER2) && mapNum == MAP_NUM(MAP_OCEAN_PERIMETER2))
+//        {
+//			//1 Mare Subtropicum
+//			//2 Mare Occidens
+//			n = GetDynamicMapSec_OceanPerimeter2(FALSE);
+//			switch (n)
+//			{
+//				case 1:
+//					return StringCopy(dest, COMPOUND_STRING("MARE SVBTROPICVM"));
+//				case 2:
+//					return StringCopy(dest, COMPOUND_STRING("MARE OCCIDENS"));
+//				default:
+//					return StringCopy(dest, gText_Ferry);
+//			}
+//        }
+//
+//		//Default Map - Should never be reached
+//		else
+//			return StringCopy(dest, gText_Ferry);
+//    case MAPSEC_SECRET_BASE:
+//        return StringCopy(dest, gText_SecretBase);
+//    default:
+//        return GetMapName(dest, mapSecId, 0);
+//    }
+//}
 
 u8 *GetMapNameHandleAquaHideout(u8 *dest, mapsec_u16_t mapSecId)
 {

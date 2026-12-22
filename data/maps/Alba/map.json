@@ -5,7 +5,7 @@
   "music": "MUS_DYNAMIC",
   "region_map_section": "MAPSEC_DYNAMIC",
   "requires_flash": false,
-  "weather": "WEATHER_DYNAMIC",
+  "weather": "WEATHER_DYNAMIC_CS",
   "map_type": "MAP_TYPE_ROUTE",
   "allow_cycling": true,
   "allow_escaping": false,

@@ -31,7 +31,6 @@ struct DynamicMapData
 // ================================== //
 
 static enum DynamicMapID GetDynamicMapID(bool32 useWarpInfo);
-
 static enum DynamicMapID GetDynamicMapID_Alba(s16 x, s16 y);
 
 // ================================== //
@@ -102,7 +101,7 @@ enum DynamicMapID GetDynamicMapID(bool32 useWarpInfo)
 }
 
 // ================================== //
-// HELPER DETERMINERS
+// DYNAMIC MAP DETERMINERS
 // ================================== //
 
 static enum DynamicMapID GetDynamicMapID_Alba(s16 x, s16 y)
@@ -136,3 +135,13 @@ mapsec_u16_t DynamicMap_GetMapSecId()
 
 	return sDynamicMapInfo[id].mapSection;
 }
+
+enum OverworldWeather DynamicMap_GetWeather()
+{
+	enum DynamicMapID id = GetDynamicMapID(FALSE);
+
+	// NOTE: This prevents a dynamic map from using rhh dynamic / variable weather. Coding a parralel support lane feels wasteful. If you want / need variable weather just do it via scripts on a case by case basis it will only come up half a dozen times....probably,.. CS 261222
+	return sDynamicMapInfo[id].weather;
+
+}
+
