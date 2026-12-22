@@ -5190,6 +5190,9 @@ u16 GetBattleBGM(void)
             return MUS_VS_FRONTIER_BRAIN;
 		case TRAINER_CLASS_CULTIST:
 			return MUS_RG_VS_TRAINER;
+		//CUSTOMS
+		case TRAINER_CLASS_LOTUS:
+			return MUS_HG_VS_CHAMPION;
         default:
             if (GetCurrentRegion() == REGION_KANTO)
                 return MUS_RG_VS_TRAINER;

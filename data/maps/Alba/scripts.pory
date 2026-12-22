@@ -3,6 +3,7 @@ mapscripts Alba_MapScripts {}
 script Alba_Script_TownSign {
 	msgbox (Alba_Text_TownSign)
 	closemessage
+	trainerbattle_no_intro(TRAINER_TEST_BATTLE, LoonixBeach_Text_BlueLost)
 	end
 }
 
