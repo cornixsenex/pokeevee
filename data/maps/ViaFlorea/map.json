@@ -2,7 +2,7 @@
   "id": "MAP_VIA_FLOREA",
   "name": "ViaFlorea",
   "layout": "LAYOUT_VIA_FLOREA",
-  "music": "MUS_DUMMY",
+  "music": "MUS_ROUTE101",
   "region_map_section": "MAPSEC_VIA_FLOREA",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

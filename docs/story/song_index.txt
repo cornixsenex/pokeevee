@@ -1,67 +1,73 @@
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 LOCATION INDEX BY ORDER              
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+Intro
+New Game
+Game Over                    MUS_RG_SLOW_PALLET
 Nidea                        MUS_RG_PALLET
-Via Florea                   XXX Littleroot
-Alba                         XXX MUS_OLDALE
-Schola                       XXX MUS_SCHOOL
-Via Arborea                  XXX MUS_ROUTE101
-Silva Obscura                RG_VIRIDIAN_FOREST
-Salix / Pinetum / Pinea      XXX Fortree, fallarbor, 
-Via Stagnalis                XXX
-Palus                        XXX
+Via Florea                   MUS_ROUTE101
+Alba                         MUS_LITTLEROOT
+Center                       MUS_RG_POKE_CENTER
+Schola                       MUS_SCHOOL
+Storm                        MUS_ABNORMAL_WEATHER
+News Alert                   MUS_ENCOUNTER_INTERVIEWER
+Via Arborea                  MUS_RG_CELADON
+Silva Obscura                MUS_PETALBURG_WOODS
+Pinetum / Pinea              MUS_FORTREE 
+Via Stagnalis                MUS_RG_ROUTE3
+Palus                        MUS_RG_VIRIDIAN_FOREST
 Portunia                     MUS_RUSTBORO
-Via Litoralis                XXX
-Caverna Marina               XXX
-Peccatum                     XXX Petalburg, Game Corner, RG game corner, rg net center
+Via Litoralis                MUS_RG_ROUTE11
+Caverna Marina               MUS_UNDERWATER
+Peccatum                     MUS_RG_CYCLING
+Casino                       MUS_RG_GAME_CORNER
 Statio Electrica             MUS_RG_POKE_MANSION
-Draco Inferior               XXX
-Via Pastoralis               XXX
-Urbia                        XXX EverGrande, Fuchsia, 
-Techne Corp Occupation       XXX AquaMagmaHideout, Silph
-Techne Corp Peace            XXX Just mart?
-Hospital                     XXX NetCenter? C_COMM_CENTER
-Via Saxosa                   XXX Route11
-Pugna                        XXX Pewter?
-Gymnasium                    XXX B_ARENA
+Draco Inferior               MUS_RG_VERMILLION
+Via Pastoralis               MUS_RG_ROUTE1
+Urbia                        MUS_RG_FUCHSIA 
+Techne Corp Occupation       MUS_RG_SILPH
+Techne Corp (dept store)     MUS_GSC_PEWTER
+Hospital                     MUS_C_COMM_CENTER
+Via Saxosa                   MUS_GSC_ROUTE38
+Pugna / Rustica              MUS_RG_SEVII_67
+Gymnasium                    MUS_GYM
 Cuniculus                    MUS_RG_MT_MOON
-Arida                        XXX Desert / Custom tbh
-Museum                       XXX One of those slow ones
-Via Deserta                  XXX 
-Solitudo                     XXX MUS_DESERT
-Turris Perdita               XXX MtPyreExterior, Poke Tower
-Tabulae                      XXX
-Via Dumosa                   XXX 113
-Sabina Nova                  RG_Lavender
-Turris Mortuorum             MUS_MT_PYRE Silph
-Via Quieta                   XXX
-Pons Carminum                XXX 119
-Numina                       XXX Birch Lab
-Via Vallonia                 XXX
-Baiae                        XXX lilycove, slateport, celadon
-Via Tranquilla               XXX lilycove, slateport, 104
-Silex                        XXX AquaMagmaHideout, B_PIKE?
+Arida                        MUS_GERUDO_VALLEY
+Museum                       MUS_RG_SS_ANNE
+Solitudo                     MUS_DESERT
+Turris Perdita               MUS_B_PYRAMID
+Tabulae                      MUS_SOOTOPOLIS
+Via Dumosa                   MUS_ROUTE110
+Sabina Nova                  MUS_RG_LAVENDER
+Turris Mortuorum             MUS_RG_POKE_TOWER
+Via Quieta                   MUS_RG_SEVII_45
+Pons Carminum                MUS_CYCLING
+Numina                       MUS_BIRCH_LAB
+Via Vallonia                 MUS_ROUTE104
+Baiae                        MUS_SLATEPORT
+Via Tranquilla               MUS_RG_CINNABAR
+Silex                        MUS_AQUA_MAGMA_HIDEOUT
 Arx Regni                    MUS_RG_ROCKET_HIDEOUT
-Surf School (Schola Undarum) XXX lilycove
-Mare North                   XXX Surf, SurfFRLG, Abandon Ship, Cave of Origin, lilycove, 113, Dewford, sailing
-Mare South                   XXX
-Mare East                    XXX
-Mare West                    XXX
-Tropicana                    XXX slateport
-Palmetum                     XXX slateport
-Ignis Mons (exterior)        XXX
-Vulcanus (interior)          XXX B_DOME?
-Dracus Superior              XXX
-Lacus Dracus                 XXX
-Cisterna                     XXX B_Palace?
-Antrum Draconis              XXX Victory Road,
-Via Nivalis                  XXX Smth slow
-Nix                          XXX Verdanturf
-Caverna Gelida               XXX
-Apex                         XXX
-Pyramis                      XXX BattlePyramid? RG_Victory_Road
-                             XXX
-                             XXX
+Schola Undarum               MUS_LILYCOVE_MUSEUM
+On a Boat                    MUS_SAILING
+Mare E                       MUS_RG_SURF
+Mare W                       MUS_LILYCOVE
+Mare N                       MUS_DEWFORD
+Mare S                       MUS_SURF
+Tropicana                    MUS_RG_OAK_LAB
+Palmetum                     MUS_RG_SEVII_ROUTE
+Ignis Mons (exterior)        MUS_FIRE_ON_THE_MOUNTAIN2
+Vulcanus (interior)          MUS_B_DOME
+Dracus Superior              MUS_ROUTE119
+Cisterna                     MUS_SEALED_CHAMBER
+Antrum Draconis              MUS_VICTORY_ROAD
+Nix                          MUS_FALLARBOR
+Via Nivalis                  MUS_ROUTE113
+Caverna Gelida               MUS_B_PALACE
+Apex                         MUS_B_PYRAMID_TOP
+Pyramis                      MUS_RG_VICTORY_ROAD
+Pyramis Top                  MUS_HALL_OF_FAME 
+Credits                      MUS_RG_CREDITS
                              
 Intro                        Route122 / route24
 Center                       MUS_RG_POKE_CENTER
@@ -70,12 +76,17 @@ Deluge / Dream               MUS_UNDERWATER, AbnormalWeather,
 Game Over                    MUS_SLOW_PALLET
 Mewtwo escape                Awaken Legend?
 
-Encounter & Vs Leaf
-Encounter & Vs Blue
-Encounter & Vs Team Regnum 
-Encounter & Vs Jessee And James
-Encounter & Vs Rex
-Encounter & Vs Mewtwo
+#########################################################################
+Trainers           Encounter                  Battle
+#########################################################################
+Leaf                MUS_ENCOUNTER_MAY          MUS_VS_RIVAL
+Blue                MUS_RG_ENCOUNTER_RIVAL     MUS_RG_VS_GYM_LEADER & MUS_RG_VS_CHAMPION
+Jesse James         MUS_B_PIKE                 MUS_VS_FRONTIER_BRAIN
+Regnum              MUS_ENCOUNTER_AQUA         MUS_VS_AQUA_MAGMA
+Rex                 MUS_ENCOUNTER_ELITE_FOUR   MUS_VS_AQUA_MAGMA_LEADER
+Pyramis elite       n/a leave victory road     MUS_HG_VS_CHAMPION 
+Mewtwo              n/a leave apex             MUS_VS_RAYQUAZA (trainer) & MUS_RG_VS_MEWTWO (mon)
+Mew 				n/a					   	   MUS_VS_MEW
 
 
 XXXXXXXXXXXXXXXXXXXXXXX
@@ -157,7 +168,7 @@ Hospital                            MUS_C_COMM_CENTER
 Dep. Store                          MUS_GSC_PEWTER
 Museum                              MUS_RG_SS_ANNE
 Sailing in Boat                     MUS_SAILING
-Apex                                MUS_RAYQUAZA_APPEARS
+Apex                                MUS_B_PYRAMID_TOP
 Credits                             MUS_RG_CREDITS
 Game Over                           MUS_RG_SLOW_PALLET
 Mewtwo Unleashed                    MUS_AWAKEN_LEGEND
@@ -405,12 +416,12 @@ MUS_RG_SS_ANNE              516          Piano slow
 
 
 
-ELIMINATION SONG INDEX BY VIBE
+ELIMINATION SONG INDEX BY VIBE (Remaining should be unused)
 
 ##################
 TOWN
 ##################
-MUS_OLDALE                  363          Old Timey happy`
+MUS_OLDALE                  363          Old Timey happy
 
 ##################
 City 

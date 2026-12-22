@@ -2,7 +2,7 @@
   "id": "MAP_ALBA_HOUSE",
   "name": "Alba_House",
   "layout": "LAYOUT_ALBA_HOUSE",
-  "music": "MUS_FIRE_ON_THE_MOUNTAIN2",
+  "music": "MUS_HG_VS_CHAMPION",
   "region_map_section": "MAPSEC_ALBA",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

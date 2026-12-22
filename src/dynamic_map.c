@@ -50,13 +50,13 @@ static const struct DynamicMapData sDynamicMapInfo[DYNMAP_COUNT] =
 	
 	[DYNMAP_VIA_FLOREA] = {
 		.weather    = WEATHER_RAIN,
-		.music      = MUS_ROUTE110,
+		.music      = MUS_ROUTE101,
 		.mapSection = MAPSEC_VIA_FLOREA,
 	},
 	
 	[DYNMAP_ALBA] = {
 		.weather    = WEATHER_SUNNY,
-		.music      = MUS_ROUTE119,
+		.music      = MUS_LITTLEROOT,
 		.mapSection = MAPSEC_ALBA,
 	},
 };

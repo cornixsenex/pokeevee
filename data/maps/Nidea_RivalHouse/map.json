@@ -2,7 +2,7 @@
   "id": "MAP_NIDEA_RIVAL_HOUSE",
   "name": "Nidea_RivalHouse",
   "layout": "LAYOUT_NIDEA_RIVAL_HOUSE",
-  "music": "MUS_DUMMY",
+  "music": "MUS_RG_PALLET",
   "region_map_section": "MAPSEC_NIDEA",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
