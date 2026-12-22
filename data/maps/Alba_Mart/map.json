@@ -2,7 +2,7 @@
   "id": "MAP_ALBA_MART",
   "name": "Alba_Mart",
   "layout": "LAYOUT_ALBA_MART",
-  "music": "MUS_POKE_MART",
+  "music": "MUS_RG_PEWTER",
   "region_map_section": "MAPSEC_ALBA",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

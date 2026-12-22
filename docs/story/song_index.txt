@@ -8,6 +8,7 @@ Nidea                        MUS_RG_PALLET
 Via Florea                   MUS_ROUTE101
 Alba                         MUS_LITTLEROOT
 Center                       MUS_RG_POKE_CENTER
+Mart                         MUS_RG_PEWTER
 Schola                       MUS_SCHOOL
 Storm                        MUS_ABNORMAL_WEATHER
 News Alert                   MUS_ENCOUNTER_INTERVIEWER

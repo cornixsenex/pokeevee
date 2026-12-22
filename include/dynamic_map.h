@@ -2,5 +2,6 @@
 #define GUARD_DYNAMIC_MAP_H
 
 u16 DynamicMap_GetMusic(bool32 useWarpInfo);
+mapsec_u16_t DynamicMap_GetMapSecId();
 
 #endif // GUARD_DYNAMIC_MAP_H

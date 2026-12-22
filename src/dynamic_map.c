@@ -23,7 +23,7 @@ struct DynamicMapData
 {
 	u8 weather;
 	u16 music;
-	u32 mapSection;
+	mapsec_u16_t mapSection;
 };
 
 // ================================== //
@@ -43,9 +43,9 @@ static const struct DynamicMapData sDynamicMapInfo[DYNMAP_COUNT] =
 
 	// This indicates an error
 	[DYNMAP_NONE] = {
-		.weather    = WEATHER_SNOW,
+		.weather    = WEATHER_UNDERWATER_BUBBLES,
 		.music      = MUS_CANTINA,
-		.mapSection = MAPSEC_DYNAMIC // NEED A NEW ERROR MAPSEC_!
+		.mapSection = MAPSEC_ERROR
 	},
 	
 	[DYNMAP_VIA_FLOREA] = {
@@ -128,4 +128,11 @@ u16 DynamicMap_GetMusic(bool32 useWarpInfo)
 
 	return sDynamicMapInfo[id].music;
 
+}
+
+mapsec_u16_t DynamicMap_GetMapSecId()
+{
+	enum DynamicMapID id = GetDynamicMapID(FALSE);
+
+	return sDynamicMapInfo[id].mapSection;
 }

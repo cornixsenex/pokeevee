@@ -1902,6 +1902,28 @@ u8 *GetMapName(u8 *dest, mapsec_u16_t regionMapId, u16 padLength)
 // Goal: Figure out which actual map we're on then determine which shown "map" 
 // to return depending on that map's specifications ( metatile type or x,y coords or whatever
 // CornixSenex 2.4.25
+
+// Ok I'm re-writing this for the dynamic map refactor
+// TODO: probably needs a better name
+
+u8 *GetMapNameGeneric(u8 *dest, mapsec_u16_t mapSecId)
+{
+
+	if (mapSecId == MAPSEC_DYNAMIC) {
+		mapSecId = DynamicMap_GetMapSecId();
+	}
+
+    switch (mapSecId)
+    {
+    case MAPSEC_DYNAMIC:
+        return StringCopy(dest, gText_Ferry);
+    case MAPSEC_SECRET_BASE:
+        return StringCopy(dest, gText_SecretBase);
+    default:
+        return GetMapName(dest, mapSecId, 0);
+    }
+}
+
 // TODO: probably needs a better name
 u8 *GetMapNameGeneric(u8 *dest, mapsec_u16_t mapSecId)
 {
