@@ -1,5 +1,6 @@
 Test surfing
 Test dynamic popup, music, weather (set florea to rain for test)
+Test debug map warp to dynamic map
 Start work on encounter tables (and then dynamics)
 
 Story scripts (docs/story/var_story.txt)
