@@ -3,6 +3,14 @@ Between Via Florea and Dynamic ALba overworld.c 1630 errorf
 	>func is only called in overworld.c
 	>called in two locations: GetCurrLocationDefaultMusic() and GetWarpDestinationMusic()
 	>both also called only on overworld.c
+	>GetWarpDestinationMusic() calls:
+		>TransitionMapMusic()
+			>scripted dynamic map transitions
+			>auto transitions on start / stop surf (deprecated)
+			>LoadMapFromCameraTransition
+		>TryFadeOutOldMapMusic()
+
+NOTE: This is a whole can of worms tbh you should probably start over from rhh and re-build the entire system I dont fully understand wtf I was doing or why or what I need to actually do to get this to work - sorry
 
 Test dynamic popup, music, weather (set florea to rain for test)
 Test debug map warp to dynamic map

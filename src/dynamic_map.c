@@ -93,13 +93,19 @@ enum OverworldWeather DynamicMap_GetWeather()
 // Adapted from old CheckDoMapPopupOnDynamicWarp() - see docs/old_dynamic_map_code.c
 bool32 DynamicMap_ShouldMapNamePopup(u8 destMapSection, u16 lastMapSection)
 {
-    DebugPrintf("CheckDoMapPopupOnDynamicWarp()");
+    DebugPrintf("DynamicMap_ShouldMapNamePopup()");
 	
 	// Default is don't show the popup so ONLY show in these specific cases
 	// IE func is INCLUSIVE only add entries where you specifically want popups
+
+	// Both dest and 
+	if (destMapSection == MAPSEC_DYNAMIC && lastMapSection == MAPSEC_DYNAMIC) {
+
+		return FALSE;
+	}
 	
 	// Dest map is DYNAMIC / Handle warp into Dynamic Map
-	if (destMapSection == MAPSEC_DYNAMIC) {
+	else if (destMapSection == MAPSEC_DYNAMIC) {
 
 
 		// default is don't show popup

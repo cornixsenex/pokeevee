@@ -893,27 +893,16 @@ bool8 SetDiveWarpDive(u16 x, u16 y)
     return SetDiveWarp(CONNECTION_DIVE, x, y);
 }
 
-//NOTE: Changed to support Dynamic Maps
 void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
 {
-	s32 destMapNum,destMapGroup, x, y;
-
     SetWarpDestination(mapGroup, mapNum, WARP_ID_NONE, -1, -1);
 
-	//Cornix Custom Transition Map Music Check
-	//Format should be to do it automatically except in certain cases:
-	//Ignore if during storm or during siege or other similar flag is set
-	//Most dynamic to dynamic should be ignored (same as map name popup)
-	//Only dest is dynamic check
-	//Only prev is dynamic check
-	//else...default TransitionMapMusic();
-	
-	DebugPrintf("LoadMapFromCameraTransition");
-	
-
+    // Dont transition map music between BF Outside West/East
+    if (gMapHeader.regionMapSectionId != MAPSEC_BATTLE_FRONTIER)
+        TransitionMapMusic();
 
     ApplyCurrentWarp();
-    LoadCurrentMapData(TRUE); //Cornix Custom
+    LoadCurrentMapData();
     LoadObjEventTemplatesFromHeader();
     TrySetMapSaveWarpStatus();
     ClearTempFieldEventData();
@@ -928,9 +917,7 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
         MapResetTrainerRematches(mapGroup, mapNum);
 
     DoTimeBasedEvents();
-    //Cornix Custom check FLAG_MANUEL_WEATHER
-    if (!FlagGet(FLAG_MANUAL_WEATHER))
-        SetSavedWeatherFromCurrMapHeader();
+    SetSavedWeatherFromCurrMapHeader();
     ChooseAmbientCrySpecies();
     SetDefaultFlashLevel();
     Overworld_ClearSavedMusic();
@@ -948,366 +935,18 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     ResetFieldTasksArgs();
     RunOnResumeMapScript();
 
-    //Cornix added to support Dynamic Maps
-	destMapNum = gSaveBlock1Ptr->location.mapNum;
-    destMapGroup = gSaveBlock1Ptr->location.mapGroup;
-	x = gSaveBlock1Ptr->pos.x;
-	y = gSaveBlock1Ptr->pos.y;
-
-	 if (gMapHeader.regionMapSectionId != MAPSEC_BATTLE_FRONTIER)
-       TransitionMapMusic();
-
-
-
     if (OW_HIDE_REPEAT_MAP_POPUP)
     {
-        DebugPrintf("Top of determine ShopMapNamePopup");
-		//Last and Dest Maps are both not == and neither are Dynamic
-		if (gMapHeader.regionMapSectionId != sLastMapSectionId &&
-				gMapHeader.regionMapSectionId != MAPSEC_DYNAMIC &&
-				sLastMapSectionId != MAPSEC_DYNAMIC
-		   )
-        {
-            DebugPrintf("Last & Dest != && neither are DYNAMIC");
+        if (gMapHeader.regionMapSectionId != sLastMapSectionId)
             ShowMapNamePopup();
-        }
 
-		//Both Last and Dest Maps are Dynamicwith special case dynamic transitions  INCLUSIVE
-		//specifically want the Map Popup to appear when transitioning from one dynamic map to another
-		//THIS LIST IS INCLUSIVE SO LIST ALL TIMES YOU WANT MAP NAME POPUP BETWEEN 2 DYNAMIC MAPS
-		else if (gMapHeader.regionMapSectionId == MAPSEC_DYNAMIC && sLastMapSectionId == MAPSEC_DYNAMIC)
-		{
-            DebugPrintf("Both Prev & Dest are DYNAMIC");
-			//Force MapNamePopup on Transition from TWO DYNAMIC MAPS 
-			//mapNum = Destination MapNum
-			//xy     = Coords on Destination Map
-
-			//Route3CS - Handle MareWWW Transition
-			if (destMapNum == MAP_NUM(MAP_ROUTE3CS) && destMapGroup == MAP_GROUP(MAP_ROUTE3CS)) //From MareWWW AND from Silvan Woods
-			{
-				if
-					(
-					//From MareWWW
-                    (x > 18 && x < 47 && y > 25) ||
-					//FromSilvanWoods
-					(y < 2)
-					)
-						ShowMapNamePopup();
-			}
-			//MareWWW - Handle Canelos Cove Transition
-			if (destMapNum == MAP_NUM(MAP_MARE_WWW) && destMapGroup == MAP_GROUP(MAP_MARE_WWW))
-			{
-				if ( x > 54 && x < 83 && y < 0)
-					ShowMapNamePopup();
-			}
-			//SilvanWoods - From Route3CS OR 1 square from Route17CS
-			if (destMapNum == MAP_NUM(MAP_SILVAN_WOODS) && destMapGroup == MAP_GROUP(MAP_SILVAN_WOODS))
-			{
-				if
-					(
-					//From Route3CS - EXCLUDE WESTERN TRANSITION
-					//(y > 66 && x > 11 && x < 19) ||
-					(y > 66) ||
-					//ONE SQUARE from Route17CS :/
-					(x < 1 && y == 17)
-					)
-						ShowMapNamePopup();
-			}
-			//City Clara - Handle from SRoute18
-			if (destMapNum == MAP_NUM(MAP_CITY_CLARA) && destMapGroup == MAP_GROUP(MAP_CITY_CLARA))
-			{
-				if (x > 86 && y < 34)
-					ShowMapNamePopup();
-			}
-			//Route4CS - Handle from SRoute18
-			if (destMapNum == MAP_NUM(MAP_ROUTE4CS) && destMapGroup == MAP_GROUP(MAP_ROUTE4CS))
-			{
-				if (x > 32 && y > 30 && y < 33)
-					ShowMapNamePopup();
-			}
-			//Sroute18 - 
-			if (destMapNum == MAP_NUM(MAP_SROUTE18) && destMapGroup == MAP_GROUP(MAP_SROUTE18))
-			{
-				//Handle from Route 4
-				if (x < 1 && y > 10 && y < 13)
-					ShowMapNamePopup();
-				//Handle from CityClara
-				if (x < 1 && y > 85 && y < 94)
-					ShowMapNamePopup();
-			}
-			//Route17CS - Handle ONE SQUARE from Silvan Woods :/
-			if (destMapNum == MAP_NUM(MAP_ROUTE17CS) && destMapGroup == MAP_GROUP(MAP_ROUTE17CS) && y == 163)
+		// Cornix added this block to handle edge cases where I want the map to
+		else if (sLastMapSectionId == MAPSEC_DYNAMIC) {
+			if DynamicMap_ShouldMapNamePopup(gMapHeader.regionMapSectionId, sLastMapSectionId) {
 				ShowMapNamePopup();
-			//Route6CS - Handle from Route7CS
-			if (destMapNum == MAP_NUM(MAP_ROUTE6CS) && destMapGroup == MAP_GROUP(MAP_ROUTE6CS) && x > 70)
-				ShowMapNamePopup();
-			//Route7CS - Handle from Route6CS AND from Route 9
-			if (destMapNum == MAP_NUM(MAP_ROUTE7CS) && destMapGroup == MAP_GROUP(MAP_ROUTE7CS))
-			{
-				if (y < 15 || (x > 27 && y > 62 && y < 67) )
-					ShowMapNamePopup();
 			}
-			//Route5CS - Handle from DoakTown
-			if (destMapNum == MAP_NUM(MAP_ROUTE5CS) && destMapGroup == MAP_GROUP(MAP_ROUTE5CS) && x > 54)
-				ShowMapNamePopup();
-			//DoakTown - Handle from 
-			if (destMapNum == MAP_NUM(MAP_DOAK_TOWN) && destMapGroup == MAP_GROUP(MAP_DOAK_TOWN) && x < 2)
-				ShowMapNamePopup();
-            //Route9CS - Handle from Route7CS
-            if (destMapNum == MAP_NUM(MAP_ROUTE9CS) && destMapGroup == MAP_GROUP(MAP_ROUTE9CS) && x < 2 && y < 27)
-                ShowMapNamePopup();
-			//Vegas - Handle from Columnaris
-			if (destMapNum == MAP_NUM(MAP_VEGAS) && destMapGroup == MAP_GROUP(MAP_VEGAS))
-			{
-				if (x < 2 && y < 17)
-					ShowMapNamePopup();
-			}
-			//Route16CS - Handle from Peccatum
-			if (destMapNum == MAP_NUM(MAP_ROUTE16CS) && destMapGroup == MAP_GROUP(MAP_ROUTE16CS))
-			{
-				if (x > 45 && y < 17)
-					ShowMapNamePopup();
-			}
-            //MareS6 
-			if (destMapNum == MAP_NUM(MAP_MARE_S6) && destMapGroup == MAP_GROUP(MAP_MARE_S6))
-			{
-				//Handle from MareS5
-				if (x > 84 && y < 63 && y > 56)
-					ShowMapNamePopup();
-				//Handle from MareS10
-				if (y > 84 && x > 47 && x < 79)
-					ShowMapNamePopup();
-			}
-            //MareS5 - Handle from MareS6
-			if (destMapNum == MAP_NUM(MAP_MARE_S5) && destMapGroup == MAP_GROUP(MAP_MARE_S5))
-			{
-				if (x < 1 && y < 63 && y > 56)
-					ShowMapNamePopup();
-			}
-            //MareW - Handle from MareS4
-			if (destMapNum == MAP_NUM(MAP_MARE_W) && destMapGroup == MAP_GROUP(MAP_MARE_W))
-			{
-				if (x == 120 && y > 6)
-					ShowMapNamePopup();
-			}
-            //MareS4 - Handle from MareW 
-			if (destMapNum == MAP_NUM(MAP_MARE_S4) && destMapGroup == MAP_GROUP(MAP_MARE_S4))
-			{
-				//From MareW
-				if (y < 1 && x == 74)
-					ShowMapNamePopup();
-				//From MareS3
-				if (x >= 85 && y == 59)
-					ShowMapNamePopup();
-                //Handle from MareS8 - Two squares
-                //L
-                if (y > 84 && x == 18)
-					ShowMapNamePopup();
-                //R
-                if (y > 84 && x == 71)
-					ShowMapNamePopup();
-			}
-			//MareS3
-			if (destMapNum == MAP_NUM(MAP_MARE_S3) && destMapGroup == MAP_GROUP(MAP_MARE_S3))
-			{
-				//From MareS4
-				if (x < 1 && y == 59)
-					ShowMapNamePopup();
-				//From MareS2
-				if (x > 84 && y == 40)
-					ShowMapNamePopup();
-				//From MareS7
-				if (y > 83 && x > 47 && x < 51)
-					ShowMapNamePopup();
-			}
-			//MareS2
-			if (destMapNum == MAP_NUM(MAP_MARE_S2) && destMapGroup == MAP_GROUP(MAP_MARE_S2))
-			{
-				//From MareS3
-				if (x < 1 && y == 40)
-					ShowMapNamePopup();
-				//From BigIslandN
-				if (y > 84 && x == 14)
-					ShowMapNamePopup();
-			}
-            //BigIslandS
-			if (destMapNum == MAP_NUM(MAP_BIG_ISLAND_S) && destMapGroup == MAP_GROUP(MAP_BIG_ISLAND_S))
-			{
-                //Handle from PerimeterBigIslandS - 3 sections 
-                //L
-				if (y > 58 && x > 37 && x < 44)
-					ShowMapNamePopup();
-                //C
-				if (y > 58 && x > 61 && x < 64)
-					ShowMapNamePopup();
-                //R
-				if (y > 58 && x > 82 && x < 87)
-					ShowMapNamePopup();
-
-                //Handle from BigIslandFillerW
-                if (x < 1 && y == 26)
-                    ShowMapNamePopup();
-			}
-            //OceanPerimeterBigIslandS
-			if (destMapNum == MAP_NUM(MAP_OCEAN_PERIMETER_BIG_ISALND_S) && destMapGroup == MAP_GROUP(MAP_OCEAN_PERIMETER_BIG_ISALND_S))
-			{
-                //Handle from BigIslandS - 3 sections 
-                //L
-				if (y < 1 && x > 53 && x < 60)
-					ShowMapNamePopup();
-                //C
-				if (y < 1 && x > 77 && x < 80)
-					ShowMapNamePopup();
-                //R
-				if (y < 1 && x > 98 && x < 103)
-					ShowMapNamePopup();
-			}
-            //BigIslandFillerW
-			if (destMapNum == MAP_NUM(MAP_BIG_ISLAND_FILLER_W) && destMapGroup == MAP_GROUP(MAP_BIG_ISLAND_FILLER_W))
-            {
-                //Handle from BigIslandS
-                if (x > 14 && y == 26)
-					ShowMapNamePopup();
-            }
-			//MareS7
-			if (destMapNum == MAP_NUM(MAP_MARE_S7) && destMapGroup == MAP_GROUP(MAP_MARE_S7))
-            {
-				//Handle from MareS3
-				if (y < 1 && x > 47 && x < 51)
-					ShowMapNamePopup();
-				//Handle from BigIslandN
-				if (x > 83 && y == 23)
-					ShowMapNamePopup();
-                //Handle from MareS8
-                if (x < 1 && y > 3 && y < 6)
-                    ShowMapNamePopup();
-			}
-			//BigIslandN
-			if (destMapNum == MAP_NUM(MAP_BIG_ISLAND_N) && destMapGroup == MAP_GROUP(MAP_BIG_ISLAND_N))
-            {
-				//Handle from Mare S7
-				if (x < 1 && y == 23)
-					ShowMapNamePopup();
-				//Handle from MareS2
-				if (y < 1 && x == 14)
-					ShowMapNamePopup();
-			}
-            //MareS8
-			if (destMapNum == MAP_NUM(MAP_MARE_S8) && destMapGroup == MAP_GROUP(MAP_MARE_S8))
-            {
-                //Handle from MareS7
-                if (x > 84 && y > 3 && y < 6)
-                    ShowMapNamePopup();
-                //Handle from MareS4 - 2 squares
-                //L
-                if (y < 1 && x == 18)
-                    ShowMapNamePopup();
-                //R
-                if (y < 1 && x == 71)
-                    ShowMapNamePopup();
-                //Handle from MareS9
-                if (x < 1 && y > 22 && y < 25)
-                    ShowMapNamePopup();
-            }
-            //MareS9
-			if (destMapNum == MAP_NUM(MAP_MARE_S9) && destMapGroup == MAP_GROUP(MAP_MARE_S9))
-            {
-                //Handle from MareS8
-                if (x > 84 && y > 22 && y < 25)
-                    ShowMapNamePopup();
-				//Handle from MareS10
-				if (x < 1 && y > 64 && y < 68)
-                    ShowMapNamePopup();
-            }
-			//MareS10
-			if (destMapNum == MAP_NUM(MAP_MARE_S10) && destMapGroup == MAP_GROUP(MAP_MARE_S10))
-            {
-				//Handle from MareS6
-				if (y < 1 && x > 47 && x < 79)
-                    ShowMapNamePopup();
-				//Handle from MareS9
-				if (x > 84 && y > 64 && y < 68)
-                    ShowMapNamePopup();
-			}
-			
-			//Other Maps 
-			//
-			//
 		}
 
-		//Here handle Special Cases of one map being Dynamic and the other being normal
-
-		//Note they should be exclusive like if NOT the edge case then ShowMapNamePopup
-		
-
-		//Only Dest Map is Dynamic
-		else if (gMapHeader.regionMapSectionId == MAPSEC_DYNAMIC)
-		{
-            DebugPrintf("Only Dest is DYNAMIC");
-			if 
-				(
-				//Dest: MareWWW - Suppress from BulbusWest, 
-				(! (destMapGroup == MAP_GROUP(MAP_MARE_WWW) && destMapNum == MAP_NUM(MAP_MARE_WWW) && x < 0 ) ) &&
-				//Dest: Lake Ira - Suppress from Willow, 
-				(! (destMapGroup == MAP_GROUP(MAP_LAKE_IRA) && destMapNum == MAP_NUM(MAP_LAKE_IRA) && y < 28 ) ) &&
-				//Dest: Silvan Woods - Suppres from SilvanFiller
-				(! (destMapGroup == MAP_GROUP(MAP_SILVAN_WOODS) && destMapNum == MAP_NUM(MAP_SILVAN_WOODS) && x < 1 && y > 29 ) ) &&
-                //Dest: GatoParkN - Suppress from GatoPark as Hortus Publicus continues
-                (! (destMapGroup == MAP_GROUP(MAP_GATO_CITY_PARK_N) && destMapNum == MAP_NUM(MAP_GATO_CITY_PARK_N) ) ) && 
-				//Handle FROM MareC next 5
-				//Penninsula E
-                (! (destMapGroup == MAP_GROUP(MAP_PENNINSULA_E) && destMapNum == MAP_NUM(MAP_PENNINSULA_E) && y > 30) ) && 
-				//Elicius Beach
-                (! (destMapGroup == MAP_GROUP(MAP_ELICIUS_BEACH) && destMapNum == MAP_NUM(MAP_ELICIUS_BEACH) && y > 69) ) && 
-				//MareS2
-                (! (destMapGroup == MAP_GROUP(MAP_MARE_S2) && destMapNum == MAP_NUM(MAP_MARE_S2) && y < 1) ) && 
-				//MareS3
-                (! (destMapGroup == MAP_GROUP(MAP_MARE_S3) && destMapNum == MAP_NUM(MAP_MARE_S3) && y < 1 && x > 20) ) && 
-				//mareW
-                (! (destMapGroup == MAP_GROUP(MAP_MARE_W) && destMapNum == MAP_NUM(MAP_MARE_W) && x > 150) ) &&
-				//BigIslandN -  suppress general
-                (! (destMapGroup == MAP_GROUP(MAP_BIG_ISLAND_N) && destMapNum == MAP_NUM(MAP_BIG_ISLAND_N)) ) &&
-				//BigIslandS -  suppress general
-                (! (destMapGroup == MAP_GROUP(MAP_BIG_ISLAND_S) && destMapNum == MAP_NUM(MAP_BIG_ISLAND_S)) ) &&
-				//OceanPerimeterBigIslandS -  suppress general
-                (! (destMapGroup == MAP_GROUP(MAP_OCEAN_PERIMETER_BIG_ISALND_S) && destMapNum == MAP_NUM(MAP_OCEAN_PERIMETER_BIG_ISALND_S)) ) &&
-				//peninsula W (typo I know)
-                (! (destMapGroup == MAP_GROUP(MAP_PENINSULA_W) && destMapNum == MAP_NUM(MAP_PENINSULA_W) && y > 5 && x > 47) )
-
-				
-				//Handle other Dest Dynamic maps here - Adjust the && above too
-
-				)
-
-					ShowMapNamePopup();
-			
-		}
-		//Only Last Map is Dynamic
-		else if (sLastMapSectionId == MAPSEC_DYNAMIC)
-		{
-            DebugPrintf("Only Last is DYNAMIC");
-			if 
-				(
-				//Dest: BulbusWest - Suppress from MareWWW 
-				(! (destMapGroup == MAP_GROUP(MAP_BULBUS_WEST) && destMapNum == MAP_NUM(MAP_BULBUS_WEST) && y > 39) ) &&
-				//Dest: Willow - Suprres from Lake Ira
-				(! (destMapGroup == MAP_GROUP(MAP_WILLOW) && destMapNum == MAP_NUM(MAP_WILLOW) && x < 0) ) &&
-				//Dest: Silvan Filler - Suppress from SilvanWoods
-				(! (destMapGroup == MAP_GROUP(MAP_BULBUS_SILVAN_FILLER) && destMapNum == MAP_NUM(MAP_BULBUS_SILVAN_FILLER) && x > 22 ) ) &&
-                //Dest: GatoCityPark - Suppress from GatoCityParkN
-				(! (destMapGroup == MAP_GROUP(MAP_GATO_CITY_PARK) && destMapNum == MAP_NUM(MAP_GATO_CITY_PARK) && y < 3 ) )	 &&
-                //Dest: OceanPerimeter4
-				(! (destMapGroup == MAP_GROUP(MAP_OCEAN_PERIMETER4) && destMapNum == MAP_NUM(MAP_OCEAN_PERIMETER4)) )	 &&
-                //Dest: BigIslandFillerE 
-				(! (destMapGroup == MAP_GROUP(MAP_BIG_ISLAND_FILLER_E) && destMapNum == MAP_NUM(MAP_BIG_ISLAND_FILLER_E)) )	 &&
-				//Dest: MareC - Suppress central Mare Tranquillum
-                (! (destMapGroup == MAP_GROUP(MAP_MARE_C) && destMapNum == MAP_NUM(MAP_MARE_C) ) )
-
-				//Handle other maps here - adjust && above
-				
-                ) 
-					ShowMapNamePopup();
-		}
     }
     else
     {
@@ -2732,7 +2371,6 @@ static bool32 LoadMapInStepsLink(u8 *state)
 
 static bool32 LoadMapInStepsLocal(u8 *state, bool32 a2)
 {
-	//DebugPrintf("LoadMapInStepsLocal");
     switch (*state)
     {
     case 0:
@@ -2788,46 +2426,13 @@ static bool32 LoadMapInStepsLocal(u8 *state, bool32 a2)
         (*state)++;
         break;
     case 11:
-		// Cornix modified this case to prevent repeat map popups on door warps
-		DebugPrintf("LoadMapInStepsLocal - Step 11\nLast: %d\nDest: %d", gMapHeader.regionMapSectionId, sLastMapSectionId);
-		
-		// rhh just has this if else if very simple - CS 261005 1.16.0 merge
-		// This way it /should/ still support map previes (frlg artsy thing)
-		// if I decide I want to use them
         if (ShouldRunMapPreview() && CurrentMapHasPreviewScreen(MPS_TYPE_FADE_IN) == TRUE)
         {
             MapPreview_LoadGfx(gMapHeader.regionMapSectionId);
             RunMapPreviewScreenFadeIn(gMapHeader.regionMapSectionId);
         }
-
-		// Here cornix made the "simple" rather "complex" see this whole 
-		// block below is custom - CS 261005 1.16.0 merge
-		else if (gMapHeader.showMapName == TRUE && SecretBaseMapPopupEnabled() == TRUE)
-        {
-
-			// Last and Dest Maps are not equal so show the popup unless a
-			// dynamic map is involved, then maybe show the popup
-            if (gMapHeader.regionMapSectionId != sLastMapSectionId)
-            {
-				//A dynamic map is involved - Check for whether or not to display popup
-				if (gMapHeader.regionMapSectionId == MAPSEC_DYNAMIC || sLastMapSectionId == MAPSEC_DYNAMIC)
-				{
-					if (DynamicMap_ShouldMapNamePopup(gMapHeader.regionMapSectionId, sLastMapSectionId))
-						ShowMapNamePopup();
-				}
-				
-				//Neither dest nor prev are DYNAMIC
-				else 
-					ShowMapNamePopup();
-            }
-
-			// Guard against warp between two dynamic maps
-			if (gMapHeader.regionMapSectionId == MAPSEC_DYNAMIC && sLastMapSectionId == MAPSEC_DYNAMIC) {
-				errorf("Warp between two dynamic maps - Time to write the handler lol CS");
-			}
-
-
-        }
+        else if (gMapHeader.showMapName == TRUE && SecretBaseMapPopupEnabled() == TRUE)
+            ShowMapNamePopup();
         (*state)++;
         break;
     case 12:
