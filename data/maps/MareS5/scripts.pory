@@ -10,7 +10,7 @@ mapscripts MareS5_MapScripts {
 
     MAP_SCRIPT_ON_TRANSITION {
         //Handle Dynamic Map Trigger Setup
-        specialvar (VAR_TEMP_5, GetDynamicMapSec_MareS5_F)
+//        specialvar (VAR_TEMP_5, GetDynamicMapSec_MareS5_F)
 		//Setup Ulysses during Sirens
 		if (var(VAR_ULYSSES_STATE) < 15) {
 			call (MareS5_Script_ShowUlyssesLyingDown)

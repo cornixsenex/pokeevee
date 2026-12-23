@@ -17,13 +17,13 @@ mapscripts Route3CS_MapScripts {
 
 	MAP_SCRIPT_ON_TRANSITION {
 
-		//Handle Dynamic Map
-		specialvar (VAR_RESULT, IsRoute3CSRiverDelta_F)
-		if (var(VAR_RESULT) == TRUE) {
-			setvar (VAR_TEMP_5, 2)
-		} else {
-			setvar (VAR_TEMP_5, 1)
-		}
+		////Handle Dynamic Map
+		//specialvar (VAR_RESULT, IsRoute3CSRiverDelta_F)
+		//if (var(VAR_RESULT) == TRUE) {
+		//	setvar (VAR_TEMP_5, 2)
+		//} else {
+		//	setvar (VAR_TEMP_5, 1)
+		//}
 
 		//Handle Delta Bridge Block
 		if (var(VAR_CITYCLARA_STATE) < 5) {

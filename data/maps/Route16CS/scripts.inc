@@ -4,18 +4,6 @@ Route16CS_MapScripts::
 	.byte 0
 
 Route16CS_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-# 13 "data/maps/Route16CS/scripts.pory"
-	specialvar VAR_RESULT, IsRoute16CSVenatorMons_F
-# 14 "data/maps/Route16CS/scripts.pory"
-	compare VAR_RESULT, TRUE
-	goto_if_eq Route16CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
-# 17 "data/maps/Route16CS/scripts.pory"
-	setvar VAR_TEMP_5, 2
-	return
-
-Route16CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
-# 15 "data/maps/Route16CS/scripts.pory"
-	setvar VAR_TEMP_5, 1
 	return
 
 

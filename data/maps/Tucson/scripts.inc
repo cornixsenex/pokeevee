@@ -8,77 +8,51 @@ Tucson_MapScripts::
 	.byte 0
 
 Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-# 28 "data/maps/Tucson/scripts.pory"
-	specialvar VAR_RESULT, GetDynamicMapSec_Tucson_F
-# 29 "data/maps/Tucson/scripts.pory"
-	switch VAR_RESULT
-# 30 "data/maps/Tucson/scripts.pory"
-	case 1, Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_3
-# 32 "data/maps/Tucson/scripts.pory"
-	case 2, Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_4
-# 34 "data/maps/Tucson/scripts.pory"
-	case 3, Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_5
-Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
 # 39 "data/maps/Tucson/scripts.pory"
 	compare VAR_NESTOR_STATE, 0
-	goto_if_eq Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_7
+	goto_if_eq Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_2
 # 39 "data/maps/Tucson/scripts.pory"
 	compare VAR_NESTOR_STATE, 2
-	goto_if_eq Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_7
+	goto_if_eq Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_2
 # 41 "data/maps/Tucson/scripts.pory"
 	compare VAR_NESTOR_STATE, 1
-	goto_if_eq Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_8
+	goto_if_eq Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_3
 # 43 "data/maps/Tucson/scripts.pory"
 	compare VAR_NESTOR_STATE, 3
-	goto_if_eq Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_9
+	goto_if_eq Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_4
 # 46 "data/maps/Tucson/scripts.pory"
 	call Tucson_Script_HideNestor
-Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_6:
+Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
 # 50 "data/maps/Tucson/scripts.pory"
 	compare VAR_ULYSSES_STATE, 26
-	goto_if_eq Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_17
-Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_16:
+	goto_if_eq Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_12
+Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_11:
 # 54 "data/maps/Tucson/scripts.pory"
 	compare VAR_ULYSSES_STATE, 27
-	goto_if_eq Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_19
+	goto_if_eq Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_14
 	return
 
+Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_2:
+# 40 "data/maps/Tucson/scripts.pory"
+	call Tucson_Script_ShowNestorHousePreWedding
+	goto Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
+
 Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_3:
-# 31 "data/maps/Tucson/scripts.pory"
-	setvar VAR_TEMP_5, 1
+# 42 "data/maps/Tucson/scripts.pory"
+	call Tucson_Script_ShowNestorGather1
 	goto Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
 
 Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_4:
-# 33 "data/maps/Tucson/scripts.pory"
-	setvar VAR_TEMP_5, 2
-	goto Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
-
-Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_5:
-# 35 "data/maps/Tucson/scripts.pory"
-	setvar VAR_TEMP_5, 3
-	goto Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
-
-Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_7:
-# 40 "data/maps/Tucson/scripts.pory"
-	call Tucson_Script_ShowNestorHousePreWedding
-	goto Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_6
-
-Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_8:
-# 42 "data/maps/Tucson/scripts.pory"
-	call Tucson_Script_ShowNestorGather1
-	goto Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_6
-
-Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_9:
 # 44 "data/maps/Tucson/scripts.pory"
 	call Tucson_Script_ShowNestorGather2
-	goto Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_6
+	goto Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
 
-Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_17:
+Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_12:
 # 51 "data/maps/Tucson/scripts.pory"
 	call Tucson_Script_SetupBeggar
-	goto Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_16
+	goto Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_11
 
-Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_19:
+Tucson_MapScripts_MAP_SCRIPT_ON_TRANSITION_14:
 # 55 "data/maps/Tucson/scripts.pory"
 	call Tucson_Script_SetupUlyssesDoorway
 	return

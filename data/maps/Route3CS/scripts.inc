@@ -4,25 +4,12 @@ Route3CS_MapScripts::
 	.byte 0
 
 Route3CS_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-# 21 "data/maps/Route3CS/scripts.pory"
-	specialvar VAR_RESULT, IsRoute3CSRiverDelta_F
-# 22 "data/maps/Route3CS/scripts.pory"
-	compare VAR_RESULT, TRUE
-	goto_if_eq Route3CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_2
-# 25 "data/maps/Route3CS/scripts.pory"
-	setvar VAR_TEMP_5, 1
-Route3CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
 # 29 "data/maps/Route3CS/scripts.pory"
 	compare VAR_CITYCLARA_STATE, 5
-	goto_if_lt Route3CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_5
+	goto_if_lt Route3CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
 	return
 
-Route3CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_2:
-# 23 "data/maps/Route3CS/scripts.pory"
-	setvar VAR_TEMP_5, 2
-	goto Route3CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
-
-Route3CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_5:
+Route3CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
 # 30 "data/maps/Route3CS/scripts.pory"
 	setvar VAR_TEMP_1, 1
 	return

@@ -4,8 +4,6 @@ MareS1_MapScripts::
 	.byte 0
 
 MareS1_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-# 10 "data/maps/MareS1/scripts.pory"
-	specialvar VAR_TEMP_5, GetDynamicMapSec_MareS1_F
 	return
 
 

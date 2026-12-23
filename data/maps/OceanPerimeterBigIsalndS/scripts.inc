@@ -4,8 +4,6 @@ OceanPerimeterBigIsalndS_MapScripts::
 	.byte 0
 
 OceanPerimeterBigIsalndS_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-# 12 "data/maps/OceanPerimeterBigIsalndS/scripts.pory"
-	specialvar VAR_TEMP_5, GetDynamicMapSec_OceanPerimeterBigIslandS_F
 	return
 
 

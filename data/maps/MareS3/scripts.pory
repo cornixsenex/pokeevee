@@ -16,7 +16,7 @@ mapscripts MareS3_MapScripts {
 
     MAP_SCRIPT_ON_TRANSITION {
 		//Handle Dynamic Maps
-		specialvar (VAR_TEMP_5, GetDynamicMapSec_MareS3_F)
+//		specialvar (VAR_TEMP_5, GetDynamicMapSec_MareS3_F)
 		//Show Ulysses and the Lotus Heads
 		if (var(VAR_ULYSSES_STATE) == 2) {
 			call (MareS3_Script_ShowLotusEaters)

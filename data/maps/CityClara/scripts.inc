@@ -6,105 +6,54 @@ CityClara_MapScripts::
 	.byte 0
 
 CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-# 41 "data/maps/CityClara/scripts.pory"
-	specialvar VAR_RESULT, GetDynamicMapSec_CityClara_F
-# 42 "data/maps/CityClara/scripts.pory"
-	compare VAR_RESULT, 1
-	goto_if_eq CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_2
-# 44 "data/maps/CityClara/scripts.pory"
-	compare VAR_RESULT, 2
-	goto_if_eq CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_3
-# 46 "data/maps/CityClara/scripts.pory"
-	compare VAR_RESULT, 3
-	goto_if_eq CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_4
-# 48 "data/maps/CityClara/scripts.pory"
-	compare VAR_RESULT, 4
-	goto_if_eq CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_5
-# 50 "data/maps/CityClara/scripts.pory"
-	compare VAR_RESULT, 5
-	goto_if_eq CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_6
-# 52 "data/maps/CityClara/scripts.pory"
-	compare VAR_RESULT, 6
-	goto_if_eq CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_7
-CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
 # 57 "data/maps/CityClara/scripts.pory"
 	compare VAR_CITYCLARA_STATE, 2
-	goto_if_lt CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_15
-CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_14:
+	goto_if_lt CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_2
+CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
 # 62 "data/maps/CityClara/scripts.pory"
 	compare VAR_CITYCLARA_STATE, 0
-	goto_if_eq CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_18
+	goto_if_eq CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_5
 # 64 "data/maps/CityClara/scripts.pory"
 	compare VAR_CITYCLARA_STATE, 1
-	goto_if_eq CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_19
-CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_17:
+	goto_if_eq CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_6
+CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_4:
 # 69 "data/maps/CityClara/scripts.pory"
-	goto_if_set FLAG_CASTALIA_GARDEN_COMPLETE, CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_23
-CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_22:
+	goto_if_set FLAG_CASTALIA_GARDEN_COMPLETE, CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_10
+CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_9:
 # 72 "data/maps/CityClara/scripts.pory"
-	goto_if_set FLAG_TEMP_B, CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_26
-CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_25:
+	goto_if_set FLAG_TEMP_B, CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_13
+CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_12:
 # 77 "data/maps/CityClara/scripts.pory"
 	compare VAR_LEAF_ROAD_TO_ARDOR, 1
-	goto_if_eq CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_28
+	goto_if_eq CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_15
 	return
 
 CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_2:
-# 43 "data/maps/CityClara/scripts.pory"
-	setvar VAR_TEMP_5, 1
-	goto CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
-
-CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_3:
-# 45 "data/maps/CityClara/scripts.pory"
-	setvar VAR_TEMP_5, 2
-	goto CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
-
-CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_4:
-# 47 "data/maps/CityClara/scripts.pory"
-	setvar VAR_TEMP_5, 3
+# 58 "data/maps/CityClara/scripts.pory"
+	call CityClara_Script_ShowMewScene
 	goto CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
 
 CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_5:
-# 49 "data/maps/CityClara/scripts.pory"
-	setvar VAR_TEMP_5, 4
-	goto CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
-
-CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_6:
-# 51 "data/maps/CityClara/scripts.pory"
-	setvar VAR_TEMP_5, 5
-	goto CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
-
-CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_7:
-# 53 "data/maps/CityClara/scripts.pory"
-	setvar VAR_TEMP_5, 6
-	goto CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
-
-CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_15:
-# 58 "data/maps/CityClara/scripts.pory"
-	call CityClara_Script_ShowMewScene
-	goto CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_14
-
-CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_18:
 # 63 "data/maps/CityClara/scripts.pory"
 	call CityClara_Script_ShowLeafEtScott
-	goto CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_17
+	goto CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_4
 
-CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_19:
+CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_6:
 # 65 "data/maps/CityClara/scripts.pory"
 	call CityClara_Script_ShowLeaf
-	goto CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_17
+	goto CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_4
 
-CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_23:
+CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_10:
 # 70 "data/maps/CityClara/scripts.pory"
 	call CityClara_Script_OpenGarden
-	goto CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_22
+	goto CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_9
 
-CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_26:
+CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_13:
 # 73 "data/maps/CityClara/scripts.pory"
 	call CityClara_Script_DuringGarden
-	goto CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_25
+	goto CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_12
 
-CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_28:
+CityClara_MapScripts_MAP_SCRIPT_ON_TRANSITION_15:
 # 78 "data/maps/CityClara/scripts.pory"
 	call CityClara_Script_ShowLeafOnTheRoad
 	return

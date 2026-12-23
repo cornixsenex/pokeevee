@@ -8,8 +8,8 @@
 mapscripts SRoute18_MapScripts {
 
     MAP_SCRIPT_ON_TRANSITION {
-		//Handle Dynamic Map Triggers
-		specialvar (VAR_TEMP_5, GetDynamicMapSec_SRoute18_F)
+//		//Handle Dynamic Map Triggers
+//		specialvar (VAR_TEMP_5, GetDynamicMapSec_SRoute18_F)
 		//setup door block
 		if (var(VAR_ULYSSES_STATE) < 22) {
 			call (SRoute18_Script_SetupDoorBlock)

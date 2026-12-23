@@ -61,6 +61,70 @@ static const struct DynamicMapData sDynamicMapInfo[DYNMAP_COUNT] =
 };
 
 // ================================== //
+// GLOBAL ACCESSORS
+// ================================== //
+
+u16 DynamicMap_GetMusic(bool32 useWarpInfo)
+{
+	enum DynamicMapID id = GetDynamicMapID(useWarpInfo);
+
+	return sDynamicMapInfo[id].music;
+}
+
+mapsec_u16_t DynamicMap_GetMapSecId()
+{
+	enum DynamicMapID id = GetDynamicMapID(FALSE);
+
+	return sDynamicMapInfo[id].mapSection;
+}
+
+enum OverworldWeather DynamicMap_GetWeather()
+{
+	enum DynamicMapID id = GetDynamicMapID(FALSE);
+
+	// NOTE: This prevents a dynamic map from using rhh dynamic / variable weather. Coding a parralel support lane feels wasteful. If you want / need variable weather just do it via scripts on a case by case basis it will only come up half a dozen times....probably,.. CS 261222
+	return sDynamicMapInfo[id].weather;
+}
+
+// ================================== //
+// GLOBAL HELPERS
+// ================================== //
+
+// Adapted from old CheckDoMapPopupOnDynamicWarp() - see docs/old_dynamic_map_code.c
+bool32 DynamicMap_ShouldMapNamePopup(u8 destMapSection, u16 lastMapSection)
+{
+    DebugPrintf("CheckDoMapPopupOnDynamicWarp()");
+	
+	// Default is don't show the popup so ONLY show in these specific cases
+	// IE func is INCLUSIVE only add entries where you specifically want popups
+	
+	// Dest map is DYNAMIC / Handle warp into Dynamic Map
+	if (destMapSection == MAPSEC_DYNAMIC) {
+
+
+		// default is don't show popup
+		return FALSE;
+
+	}
+
+	// Previous map is DYNAMIC / Handle warp from Dynamic into normal map
+	else if (lastMapSection == MAPSEC_DYNAMIC) {
+		
+		// default is don't show popup
+		return FALSE;
+	}
+	
+	// Fail loudly because this should never happen
+	else {
+		errorf("Neither last -%d- nor dest -%d- are DYNAMIC OR they are equal", lastMapSection, destMapSection);
+		return FALSE;
+	}
+
+	
+
+}
+
+// ================================== //
 // MASTER DETERMINER
 // ================================== //
 
@@ -114,34 +178,6 @@ static enum DynamicMapID GetDynamicMapID_Alba(s16 x, s16 y)
 	} else {
 		return DYNMAP_VIA_FLOREA;
 	}
-
-}
-
-// ================================== //
-// GLOBAL ACCESSORS
-// ================================== //
-
-u16 DynamicMap_GetMusic(bool32 useWarpInfo)
-{
-	enum DynamicMapID id = GetDynamicMapID(useWarpInfo);
-
-	return sDynamicMapInfo[id].music;
-
-}
-
-mapsec_u16_t DynamicMap_GetMapSecId()
-{
-	enum DynamicMapID id = GetDynamicMapID(FALSE);
-
-	return sDynamicMapInfo[id].mapSection;
-}
-
-enum OverworldWeather DynamicMap_GetWeather()
-{
-	enum DynamicMapID id = GetDynamicMapID(FALSE);
-
-	// NOTE: This prevents a dynamic map from using rhh dynamic / variable weather. Coding a parralel support lane feels wasteful. If you want / need variable weather just do it via scripts on a case by case basis it will only come up half a dozen times....probably,.. CS 261222
-	return sDynamicMapInfo[id].weather;
 
 }
 

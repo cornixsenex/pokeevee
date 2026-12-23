@@ -7,7 +7,7 @@ mapscripts OceanPerimeter2_MapScripts {
 
     MAP_SCRIPT_ON_TRANSITION {
 		//handle dynamic map
-		specialvar (VAR_TEMP_5, GetDynamicMapSec_MareS9_F)
+//		specialvar (VAR_TEMP_5, GetDynamicMapSec_MareS9_F)
     }
 
 }

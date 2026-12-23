@@ -4,45 +4,6 @@ Route7CS_MapScripts::
 	.byte 0
 
 Route7CS_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-# 12 "data/maps/Route7CS/scripts.pory"
-	specialvar VAR_RESULT, GetDynamicMapSec_Route7CS_F
-# 13 "data/maps/Route7CS/scripts.pory"
-	switch VAR_RESULT
-# 14 "data/maps/Route7CS/scripts.pory"
-	case 1, Route7CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_2
-# 16 "data/maps/Route7CS/scripts.pory"
-	case 2, Route7CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_3
-# 18 "data/maps/Route7CS/scripts.pory"
-	case 3, Route7CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_4
-# 20 "data/maps/Route7CS/scripts.pory"
-	case 4, Route7CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_5
-# 22 "data/maps/Route7CS/scripts.pory"
-	case 5, Route7CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_6
-	return
-
-Route7CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_2:
-# 15 "data/maps/Route7CS/scripts.pory"
-	setvar VAR_TEMP_5, 1
-	return
-
-Route7CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_3:
-# 17 "data/maps/Route7CS/scripts.pory"
-	setvar VAR_TEMP_5, 2
-	return
-
-Route7CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_4:
-# 19 "data/maps/Route7CS/scripts.pory"
-	setvar VAR_TEMP_5, 3
-	return
-
-Route7CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_5:
-# 21 "data/maps/Route7CS/scripts.pory"
-	setvar VAR_TEMP_5, 4
-	return
-
-Route7CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_6:
-# 23 "data/maps/Route7CS/scripts.pory"
-	setvar VAR_TEMP_5, 5
 	return
 
 

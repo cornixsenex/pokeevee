@@ -9,15 +9,15 @@
 mapscripts Route4CS_MapScripts {
 
 	MAP_SCRIPT_ON_TRANSITION {
-		specialvar (VAR_RESULT, GetDynamicMapSec_Route4CS_F)
-		switch (var(VAR_RESULT)) {
-			case 1:
-				setvar (VAR_TEMP_5, 1)
-			case 2:
-				setvar (VAR_TEMP_5, 2)
-			case 3:
-				setvar (VAR_TEMP_5, 3)
-		}
+		//specialvar (VAR_RESULT, GetDynamicMapSec_Route4CS_F)
+		//switch (var(VAR_RESULT)) {
+		//	case 1:
+		//		setvar (VAR_TEMP_5, 1)
+		//	case 2:
+		//		setvar (VAR_TEMP_5, 2)
+		//	case 3:
+		//		setvar (VAR_TEMP_5, 3)
+		//}
 	}
 
 }

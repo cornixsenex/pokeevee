@@ -195,10 +195,6 @@ void ClearLinkPlayerObjectEvents(void);
 bool16 SetTimeOfDay(u16 hours);
 bool8 MetatileBehavior_IsSurfableInSeafoamIslands(u16 metatileBehavior);
 
-//CornixSenex Custom Dynamic Map support
-u32 DetermineDynamicMapsecValue (void);
-bool32 CheckDoMapPopupOnDynamicWarp(u8 destMapSection, u16 lastMapSection);
-
 //Cornix Custom Dynamic Music system
 u16 GetDynamicMusic(bool32 useWarpInfo);
 void TransitionMapMusic(void);

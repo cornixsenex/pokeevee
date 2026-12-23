@@ -10,7 +10,7 @@ mapscripts Route11CS_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
         
         //Set var for DynamicMap
-        specialvar (VAR_TEMP_5, GetDynamicMapSec_Route11CS_F)
+//        specialvar (VAR_TEMP_5, GetDynamicMapSec_Route11CS_F)
     }
 
 }

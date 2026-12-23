@@ -1,0 +1,9 @@
+Test surfing
+Test dynamic popup, music, weather (set florea to rain for test)
+Start work on encounter tables (and then dynamics)
+
+Story scripts (docs/story/var_story.txt)
+Flavor Scripts (NPC, environmental mons, hints etc)
+Set level curve
+Play test / adjust level curve
+Finish touches > release > ch. 2 

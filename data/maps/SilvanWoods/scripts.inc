@@ -6,57 +6,31 @@ SilvanWoods_MapScripts::
 	.byte 0
 
 SilvanWoods_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-# 29 "data/maps/SilvanWoods/scripts.pory"
-	specialvar VAR_RESULT, GetDynamicMapSec_SilvanWoods_F
-# 31 "data/maps/SilvanWoods/scripts.pory"
-	switch VAR_RESULT
-# 32 "data/maps/SilvanWoods/scripts.pory"
-	case 1, SilvanWoods_MapScripts_MAP_SCRIPT_ON_TRANSITION_3
-# 34 "data/maps/SilvanWoods/scripts.pory"
-	case 2, SilvanWoods_MapScripts_MAP_SCRIPT_ON_TRANSITION_4
-# 36 "data/maps/SilvanWoods/scripts.pory"
-	case 3, SilvanWoods_MapScripts_MAP_SCRIPT_ON_TRANSITION_5
-SilvanWoods_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
 # 41 "data/maps/SilvanWoods/scripts.pory"
-	goto_if_set FLAG_SILVAN_FERRY_ISWEST, SilvanWoods_MapScripts_MAP_SCRIPT_ON_TRANSITION_7
+	goto_if_set FLAG_SILVAN_FERRY_ISWEST, SilvanWoods_MapScripts_MAP_SCRIPT_ON_TRANSITION_2
 # 44 "data/maps/SilvanWoods/scripts.pory"
 	call SilvanWoods_Script_ShowFerryEast
-SilvanWoods_MapScripts_MAP_SCRIPT_ON_TRANSITION_6:
+SilvanWoods_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
 # 48 "data/maps/SilvanWoods/scripts.pory"
 	compare VAR_SILVANWOODS_STATE, 3
-	goto_if_eq SilvanWoods_MapScripts_MAP_SCRIPT_ON_TRANSITION_11
-SilvanWoods_MapScripts_MAP_SCRIPT_ON_TRANSITION_10:
+	goto_if_eq SilvanWoods_MapScripts_MAP_SCRIPT_ON_TRANSITION_6
+SilvanWoods_MapScripts_MAP_SCRIPT_ON_TRANSITION_5:
 # 51 "data/maps/SilvanWoods/scripts.pory"
 	compare VAR_SILVANWOODS_STATE, 4
-	goto_if_eq SilvanWoods_MapScripts_MAP_SCRIPT_ON_TRANSITION_13
+	goto_if_eq SilvanWoods_MapScripts_MAP_SCRIPT_ON_TRANSITION_8
 	return
 
-SilvanWoods_MapScripts_MAP_SCRIPT_ON_TRANSITION_3:
-# 33 "data/maps/SilvanWoods/scripts.pory"
-	setvar VAR_TEMP_5, 1
-	goto SilvanWoods_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
-
-SilvanWoods_MapScripts_MAP_SCRIPT_ON_TRANSITION_4:
-# 35 "data/maps/SilvanWoods/scripts.pory"
-	setvar VAR_TEMP_5, 2
-	goto SilvanWoods_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
-
-SilvanWoods_MapScripts_MAP_SCRIPT_ON_TRANSITION_5:
-# 37 "data/maps/SilvanWoods/scripts.pory"
-	setvar VAR_TEMP_5, 3
-	goto SilvanWoods_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
-
-SilvanWoods_MapScripts_MAP_SCRIPT_ON_TRANSITION_7:
+SilvanWoods_MapScripts_MAP_SCRIPT_ON_TRANSITION_2:
 # 42 "data/maps/SilvanWoods/scripts.pory"
 	call SilvanWoods_Script_ShowFerryWest
-	goto SilvanWoods_MapScripts_MAP_SCRIPT_ON_TRANSITION_6
+	goto SilvanWoods_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
 
-SilvanWoods_MapScripts_MAP_SCRIPT_ON_TRANSITION_11:
+SilvanWoods_MapScripts_MAP_SCRIPT_ON_TRANSITION_6:
 # 49 "data/maps/SilvanWoods/scripts.pory"
 	call SilvanWoods_Script_SetupScottBlock
-	goto SilvanWoods_MapScripts_MAP_SCRIPT_ON_TRANSITION_10
+	goto SilvanWoods_MapScripts_MAP_SCRIPT_ON_TRANSITION_5
 
-SilvanWoods_MapScripts_MAP_SCRIPT_ON_TRANSITION_13:
+SilvanWoods_MapScripts_MAP_SCRIPT_ON_TRANSITION_8:
 # 52 "data/maps/SilvanWoods/scripts.pory"
 	call SilvanWoods_Script_SetupSilvanLeafExit
 	return

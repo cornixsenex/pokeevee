@@ -4,8 +4,6 @@ MareS9_MapScripts::
 	.byte 0
 
 MareS9_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-# 14 "data/maps/MareS9/scripts.pory"
-	specialvar VAR_TEMP_5, GetDynamicMapSec_MareS9_F
 # 16 "data/maps/MareS9/scripts.pory"
 	compare VAR_AENEID_STATE, 0
 	goto_if_eq MareS9_MapScripts_MAP_SCRIPT_ON_TRANSITION_2

@@ -4,8 +4,6 @@ OceanPerimeter2_MapScripts::
 	.byte 0
 
 OceanPerimeter2_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-# 10 "data/maps/OceanPerimeter2/scripts.pory"
-	specialvar VAR_TEMP_5, GetDynamicMapSec_MareS9_F
 	return
 
 

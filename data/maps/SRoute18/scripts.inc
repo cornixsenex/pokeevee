@@ -4,8 +4,6 @@ SRoute18_MapScripts::
 	.byte 0
 
 SRoute18_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-# 12 "data/maps/SRoute18/scripts.pory"
-	specialvar VAR_TEMP_5, GetDynamicMapSec_SRoute18_F
 # 14 "data/maps/SRoute18/scripts.pory"
 	compare VAR_ULYSSES_STATE, 22
 	goto_if_lt SRoute18_MapScripts_MAP_SCRIPT_ON_TRANSITION_2

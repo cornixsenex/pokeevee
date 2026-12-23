@@ -21,12 +21,12 @@ mapscripts BigIslandS_MapScripts {
     
     MAP_SCRIPT_ON_TRANSITION {
         //Handle Dynamic map
-		specialvar (VAR_TEMP_5, GetDynamicMapSec_BigIslandS_F)
-        //Handle Volcanic Ash on exit from 
-        if (var(VAR_TEMP_5) == 1) {
-            setweather (WEATHER_VOLCANIC_ASH)
-            doweather
-        }
+		//specialvar (VAR_TEMP_5, GetDynamicMapSec_BigIslandS_F)
+        ////Handle Volcanic Ash on exit from 
+        //if (var(VAR_TEMP_5) == 1) {
+        //    setweather (WEATHER_VOLCANIC_ASH)
+        //    doweather
+        //}
             
     }
 

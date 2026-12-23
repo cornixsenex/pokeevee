@@ -1018,11 +1018,6 @@ void CreateBoxMon(struct BoxPokemon *boxMon, enum Species species, u8 level, u32
     SetBoxMonData(boxMon, MON_DATA_EXP, &gExperienceTables[gSpeciesInfo[species].growthRate][level]);
     SetBoxMonData(boxMon, MON_DATA_FRIENDSHIP, &gSpeciesInfo[species].friendship);
     value = GetCurrentRegionMapSectionId();
-	//CornixSenex Custom to accomodate custom dynamic maps 
-	if (value == MAPSEC_DYNAMIC)
-		value = DetermineDynamicMapsecValue();
-	else
-		value = GetCurrentRegionMapSectionId();	
 	//End Cornix Customs
 	SetBoxMonData(boxMon, MON_DATA_MET_LOCATION, &value);
     SetBoxMonData(boxMon, MON_DATA_MET_LEVEL, &level);

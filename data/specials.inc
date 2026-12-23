@@ -677,43 +677,7 @@ gSpecials::
 	def_special IsMonFollower 
 	def_special ScriptGetPartyMonIsShiny
 	def_special CheckSelectedMonValidSacrifice
-	def_special IsRoute3CSRiverDelta_F
-	def_special GetDynamicMapSec_MareWWW_F
-	def_special GetDynamicMapSec_Route17CS_F
-	def_special GetDynamicMapSec_LakeIra_F
-	def_special GetDynamicMapSec_SilvanWoods_F
-	def_special GetDynamicMapSec_MareS6_F
-	def_special GetDynamicMapSec_MareWW_F
-	def_special GetDynamicMapSec_CityClara_F
-	def_special GetDynamicMapSec_MareW_F
-	def_special GetDynamicMapSec_SRoute18_F
-	def_special GetDynamicMapSec_MareS5_F
-	def_special GetDynamicMapSec_Route4CS_F
-	def_special GetDynamicMapSec_Route6CS_F
-	def_special GetDynamicMapSec_Route7CS_F
 	def_special TransitionMapMusic
     def_special DoPeccadumTruckScene
-	def_special IsRoute16CSVenatorMons_F
 	def_special BlueRouletteSpin
-	def_special GetDynamicMapSec_Tucson_F
-    def_special IsPyramidsDCactorum_F
-    def_special GetDynamicMapSec_EliciusBeach_F
-    def_special GetDynamicMapSec_Route10CS_F
-    def_special GetDynamicMapSec_Route11CS_F
-    def_special GetDynamicMapSec_Hippodrome_F
-    def_special IsSanjoRockFillerSabinaNova_F
-    def_special IsGatoCityParkNThermae_F
-	def_special GetDynamicMapSec_MareS4_F
-	def_special GetDynamicMapSec_MareS3_F
-	def_special GetDynamicMapSec_MareS2_F
-	def_special GetDynamicMapSec_MareS1_F
-	def_special GetDynamicMapSec_BigIslandN_F
-	def_special GetDynamicMapSec_BigIslandS_F
-	def_special GetDynamicMapSec_OceanPerimeterBigIslandS_F
-	def_special GetDynamicMapSec_BigIslandFillerW_F
-	def_special GetDynamicMapSec_MareS7_F
-	def_special GetDynamicMapSec_MareS8_F
-	def_special GetDynamicMapSec_MareS9_F
-	def_special GetDynamicMapSec_MareS10_F
-	def_special GetDynamicMapSec_OceanPerimeter2_F
 	def_special GetTimeOfDay

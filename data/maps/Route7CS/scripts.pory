@@ -9,19 +9,19 @@
 mapscripts Route7CS_MapScripts {
 
 	MAP_SCRIPT_ON_TRANSITION {
-		specialvar (VAR_RESULT, GetDynamicMapSec_Route7CS_F)
-		switch (var(VAR_RESULT)) {
-			case 1:
-				setvar (VAR_TEMP_5, 1)
-			case 2:
-				setvar (VAR_TEMP_5, 2)
-			case 3:
-				setvar (VAR_TEMP_5, 3)
-			case 4:
-				setvar (VAR_TEMP_5, 4)
-			case 5:
-				setvar (VAR_TEMP_5, 5)
-		}
+		//specialvar (VAR_RESULT, GetDynamicMapSec_Route7CS_F)
+		//switch (var(VAR_RESULT)) {
+		//	case 1:
+		//		setvar (VAR_TEMP_5, 1)
+		//	case 2:
+		//		setvar (VAR_TEMP_5, 2)
+		//	case 3:
+		//		setvar (VAR_TEMP_5, 3)
+		//	case 4:
+		//		setvar (VAR_TEMP_5, 4)
+		//	case 5:
+		//		setvar (VAR_TEMP_5, 5)
+		//}
 	}
 
 }

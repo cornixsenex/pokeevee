@@ -7,7 +7,7 @@
 mapscripts BigIslandFillerW_MapScripts {
 
     MAP_SCRIPT_ON_TRANSITION {
-		specialvar (VAR_TEMP_5, GetDynamicMapSec_MareS2_F)
+//		specialvar (VAR_TEMP_5, GetDynamicMapSec_MareS2_F)
     }
 
 }

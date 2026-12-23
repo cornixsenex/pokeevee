@@ -6,91 +6,30 @@ Route17CS_MapScripts::
 	.byte 0
 
 Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-# 19 "data/maps/Route17CS/scripts.pory"
-	specialvar VAR_RESULT, GetDynamicMapSec_Route17CS_F
-# 20 "data/maps/Route17CS/scripts.pory"
-	switch VAR_RESULT
-# 21 "data/maps/Route17CS/scripts.pory"
-	case 1, Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_3
-# 23 "data/maps/Route17CS/scripts.pory"
-	case 2, Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_4
-# 25 "data/maps/Route17CS/scripts.pory"
-	case 3, Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_5
-# 27 "data/maps/Route17CS/scripts.pory"
-	case 4, Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_6
-# 29 "data/maps/Route17CS/scripts.pory"
-	case 5, Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_7
-# 31 "data/maps/Route17CS/scripts.pory"
-	case 6, Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_8
-# 33 "data/maps/Route17CS/scripts.pory"
-	case 7, Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_9
-# 35 "data/maps/Route17CS/scripts.pory"
-	case 8, Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_10
-Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
 # 39 "data/maps/Route17CS/scripts.pory"
 	compare VAR_SURFSCHOOL_STATE, 4
-	goto_if_gt Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_12
-Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_11:
+	goto_if_gt Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_2
+Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
 # 44 "data/maps/Route17CS/scripts.pory"
 	compare VAR_ORESTES_STATE, 0
-	goto_if_eq Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_15
-Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_14:
+	goto_if_eq Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_5
+Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_4:
 # 48 "data/maps/Route17CS/scripts.pory"
 	compare VAR_ORESTES_STATE, 6
-	goto_if_eq Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_17
+	goto_if_eq Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_7
 	return
 
-Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_3:
-# 22 "data/maps/Route17CS/scripts.pory"
-	setvar VAR_TEMP_5, 1
-	goto Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
-
-Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_4:
-# 24 "data/maps/Route17CS/scripts.pory"
-	setvar VAR_TEMP_5, 2
+Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_2:
+# 40 "data/maps/Route17CS/scripts.pory"
+	call Route17CS_Script_RemoveBridgeBlock
 	goto Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
 
 Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_5:
-# 26 "data/maps/Route17CS/scripts.pory"
-	setvar VAR_TEMP_5, 3
-	goto Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
-
-Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_6:
-# 28 "data/maps/Route17CS/scripts.pory"
-	setvar VAR_TEMP_5, 4
-	goto Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
-
-Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_7:
-# 30 "data/maps/Route17CS/scripts.pory"
-	setvar VAR_TEMP_5, 5
-	goto Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
-
-Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_8:
-# 32 "data/maps/Route17CS/scripts.pory"
-	setvar VAR_TEMP_5, 6
-	goto Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
-
-Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_9:
-# 34 "data/maps/Route17CS/scripts.pory"
-	setvar VAR_TEMP_5, 7
-	goto Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
-
-Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_10:
-# 36 "data/maps/Route17CS/scripts.pory"
-	setvar VAR_TEMP_5, 8
-	goto Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
-
-Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_12:
-# 40 "data/maps/Route17CS/scripts.pory"
-	call Route17CS_Script_RemoveBridgeBlock
-	goto Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_11
-
-Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_15:
 # 45 "data/maps/Route17CS/scripts.pory"
 	call Route17CS_Script_ShowOrestesBridge
-	goto Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_14
+	goto Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_4
 
-Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_17:
+Route17CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_7:
 # 49 "data/maps/Route17CS/scripts.pory"
 	call Route17CS_Script_ShowOrestesAfterAedesTrivis
 	return

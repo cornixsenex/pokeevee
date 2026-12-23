@@ -4,8 +4,6 @@ Route10CS_MapScripts::
 	.byte 0
 
 Route10CS_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-# 20 "data/maps/Route10CS/scripts.pory"
-	specialvar VAR_TEMP_5, GetDynamicMapSec_Route10CS_F
 	return
 
 

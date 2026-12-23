@@ -4,8 +4,6 @@ Hippodrome_MapScripts::
 	.byte 0
 
 Hippodrome_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-# 14 "data/maps/Hippodrome/scripts.pory"
-	specialvar VAR_TEMP_5, GetDynamicMapSec_Hippodrome_F
 	return
 
 

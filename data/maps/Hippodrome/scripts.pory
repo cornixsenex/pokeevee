@@ -11,7 +11,7 @@ mapscripts Hippodrome_MapScripts {
     MAP_SCRIPT_ON_TRANSITION {
 
         //Handle Dynamic Map
-        specialvar (VAR_TEMP_5, GetDynamicMapSec_Hippodrome_F)
+//        specialvar (VAR_TEMP_5, GetDynamicMapSec_Hippodrome_F)
 	}
 
 }

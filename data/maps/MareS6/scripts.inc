@@ -6,111 +6,78 @@ MareS6_MapScripts::
 	.byte 0
 
 MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-# 20 "data/maps/MareS6/scripts.pory"
-	specialvar VAR_RESULT, GetDynamicMapSec_MareS6_F
-# 21 "data/maps/MareS6/scripts.pory"
-	switch VAR_RESULT
-# 22 "data/maps/MareS6/scripts.pory"
-	case 1, MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_3
-# 24 "data/maps/MareS6/scripts.pory"
-	case 2, MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_4
-# 26 "data/maps/MareS6/scripts.pory"
-	case 3, MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_5
-# 28 "data/maps/MareS6/scripts.pory"
-	case 4, MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_6
-MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
 # 32 "data/maps/MareS6/scripts.pory"
 	compare VAR_ULYSSES_STATE, 4
-	goto_if_eq MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_8
-MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_7:
+	goto_if_eq MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_2
+MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
 # 36 "data/maps/MareS6/scripts.pory"
 	compare VAR_ULYSSES_STATE, 5
-	goto_if_eq MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_11
-MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_10:
+	goto_if_eq MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_5
+MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_4:
 # 40 "data/maps/MareS6/scripts.pory"
 	compare VAR_ULYSSES_STATE, 6
-	goto_if_eq MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_14
-MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_13:
+	goto_if_eq MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_8
+MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_7:
 # 44 "data/maps/MareS6/scripts.pory"
 	compare VAR_ULYSSES_STATE, 10
-	goto_if_gt MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_18
-MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_16:
+	goto_if_gt MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_12
+MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_10:
 # 48 "data/maps/MareS6/scripts.pory"
 	compare VAR_ULYSSES_STATE, 13
-	goto_if_eq MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_22
-MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_21:
+	goto_if_eq MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_16
+MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_15:
 # 54 "data/maps/MareS6/scripts.pory"
-	goto_if_set FLAG_MARES6_RESTORED_SHINXSAILOR, MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_25
-MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_24:
+	goto_if_set FLAG_MARES6_RESTORED_SHINXSAILOR, MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_19
+MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_18:
 # 58 "data/maps/MareS6/scripts.pory"
-	goto_if_set FLAG_MARES6_RESTORED_TURTWIGCAMPER, MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_28
-MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_27:
+	goto_if_set FLAG_MARES6_RESTORED_TURTWIGCAMPER, MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_22
+MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_21:
 # 64 "data/maps/MareS6/scripts.pory"
-	goto_if_set FLAG_MARES6_RESTORED_POOCHYENAHIKER, MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_30
+	goto_if_set FLAG_MARES6_RESTORED_POOCHYENAHIKER, MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_24
 	return
 
-MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_3:
-# 23 "data/maps/MareS6/scripts.pory"
-	setvar VAR_TEMP_5, 1
-	goto MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
-
-MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_4:
-# 25 "data/maps/MareS6/scripts.pory"
-	setvar VAR_TEMP_5, 2
+MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_2:
+# 33 "data/maps/MareS6/scripts.pory"
+	call MareS6_Script_ShowUlyssesWithFisherman
 	goto MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
 
 MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_5:
-# 27 "data/maps/MareS6/scripts.pory"
-	setvar VAR_TEMP_5, 3
-	goto MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
-
-MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_6:
-# 29 "data/maps/MareS6/scripts.pory"
-	setvar VAR_TEMP_5, 4
-	goto MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
+# 37 "data/maps/MareS6/scripts.pory"
+	call MareS6_Script_ShowUlyssesInForest
+	goto MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_4
 
 MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_8:
-# 33 "data/maps/MareS6/scripts.pory"
-	call MareS6_Script_ShowUlyssesWithFisherman
+# 41 "data/maps/MareS6/scripts.pory"
+	call MareS6_Script_ShowUlyssesAntePortam
 	goto MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_7
 
 MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_11:
-# 37 "data/maps/MareS6/scripts.pory"
-	call MareS6_Script_ShowUlyssesInForest
-	goto MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_10
-
-MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_14:
-# 41 "data/maps/MareS6/scripts.pory"
-	call MareS6_Script_ShowUlyssesAntePortam
-	goto MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_13
-
-MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_17:
 # 45 "data/maps/MareS6/scripts.pory"
 	call MareS6_Script_ShowUlyssesInPen
-	goto MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_16
+	goto MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_10
 
-MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_18:
+MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_12:
 # 44 "data/maps/MareS6/scripts.pory"
 	compare VAR_ULYSSES_STATE, 13
-	goto_if_lt MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_17
-	goto MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_16
+	goto_if_lt MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_11
+	goto MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_10
 
-MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_22:
+MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_16:
 # 49 "data/maps/MareS6/scripts.pory"
 	call MareS6_Script_ShowUlyssesShades
-	goto MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_21
+	goto MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_15
 
-MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_25:
+MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_19:
 # 55 "data/maps/MareS6/scripts.pory"
 	call MareS6_Script_ShowSailorRestored
-	goto MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_24
+	goto MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_18
 
-MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_28:
+MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_22:
 # 59 "data/maps/MareS6/scripts.pory"
 	call MareS6_Script_ShowCamperRestored
-	goto MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_27
+	goto MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_21
 
-MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_30:
+MareS6_MapScripts_MAP_SCRIPT_ON_TRANSITION_24:
 # 65 "data/maps/MareS6/scripts.pory"
 	call MareS6_Script_ShowHikerRestored
 	return

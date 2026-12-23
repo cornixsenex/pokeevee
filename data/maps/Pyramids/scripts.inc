@@ -4,16 +4,6 @@ Pyramids_MapScripts::
 	.byte 0
 
 Pyramids_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-# 15 "data/maps/Pyramids/scripts.pory"
-	specialvar VAR_RESULT, IsPyramidsDCactorum_F
-# 16 "data/maps/Pyramids/scripts.pory"
-	compare VAR_RESULT, TRUE
-	goto_if_eq Pyramids_MapScripts_MAP_SCRIPT_ON_TRANSITION_2
-# 19 "data/maps/Pyramids/scripts.pory"
-	setvar VAR_TEMP_5, 2
-# 20 "data/maps/Pyramids/scripts.pory"
-	setweather WEATHER_SUNNY
-Pyramids_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
 # 24 "data/maps/Pyramids/scripts.pory"
 	pyramid_updatelight 200, PYRAMID_LIGHT_SET_RADIUS
 # 25 "data/maps/Pyramids/scripts.pory"
@@ -22,15 +12,10 @@ Pyramids_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
 	checkitem ITEM_BIG_HAMMER
 # 29 "data/maps/Pyramids/scripts.pory"
 	compare VAR_RESULT, YES
-	goto_if_eq Pyramids_MapScripts_MAP_SCRIPT_ON_TRANSITION_5
+	goto_if_eq Pyramids_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
 	return
 
-Pyramids_MapScripts_MAP_SCRIPT_ON_TRANSITION_2:
-# 17 "data/maps/Pyramids/scripts.pory"
-	setvar VAR_TEMP_5, 1
-	goto Pyramids_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
-
-Pyramids_MapScripts_MAP_SCRIPT_ON_TRANSITION_5:
+Pyramids_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
 # 30 "data/maps/Pyramids/scripts.pory"
 	setvar VAR_TEMP_3, 1
 	return

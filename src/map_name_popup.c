@@ -1,6 +1,7 @@
 #include "global.h"
 #include "battle_pyramid.h"
 #include "bg.h"
+#include "dynamic_map.h" // Cornix
 #include "event_data.h"
 #include "field_weather.h"
 #include "gpu_regs.h"
@@ -812,932 +813,28 @@ static void DrawMapNamePopUpFrame(u8 bg, u8 x, u8 y, u8 deltaX, u8 deltaY, u8 un
         FillBgTilemapBufferRect(bg, TILE_BOT_EDGE_START + i, i - 1 + x, y + deltaY, 1, 1, 14);
 }
 
+// Cornix modified to handle dynamic maps take 2 261222
 static void LoadMapNamePopUpWindowBg(void)
 {
-
-	s32 mapGroup, mapNum;
-	u32 n;
     u8 popUpThemeId;
     u8 popupWindowId = GetMapNamePopUpWindowId();
     mapsec_u16_t regionMapSectionId = gMapHeader.regionMapSectionId;
     u8 secondaryPopUpWindowId;
 
-	//Handle Dyanmic Map Popup Themes
-	if (regionMapSectionId == MAPSEC_DYNAMIC)
-	{
-		mapGroup = gSaveBlock1Ptr->location.mapGroup;
-		mapNum   = gSaveBlock1Ptr->location.mapNum;
-		//Route3CS - Canelos Cove(Marble), River Delta (Wood)
-		if (mapGroup == MAP_GROUP(MAP_ROUTE3CS) && mapNum == MAP_NUM(MAP_ROUTE3CS))
-		{
-			if (IsRoute3CSRiverDelta(FALSE))
-				regionMapSectionId = MAPSEC_DELTA_DRACI;
-			else
-				regionMapSectionId = MAPSEC_SINUS_CAMELUS;
-		} 
-		//MareWWW - Mare Occidens or River Delta
-		if (mapGroup == MAP_GROUP(MAP_MARE_WWW) && mapNum == MAP_NUM(MAP_MARE_WWW))
-		{
-			n = GetDynamicMapSec_MareWWW(FALSE);
-			if (n == 2) 
-				regionMapSectionId = MAPSEC_DELTA_DRACI;
-			else if (n == 1)
-				regionMapSectionId = MAPSEC_MARE_OCCIDENS;
-			else if (n == 3)
-				regionMapSectionId = MAPSEC_ACTA_ECHONA;
-			else
-				regionMapSectionId = MAPSEC_DYNAMIC;
-		}
-		//Route 17
-		if (mapGroup == MAP_GROUP(MAP_ROUTE17CS) && mapNum == MAP_NUM(MAP_ROUTE17CS))
-		{
-			n = GetDynamicMapSec_Route17CS(FALSE);
-			switch (n)
-			{
-				case 0:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-					break;
-				case 1:
-					regionMapSectionId = MAPSEC_LACUS_DRACUS;
-					break;
-				case 2:
-					regionMapSectionId = MAPSEC_LITUS_LACUS;
-					break;
-				case 3:
-					regionMapSectionId = MAPSEC_DRACUS_SUPERIOR;
-					break;
-				case 4:
-					regionMapSectionId = MAPSEC_DRACUS_INFERIOR;
-					break;
-				case 5:
-					regionMapSectionId = MAPSEC_UPPER_EAST_DRAKE;
-					break;
-				case 6:
-					regionMapSectionId = MAPSEC_LOWER_EAST_DRAKE;
-					break;
-				case 7:
-					regionMapSectionId = MAPSEC_UPPER_WEST_DRAKE;
-					break;
-				case 8:
-					regionMapSectionId = MAPSEC_LOWER_WEST_DRAKE;
-					break;
-				default:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-			}
-		}
-		//Lake Ira
-		if (mapGroup == MAP_GROUP(MAP_LAKE_IRA) && mapNum == MAP_NUM(MAP_LAKE_IRA))
-		{
-			n = GetDynamicMapSec_LakeIra(FALSE);
-			switch (n)
-			{
-				case 0:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-					break;
-				case 1:
-					regionMapSectionId = MAPSEC_LACUS_DRACUS;
-					break;
-				case 2:
-					regionMapSectionId = MAPSEC_LITUS_LACUS;
-					break;
-				case 3:
-					regionMapSectionId = MAPSEC_SALIX;
-					break;
-				default:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-			}
-		}
-		//LakeIraSouth
-		if (mapGroup == MAP_GROUP(MAP_LAKE_IRA_SOUTH) && mapNum == MAP_NUM(MAP_LAKE_IRA_SOUTH)) 	
-		{
-			if (IsLakeIraSouthUpperDracoWest(FALSE))
-					regionMapSectionId = MAPSEC_UPPER_WEST_DRAKE;
-			else  // Default part of map => Cove
-					regionMapSectionId = MAPSEC_LOWER_WEST_DRAKE;
-		}
-		//SilvanWoodsN
-		if (mapGroup == MAP_GROUP(MAP_SILVAN_WOODS_N) && mapNum == MAP_NUM(MAP_SILVAN_WOODS_N)) 	
-		{		
-			if (IsSilvanWoodsNUpperDracoEast(FALSE))
-					regionMapSectionId = MAPSEC_UPPER_EAST_DRAKE;
-			else  // Default part of map => Cove
-					regionMapSectionId = MAPSEC_LOWER_EAST_DRAKE;
-		}
-		//Silvan Woods
-		if (mapGroup == MAP_GROUP(MAP_SILVAN_WOODS) && mapNum == MAP_NUM(MAP_SILVAN_WOODS))
-		{
-			n = GetDynamicMapSec_SilvanWoods(FALSE);
-			DebugPrintf ("Dynamic BG Theme, Silvan Woods\nn: %d", n);
-			switch (n) {
-				case 0:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-					break;
-				case 1:
-					regionMapSectionId = MAPSEC_SILVA;
-					break;
-				case 2:
-					regionMapSectionId = MAPSEC_DRACUS_INFERIOR;
-					break;
-				case 3:
-					regionMapSectionId = MAPSEC_SILVA_PROFUNDA;
-					break;
-				default:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-			}
-		}
-		//MareS6
-		if (mapGroup == MAP_GROUP(MAP_MARE_S6) && mapNum == MAP_NUM(MAP_MARE_S6))
-		{
-			n = GetDynamicMapSec_MareS6(FALSE);
-			switch (n) {
-				case 0:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-					break;
-				case 1:
-					regionMapSectionId = MAPSEC_ISLA_PINEA;
-					break;
-				case 2:
-					regionMapSectionId = MAPSEC_MARE_OCCIDENS;
-					break;
-				case 3:
-					regionMapSectionId = MAPSEC_MARE_TROPICUM;
-					break;
-                case 4:
-                    regionMapSectionId = MAPSEC_ACTA_ECHONA;
-					break;
-				default:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-			}
-		}
-		//MareWW 
-		if (mapGroup == MAP_GROUP(MAP_MARE_WW) && mapNum == MAP_NUM(MAP_MARE_WW))
-		{
-			n = GetDynamicMapSec_MareWW(FALSE);
-			switch (n) {
-				case 0:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-					break;
-				case 1:
-					regionMapSectionId = MAPSEC_DELTA_DRACI;
-					break;
-				case 2:
-					regionMapSectionId = MAPSEC_MARE_TROPICUM;
-					break;
-				case 3:
-					regionMapSectionId = MAPSEC_ACTA_ECHONA;
-					break;
-				default:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-			}
-		}
-		//CityClara 
-		if (mapGroup == MAP_GROUP(MAP_CITY_CLARA) && mapNum == MAP_NUM(MAP_CITY_CLARA))
-		{
-			n = GetDynamicMapSec_CityClara(FALSE);
-			switch (n) {
-				case 0:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-					break;
-				case 1:
-					regionMapSectionId = MAPSEC_ACTA_ECHONA;
-					break;
-				case 2:
-					regionMapSectionId = MAPSEC_SILVA;
-					break;
-				case 3:
-					regionMapSectionId = MAPSEC_VIA_FIDELIUM;
-					break;
-				case 4:
-					regionMapSectionId = MAPSEC_SINUS_CLARUS;
-					break;
-				case 5:
-					regionMapSectionId = MAPSEC_CASTALIA;
-					break;
-				default:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-			}
-		}
-		//MareW
-		if (mapGroup == MAP_GROUP(MAP_MARE_W) && mapNum == MAP_NUM(MAP_MARE_W))
-		{
-			n = GetDynamicMapSec_MareW(FALSE);
-			switch (n) {
-				case 0:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-					break;
-				case 1:
-					regionMapSectionId = MAPSEC_ACTA_ECHONA;
-					break;
-				case 2:
-					regionMapSectionId = MAPSEC_MARE_INTERNUM;
-					break;
-				case 3:
-					regionMapSectionId = MAPSEC_MARE_TRANQUILLUM;
-					break;
-				case 4:
-					regionMapSectionId = MAPSEC_MARE_TROPICUM;
-					break;
-				default:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-			}
-		}
-		//SRoute18
-		if (mapGroup == MAP_GROUP(MAP_SROUTE18) && mapNum == MAP_NUM(MAP_SROUTE18))
-		{
-			n = GetDynamicMapSec_SRoute18(FALSE);
-			switch (n) {
-				case 0:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-					break;
-				case 1:
-					regionMapSectionId = MAPSEC_SINUS_PACIFICUS;
-					break;
-				case 2:
-					regionMapSectionId = MAPSEC_CASTRUM;
-					break;
-				case 3:
-					regionMapSectionId = MAPSEC_SINUS_CLARUS;
-					break;
-				case 4:
-					regionMapSectionId = MAPSEC_MARE_INTERNUM;
-					break;
-				default:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-			}
-		}
-        //MareS5
-		if (mapGroup == MAP_GROUP(MAP_MARE_S5) && mapNum == MAP_NUM(MAP_MARE_S5))
-		{
-			n = GetDynamicMapSec_MareS5(FALSE);
-			switch (n) {
-				case 1:
-					regionMapSectionId = MAPSEC_MARE_TROPICUM;
-					break;
-				case 2:
-					regionMapSectionId = MAPSEC_ACTA_ECHONA;
-					break;
-				case 3:
-					regionMapSectionId = MAPSEC_ISLA_PINEA;
-					break;
-				default:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-			}
-		} 
-		//Route4CS
-		if (mapGroup == MAP_GROUP(MAP_ROUTE4CS) && mapNum == MAP_NUM(MAP_ROUTE4CS))
-		{
-			n = GetDynamicMapSec_Route4CS(FALSE);
-			switch (n) {
-				case 0:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-					break;
-				case 1:
-					regionMapSectionId = MAPSEC_VIA_LITORALIS;
-					break;
-				case 2:
-					regionMapSectionId = MAPSEC_VIA_FIDELIUM;
-					break;
-				case 3:
-					regionMapSectionId = MAPSEC_SINUS_PACIFICUS;
-					break;
-				default:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-			}
-		}
-		//Route6CS
-		if (mapGroup == MAP_GROUP(MAP_ROUTE6CS) && mapNum == MAP_NUM(MAP_ROUTE6CS))
-		{
-			n = GetDynamicMapSec_Route6CS(FALSE);
-			switch (n) {
-				case 0:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-					break;
-				case 1:
-					regionMapSectionId = MAPSEC_VIA_LITORALIS;
-					break;
-				case 2:
-					regionMapSectionId = MAPSEC_VILLA_VIVARIA;
-					break;
-				case 3:
-					regionMapSectionId = MAPSEC_SINUS_PACIFICUS;
-					break;
-				default:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-			}
-		}
-		//Route7CS
-		if (mapGroup == MAP_GROUP(MAP_ROUTE7CS) && mapNum == MAP_NUM(MAP_ROUTE7CS))
-		{
-			n = GetDynamicMapSec_Route7CS(FALSE);
-			switch (n) {
-				//Via Litoralis
-				case 1:
-					regionMapSectionId = MAPSEC_VIA_LITORALIS;
-					break;
-				//Mare Internum
-				case 2:
-					regionMapSectionId = MAPSEC_MARE_INTERNUM;
-					break;
-				//Montes Vigiliae
-				case 3:
-					regionMapSectionId = MAPSEC_MONTES_VIGILIAE;
-					break;
-				//Villla Vallis
-				case 4:
-					regionMapSectionId = MAPSEC_VILLA_VALLIS;
-					break;
-				//Sabina Nova
-				case 5:
-					regionMapSectionId = MAPSEC_SABINA_NOVA;
-					break;
-				default:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-			}
-		}
-		//Route5CS
-		if (mapGroup == MAP_GROUP(MAP_ROUTE5CS) && mapNum == MAP_NUM(MAP_ROUTE5CS))
-		{
-			n = GetDynamicMapSec_Route5CS(FALSE);
-			switch (n) {
-				//Venator Mons
-				case 1:
-					regionMapSectionId = MAPSEC_VENATOR_MONS;
-					break;
-				//Via Litoralis
-				case 2:
-					regionMapSectionId = MAPSEC_VIA_LITORALIS;
-					break;
-				//Villa Venatorum
-				case 3:
-					regionMapSectionId = MAPSEC_VILLA_VENATORUM;
-					break;
-				default:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-			}
-		}
-		//Sanjo - Sabina Nova or Via Magna
-		if (mapGroup == MAP_GROUP(MAP_SANJO) && mapNum == MAP_NUM(MAP_SANJO)) 
-		{
-			//Sabina Nova or Via Magna
-			if (IsSanjoSabinaNova(FALSE))
-				regionMapSectionId = MAPSEC_SABINA_NOVA;
-			else 
-				regionMapSectionId = MAPSEC_VIA_MAGNA;
-		}
-		//DoakTown - Robustica or Via Magna
-		if (mapGroup == MAP_GROUP(MAP_DOAK_TOWN) && mapNum == MAP_NUM(MAP_DOAK_TOWN)) 
-		{
-			//Robustica or Via Magna
-			if (IsDoakTownRobustica(FALSE))
-				regionMapSectionId = MAPSEC_ROBUSTICA;
-			else 
-				regionMapSectionId = MAPSEC_VIA_MAGNA;
-		}
-		//SRoute19 - Mare Internum or Montes Vigiliae
-		if (mapGroup == MAP_GROUP(MAP_SROUTE19) && mapNum == MAP_NUM(MAP_SROUTE19)) 
-		{
-			//Mare Internum or Montes Vigiliae
-			if (IsSRoute19MareInternum(FALSE))
-				regionMapSectionId = MAPSEC_MARE_INTERNUM;
-			else 
-				regionMapSectionId = MAPSEC_MONTES_VIGILIAE;
-		}
-		//Route9CS - Via Saxosa or Montes Vigiliae
-		if (mapGroup == MAP_GROUP(MAP_ROUTE9CS) && mapNum == MAP_NUM(MAP_ROUTE9CS)) 
-		{
-			if (IsRoute9CSViaSaxosa(FALSE))
-				regionMapSectionId = MAPSEC_VIA_SAXOSA;
-			else 
-				regionMapSectionId = MAPSEC_MONTES_VIGILIAE;
-		}
-		//Route16CS - Venator Mons or Cacnorum 
-		if (mapGroup == MAP_GROUP(MAP_ROUTE16CS) && mapNum == MAP_NUM(MAP_ROUTE16CS)) 
-		{
-			if (IsRoute16CSVenatorMons(FALSE))
-				regionMapSectionId = MAPSEC_VENATOR_MONS;
-			else 
-				regionMapSectionId = MAPSEC_D_COLUMNARIS;
-		}
-		//Tucson
-		if (mapGroup == MAP_GROUP(MAP_TUCSON) && mapNum == MAP_NUM(MAP_TUCSON))
-		{
-			n = GetDynamicMapSec_Tucson(FALSE);
-			switch (n) {
-				//Via Magan
-				case 1:
-					regionMapSectionId = MAPSEC_VIA_MAGNA;
-					break;
-				//Oasis
-				case 2:
-					regionMapSectionId = MAPSEC_OASIS;
-					break;
-				//Deseret
-				case 3:
-					regionMapSectionId = MAPSEC_DESERET;
-					break;
-				default:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-			}
-		}
-        //Pyramids - D Cactorum or Vallis Pyramidis
-        if (mapGroup == MAP_GROUP(MAP_PYRAMIDS) && mapNum == MAP_NUM(MAP_PYRAMIDS)) 
-		{
-			if (IsPyramidsDCactorum(FALSE))
-				regionMapSectionId = MAPSEC_D_CACTORUM;
-			else 
-				regionMapSectionId = MAPSEC_VALLIS_PYRAMIDIS;
-		}
-        //Vegas - Peccatum or Via Magna
-        if (mapGroup == MAP_GROUP(MAP_VEGAS) && mapNum == MAP_NUM(MAP_VEGAS)) 
-		{
-			n = GetDynamicMapSec_Vegas(FALSE);
-			switch (n) {
-				case 1:
-					regionMapSectionId = MAPSEC_PECCATUM;
-					break;
-				case 2:
-					regionMapSectionId = MAPSEC_VIA_MAGNA;
-					break;
-				case 3:
-					regionMapSectionId = MAPSEC_D_COLUMNARIS;
-					break;
-				default:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-			}
-		}
-        //Elicius Beach - Via Saxosa, Tranquilitas, Montes Vigilliae, Acta Tranquilla, Mare Tranquilum
-        if (mapGroup == MAP_GROUP(MAP_ELICIUS_BEACH) && mapNum == MAP_NUM(MAP_ELICIUS_BEACH)) 
-		{
-			n = GetDynamicMapSec_EliciusBeach(FALSE);
-			switch (n) {
-				case 1:
-					regionMapSectionId = MAPSEC_VIA_SAXOSA;
-					break;
-				case 2:
-					regionMapSectionId = MAPSEC_TRANQUILLITAS;
-					break;
-				case 3:
-					regionMapSectionId = MAPSEC_MONTES_VIGILIAE;
-					break;
-				case 4:
-					regionMapSectionId = MAPSEC_ACTA_TRANQUILLA;
-					break;
-				case 5:
-					regionMapSectionId = MAPSEC_MARE_TRANQUILLUM;
-					break;
-				default:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-			}
-		}
-        //Route10CS - Tranquilitas, Acta Tranquilla, Mare Tranquilum
-        if (mapGroup == MAP_GROUP(MAP_ROUTE10CS) && mapNum == MAP_NUM(MAP_ROUTE10CS)) 
-		{
-			n = GetDynamicMapSec_Route10CS(FALSE);
-			switch (n) {
-				case 1:
-					regionMapSectionId = MAPSEC_TRANQUILLITAS;
-					break;
-				case 2:
-					regionMapSectionId = MAPSEC_ACTA_TRANQUILLA;
-					break;
-				case 3:
-					regionMapSectionId = MAPSEC_MARE_TRANQUILLUM;
-					break;
-				default:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-			}
-		}
-		//Route11CS - Portus Urbis, Acta Tranquilla, Mare Tranquilum
-        if (mapGroup == MAP_GROUP(MAP_ROUTE11CS) && mapNum == MAP_NUM(MAP_ROUTE11CS)) 
-		{
-			n = GetDynamicMapSec_Route11CS(FALSE);
-			switch (n) {
-				case 1:
-					regionMapSectionId = MAPSEC_PORTUS_URBIS;
-					break;
-				case 2:
-					regionMapSectionId = MAPSEC_ACTA_TRANQUILLA;
-					break;
-				case 3:
-					regionMapSectionId = MAPSEC_MARE_TRANQUILLUM;
-					break;
-				default:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-			}
-		}
-		//PenninsulaE - Castrum or Mare Tranquillum 
-		if (mapGroup == MAP_GROUP(MAP_PENNINSULA_E) && mapNum == MAP_NUM(MAP_PENNINSULA_E))
-		{
-            if (IsPenninsulaECastrum(FALSE))
-				regionMapSectionId = MAPSEC_CASTRUM;
-			else 
-				regionMapSectionId = MAPSEC_MARE_TRANQUILLUM;
-		}
-		//Hippodrome 
-        if (mapGroup == MAP_GROUP(MAP_HIPPODROME) && mapNum == MAP_NUM(MAP_HIPPODROME)) 
-		{
-			//1: Villae Rusticae
-			//2: Circus
-			//3: Ilium
-			//4: Urbia
-			n = GetDynamicMapSec_Hippodrome(FALSE);
-			switch (n) {
-				case 1:
-					regionMapSectionId = MAPSEC_VILLAE_RUSTICAE;
-					break;
-				case 2:
-					regionMapSectionId = MAPSEC_CIRCUS;
-					break;
-				case 3:
-					regionMapSectionId = MAPSEC_ILIUM;
-					break;
-				case 4:
-					regionMapSectionId = MAPSEC_URBIA;
-					break;
-				default:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-			}
-		}
-		//BikeMapE - Via Magna or Villae Rusticae 
-		if (mapGroup == MAP_GROUP(MAP_BIKE_MAP_E) && mapNum == MAP_NUM(MAP_BIKE_MAP_E))
-		{
-            if (IsBikeMapEViaMagna(FALSE))
-				regionMapSectionId = MAPSEC_VIA_MAGNA;
-			else 
-				regionMapSectionId = MAPSEC_VILLAE_RUSTICAE;
-		}
-		//BikeMapW - Via Magna or Villae Rusticae 
-		if (mapGroup == MAP_GROUP(MAP_BIKE_MAP_W) && mapNum == MAP_NUM(MAP_BIKE_MAP_W))
-		{
-            if (IsBikeMapWViaMagna(FALSE))
-				regionMapSectionId = MAPSEC_VIA_MAGNA;
-			else 
-				regionMapSectionId = MAPSEC_VILLAE_RUSTICAE;
-		}
-		//BikeRouteFarm - Via Magna or Villae Rusticae 
-		if (mapGroup == MAP_GROUP(MAP_BIKE_ROUTE_FARM) && mapNum == MAP_NUM(MAP_BIKE_ROUTE_FARM))
-		{
-            if (IsBikeRouteFarmViaMagna(FALSE))
-				regionMapSectionId = MAPSEC_VIA_MAGNA;
-			else 
-				regionMapSectionId = MAPSEC_VILLAE_RUSTICAE;
-		}
-		//SanjoRockFiller - Sabina Nova or Villae Rusticae 
-		if (mapGroup == MAP_GROUP(MAP_SANJO_ROCK_FILLER) && mapNum == MAP_NUM(MAP_SANJO_ROCK_FILLER))
-		{
-            if (IsSanjoRockFillerSabinaNova(FALSE))
-				regionMapSectionId = MAPSEC_SABINA_NOVA;
-			else 
-				regionMapSectionId = MAPSEC_VILLAE_RUSTICAE;
-		}
-		//GatoCityParkN - Thermae or Hortus Publicus 
-		if (mapGroup == MAP_GROUP(MAP_GATO_CITY_PARK_N) && mapNum == MAP_NUM(MAP_GATO_CITY_PARK_N))
-		{
-            if (IsGatoCityParkNThermae(FALSE))
-				regionMapSectionId = MAPSEC_THERMAE;
-			else 
-				regionMapSectionId = MAPSEC_HORTUS_PUBLICUS;
-		}
-        //MareS4 
-        if (mapGroup == MAP_GROUP(MAP_MARE_S4) && mapNum == MAP_NUM(MAP_MARE_S4)) 
-		{
-			//1: Mare Tropicum
-			//2: Mare Tranquillum
-			//3: Mare Subtropicum
-			//4: Isla Herba Bona
-            //5: Isla Hesperia
-            //6: Scylla Charybdis
-			n = GetDynamicMapSec_MareS4(FALSE);
-			switch (n) {
-				case 1:
-					regionMapSectionId = MAPSEC_MARE_TROPICUM;
-					break;
-				case 2:
-					regionMapSectionId = MAPSEC_MARE_TRANQUILLUM;
-					break;
-				case 3:
-					regionMapSectionId = MAPSEC_MARE_SUBTROPICUM;
-					break;
-				case 4:
-					regionMapSectionId = MAPSEC_ISLA_HERBA_BONA;
-					break;
-				case 5:
-					regionMapSectionId = MAPSEC_ISLA_HESPERIA;
-					break;
-				case 6:
-					regionMapSectionId = MAPSEC_SCYLLA_CHARYBDIS;
-					break;
-				default:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-			}
-		}
-		//MareS3 
-        if (mapGroup == MAP_GROUP(MAP_MARE_S3) && mapNum == MAP_NUM(MAP_MARE_S3)) 
-		{
-			//1: Mare Tranquillum
-			//2: Mare Subtropicum
-			//3: Isla Herba Bona
-			n = GetDynamicMapSec_MareS3(FALSE);
-			switch (n) {
-				case 1:
-					regionMapSectionId = MAPSEC_MARE_TRANQUILLUM;
-					break;
-				case 2:
-					regionMapSectionId = MAPSEC_MARE_SUBTROPICUM;
-					break;
-				case 3:
-					regionMapSectionId = MAPSEC_ISLA_HERBA_BONA;
-					break;
-				default:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-			}
-		}
-		//MareS2 
-        if (mapGroup == MAP_GROUP(MAP_MARE_S2) && mapNum == MAP_NUM(MAP_MARE_S2)) 
-		{
-			//1: Mare Tranquillum
-			//2: Mare Mortuorum
-			//3: Mare Subtropicum
-			//4: Isla Herba Bona
-			//5: Mortia
-			n = GetDynamicMapSec_MareS2(FALSE);
-			switch (n) {
-				case 1:
-					regionMapSectionId = MAPSEC_MARE_TRANQUILLUM;
-					break;
-				case 2:
-					regionMapSectionId = MAPSEC_MARE_MORTUORUM;
-					break;
-				case 3:
-					regionMapSectionId = MAPSEC_MARE_SUBTROPICUM;
-					break;
-				case 4:
-					regionMapSectionId = MAPSEC_ISLA_HERBA_BONA;
-					break;
-				case 5:
-					regionMapSectionId = MAPSEC_MORTIA;
-					break;
-				default:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-			}
-		}
-		//MareS1 
-        if (mapGroup == MAP_GROUP(MAP_MARE_S1) && mapNum == MAP_NUM(MAP_MARE_S1)) 
-		{
-            //1: Mortia
-			//2: Mare Mortuorum
-			n = GetDynamicMapSec_MareS1(FALSE);
-			switch (n) {
-				case 1:
-					regionMapSectionId = MAPSEC_MORTIA;
-					break;
-				case 2:
-					regionMapSectionId = MAPSEC_MARE_MORTUORUM;
-					break;
-				default:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-			}
-        }
-		//BigIslandN 
-        if (mapGroup == MAP_GROUP(MAP_BIG_ISLAND_N) && mapNum == MAP_NUM(MAP_BIG_ISLAND_N)) 
-		{
-			//1: Mare Mortuorum
-            //2: Mare Oriens
-            //3: Mare Subtropicum
-            //4: Isla Ignifera
-			n = GetDynamicMapSec_BigIslandN(FALSE);
-			switch (n) {
-				case 1:
-					regionMapSectionId = MAPSEC_MARE_MORTUORUM;
-					break;
-				case 2:
-					regionMapSectionId = MAPSEC_MARE_ORIENS;
-					break;
-				case 3:
-					regionMapSectionId = MAPSEC_MARE_SUBTROPICUM;
-					break;
-				case 4:
-					regionMapSectionId = MAPSEC_ISLA_IGNIFERA;
-					break;
-				default:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-			}
-        }
-		//BigIslandS 
-        if (mapGroup == MAP_GROUP(MAP_BIG_ISLAND_S) && mapNum == MAP_NUM(MAP_BIG_ISLAND_S)) 
-		{
-			//1: Ignis Mons
-            //2: Isla Ignifera
-            //3: Mare Subtropicum
-            //4: Mare Oriens
-			n = GetDynamicMapSec_BigIslandS(FALSE);
-			switch (n) {
-				case 1:
-					regionMapSectionId = MAPSEC_IGNIS_MONS;
-					break;
-				case 2:
-					regionMapSectionId = MAPSEC_ISLA_IGNIFERA;
-					break;
-				case 3:
-					regionMapSectionId = MAPSEC_MARE_SUBTROPICUM;
-					break;
-				case 4:
-					regionMapSectionId = MAPSEC_MARE_ORIENS;
-					break;
-				default:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-			}
-        }
-		//OceanPerimeterBigIslandS 
-        if (mapGroup == MAP_GROUP(MAP_OCEAN_PERIMETER_BIG_ISALND_S) && mapNum == MAP_NUM(MAP_OCEAN_PERIMETER_BIG_ISALND_S)) 
-		{
-			//1: Isla Ignifera
-            //2: Mare Subtropicum 
-            //3: Mare Oriens 
-			n = GetDynamicMapSec_OceanPerimeterBigIslandS(FALSE);
-			switch (n) {
-				case 1:
-					regionMapSectionId = MAPSEC_ISLA_IGNIFERA;
-					break;
-				case 2:
-					regionMapSectionId = MAPSEC_MARE_SUBTROPICUM;
-					break;
-				case 3:
-					regionMapSectionId = MAPSEC_MARE_ORIENS;
-					break;
-				default:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-			}
-        }
-		//BigIslandFillerW 
-        if (mapGroup == MAP_GROUP(MAP_BIG_ISLAND_FILLER_W) && mapNum == MAP_NUM(MAP_BIG_ISLAND_FILLER_W)) 
-		{
-			//1: Isla Ignifera
-            //2: Mare Subtropicum 
-			n = GetDynamicMapSec_BigIslandFillerW(FALSE);
-			switch (n) {
-				case 1:
-					regionMapSectionId = MAPSEC_ISLA_IGNIFERA;
-					break;
-				case 2:
-					regionMapSectionId = MAPSEC_MARE_SUBTROPICUM;
-					break;
-				default:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-			}
-        }
-		//MareS7
-        if (mapGroup == MAP_GROUP(MAP_MARE_S7) && mapNum == MAP_NUM(MAP_MARE_S7)) 
-		{
-			//1: Isla Ithaca
-			//2: Mare Subtropicum
-			//3: Isla Herba Bona
-			//4: Isla Arida
-			//5: Isla Ignifera
-			n = GetDynamicMapSec_MareS7(FALSE);
-			switch (n) {
-				case 1:
-					regionMapSectionId = MAPSEC_ISLA_ITHACA;
-					break;
-				case 2:
-					regionMapSectionId = MAPSEC_MARE_SUBTROPICUM;
-					break;
-				case 3:
-					regionMapSectionId = MAPSEC_ISLA_HERBA_BONA;
-					break;
-				case 4:
-					regionMapSectionId = MAPSEC_ISLA_ARIDA;
-					break;
-				case 5:
-					regionMapSectionId = MAPSEC_ISLA_IGNIFERA;
-					break;
-				default:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-			}
-        }
-		//MareS8
-        if (mapGroup == MAP_GROUP(MAP_MARE_S8) && mapNum == MAP_NUM(MAP_MARE_S8)) 
-		{
-			//1: Isla Ithaca
-			//2: Mare Subtropicum
-			//3: Mare Tropicum
-			//4: Isla Hesperia
-			//5: Isla Tropica
-			//6: Isla Elenna
-			n = GetDynamicMapSec_MareS8(FALSE);
-			switch (n) {
-				case 1:
-					regionMapSectionId = MAPSEC_ISLA_ITHACA;
-					break;
-				case 2:
-					regionMapSectionId = MAPSEC_MARE_SUBTROPICUM;
-					break;
-				case 3:
-					regionMapSectionId = MAPSEC_MARE_TROPICUM;
-					break;
-				case 4:
-					regionMapSectionId = MAPSEC_ISLA_HESPERIA;
-					break;
-				case 5:
-					regionMapSectionId = MAPSEC_ISLA_TROPICA;
-					break;
-				case 6:
-					regionMapSectionId = MAPSEC_ISLA_ELENNA;
-					break;
-				default:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-			}
-        }
-		//MareS9
-        if (mapGroup == MAP_GROUP(MAP_MARE_S9) && mapNum == MAP_NUM(MAP_MARE_S9)) 
-		{
-			//1: Isla Tropica 
-			//2: Mare Subtropicum
-			//3: Mare Tropicum
-			//4: Isla Hesperia
-			//5: Tropicana
-			n = GetDynamicMapSec_MareS9(FALSE);
-			switch (n) {
-				case 1:
-					regionMapSectionId = MAPSEC_ISLA_TROPICA;
-					break;
-				case 2:
-					regionMapSectionId = MAPSEC_MARE_SUBTROPICUM;
-					break;
-				case 3:
-					regionMapSectionId = MAPSEC_MARE_TROPICUM;
-					break;
-				case 4:
-					regionMapSectionId = MAPSEC_ISLA_HESPERIA;
-					break;
-				case 5:
-					regionMapSectionId = MAPSEC_TROPICANA;
-					break;
-				default:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-			}
-        }
-		//MareS10
-        if (mapGroup == MAP_GROUP(MAP_MARE_S10) && mapNum == MAP_NUM(MAP_MARE_S10)) 
-		{
-			//1 Isla Tropica
-			//2 Mare Occidens
-			//3 Mare Tropicum
-			//4 Isla Solata
-			//5 Mare Subtropicum
-			n = GetDynamicMapSec_MareS10(FALSE);
-			switch (n) {
-				case 1:
-					regionMapSectionId = MAPSEC_ISLA_TROPICA;
-					break;
-				case 2:
-					regionMapSectionId = MAPSEC_MARE_OCCIDENS;
-					break;
-				case 3:
-					regionMapSectionId = MAPSEC_MARE_TROPICUM;
-					break;
-				case 4:
-					regionMapSectionId = MAPSEC_ISLA_SOLATA;
-					break;
-				case 5:
-					regionMapSectionId = MAPSEC_MARE_SUBTROPICUM;
-					break;
-				default:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-			}
-        }
-		//OceanPerimeter2
-        if (mapGroup == MAP_GROUP(MAP_OCEAN_PERIMETER2) && mapNum == MAP_NUM(MAP_OCEAN_PERIMETER2)) 
-		{
-			//1 Mare Subtropicum
-			//2 Mare Occidens
-			n = GetDynamicMapSec_OceanPerimeter2(FALSE);
-			switch (n) {
-				case 1:
-					regionMapSectionId = MAPSEC_MARE_SUBTROPICUM;
-					break;
-				case 2:
-					regionMapSectionId = MAPSEC_MARE_OCCIDENS;
-					break;
-				default:
-					regionMapSectionId = MAPSEC_DYNAMIC;
-			}
-        }
-
-        //Other Maps Go Here
-		DebugPrintf("\nBottom of Dynamic BG Theme\nregionMapSectionId: %d", regionMapSectionId);
+	if (regionMapSectionId == MAPSEC_DYNAMIC) {
+		regionMapSectionId = DynamicMap_GetMapSecId();
 	}
 
     if (OW_POPUP_GENERATION == GEN_5)
         secondaryPopUpWindowId = GetSecondaryPopUpWindowId();
 
-    //if (regionMapSectionId >= KANTO_MAPSEC_START)
-    //{
-    //    if (regionMapSectionId > KANTO_MAPSEC_END)
-    //        regionMapSectionId -= KANTO_MAPSEC_COUNT;
-    //    else
-    //        regionMapSectionId = 0; // Discard kanto region sections;
-    //}
+    if (regionMapSectionId >= KANTO_MAPSEC_START)
+    {
+        if (regionMapSectionId > KANTO_MAPSEC_END)
+            regionMapSectionId -= KANTO_MAPSEC_COUNT;
+        else
+            regionMapSectionId = 0; // Discard kanto region sections;
+    }
 
     if (OW_POPUP_GENERATION == GEN_5)
     {
@@ -1772,3 +869,965 @@ static void LoadMapNamePopUpWindowBg(void)
         BlitBitmapToWindow(popupWindowId, sMapPopUp_Table[popUpThemeId], 0, 0, 80, 24);
     }
 }
+
+// OLD VERSION PRESERVED FOR IDK CS 261222
+//static void LoadMapNamePopUpWindowBg(void)
+//{
+//
+//	s32 mapGroup, mapNum;
+//	u32 n;
+//    u8 popUpThemeId;
+//    u8 popupWindowId = GetMapNamePopUpWindowId();
+//    mapsec_u16_t regionMapSectionId = gMapHeader.regionMapSectionId;
+//    u8 secondaryPopUpWindowId;
+//
+//	//Handle Dyanmic Map Popup Themes
+//	if (regionMapSectionId == MAPSEC_DYNAMIC)
+//	{
+//		mapGroup = gSaveBlock1Ptr->location.mapGroup;
+//		mapNum   = gSaveBlock1Ptr->location.mapNum;
+//		//Route3CS - Canelos Cove(Marble), River Delta (Wood)
+//		if (mapGroup == MAP_GROUP(MAP_ROUTE3CS) && mapNum == MAP_NUM(MAP_ROUTE3CS))
+//		{
+//			if (IsRoute3CSRiverDelta(FALSE))
+//				regionMapSectionId = MAPSEC_DELTA_DRACI;
+//			else
+//				regionMapSectionId = MAPSEC_SINUS_CAMELUS;
+//		} 
+//		//MareWWW - Mare Occidens or River Delta
+//		if (mapGroup == MAP_GROUP(MAP_MARE_WWW) && mapNum == MAP_NUM(MAP_MARE_WWW))
+//		{
+//			n = GetDynamicMapSec_MareWWW(FALSE);
+//			if (n == 2) 
+//				regionMapSectionId = MAPSEC_DELTA_DRACI;
+//			else if (n == 1)
+//				regionMapSectionId = MAPSEC_MARE_OCCIDENS;
+//			else if (n == 3)
+//				regionMapSectionId = MAPSEC_ACTA_ECHONA;
+//			else
+//				regionMapSectionId = MAPSEC_DYNAMIC;
+//		}
+//		//Route 17
+//		if (mapGroup == MAP_GROUP(MAP_ROUTE17CS) && mapNum == MAP_NUM(MAP_ROUTE17CS))
+//		{
+//			n = GetDynamicMapSec_Route17CS(FALSE);
+//			switch (n)
+//			{
+//				case 0:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//					break;
+//				case 1:
+//					regionMapSectionId = MAPSEC_LACUS_DRACUS;
+//					break;
+//				case 2:
+//					regionMapSectionId = MAPSEC_LITUS_LACUS;
+//					break;
+//				case 3:
+//					regionMapSectionId = MAPSEC_DRACUS_SUPERIOR;
+//					break;
+//				case 4:
+//					regionMapSectionId = MAPSEC_DRACUS_INFERIOR;
+//					break;
+//				case 5:
+//					regionMapSectionId = MAPSEC_UPPER_EAST_DRAKE;
+//					break;
+//				case 6:
+//					regionMapSectionId = MAPSEC_LOWER_EAST_DRAKE;
+//					break;
+//				case 7:
+//					regionMapSectionId = MAPSEC_UPPER_WEST_DRAKE;
+//					break;
+//				case 8:
+//					regionMapSectionId = MAPSEC_LOWER_WEST_DRAKE;
+//					break;
+//				default:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//			}
+//		}
+//		//Lake Ira
+//		if (mapGroup == MAP_GROUP(MAP_LAKE_IRA) && mapNum == MAP_NUM(MAP_LAKE_IRA))
+//		{
+//			n = GetDynamicMapSec_LakeIra(FALSE);
+//			switch (n)
+//			{
+//				case 0:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//					break;
+//				case 1:
+//					regionMapSectionId = MAPSEC_LACUS_DRACUS;
+//					break;
+//				case 2:
+//					regionMapSectionId = MAPSEC_LITUS_LACUS;
+//					break;
+//				case 3:
+//					regionMapSectionId = MAPSEC_SALIX;
+//					break;
+//				default:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//			}
+//		}
+//		//LakeIraSouth
+//		if (mapGroup == MAP_GROUP(MAP_LAKE_IRA_SOUTH) && mapNum == MAP_NUM(MAP_LAKE_IRA_SOUTH)) 	
+//		{
+//			if (IsLakeIraSouthUpperDracoWest(FALSE))
+//					regionMapSectionId = MAPSEC_UPPER_WEST_DRAKE;
+//			else  // Default part of map => Cove
+//					regionMapSectionId = MAPSEC_LOWER_WEST_DRAKE;
+//		}
+//		//SilvanWoodsN
+//		if (mapGroup == MAP_GROUP(MAP_SILVAN_WOODS_N) && mapNum == MAP_NUM(MAP_SILVAN_WOODS_N)) 	
+//		{		
+//			if (IsSilvanWoodsNUpperDracoEast(FALSE))
+//					regionMapSectionId = MAPSEC_UPPER_EAST_DRAKE;
+//			else  // Default part of map => Cove
+//					regionMapSectionId = MAPSEC_LOWER_EAST_DRAKE;
+//		}
+//		//Silvan Woods
+//		if (mapGroup == MAP_GROUP(MAP_SILVAN_WOODS) && mapNum == MAP_NUM(MAP_SILVAN_WOODS))
+//		{
+//			n = GetDynamicMapSec_SilvanWoods(FALSE);
+//			DebugPrintf ("Dynamic BG Theme, Silvan Woods\nn: %d", n);
+//			switch (n) {
+//				case 0:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//					break;
+//				case 1:
+//					regionMapSectionId = MAPSEC_SILVA;
+//					break;
+//				case 2:
+//					regionMapSectionId = MAPSEC_DRACUS_INFERIOR;
+//					break;
+//				case 3:
+//					regionMapSectionId = MAPSEC_SILVA_PROFUNDA;
+//					break;
+//				default:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//			}
+//		}
+//		//MareS6
+//		if (mapGroup == MAP_GROUP(MAP_MARE_S6) && mapNum == MAP_NUM(MAP_MARE_S6))
+//		{
+//			n = GetDynamicMapSec_MareS6(FALSE);
+//			switch (n) {
+//				case 0:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//					break;
+//				case 1:
+//					regionMapSectionId = MAPSEC_ISLA_PINEA;
+//					break;
+//				case 2:
+//					regionMapSectionId = MAPSEC_MARE_OCCIDENS;
+//					break;
+//				case 3:
+//					regionMapSectionId = MAPSEC_MARE_TROPICUM;
+//					break;
+//                case 4:
+//                    regionMapSectionId = MAPSEC_ACTA_ECHONA;
+//					break;
+//				default:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//			}
+//		}
+//		//MareWW 
+//		if (mapGroup == MAP_GROUP(MAP_MARE_WW) && mapNum == MAP_NUM(MAP_MARE_WW))
+//		{
+//			n = GetDynamicMapSec_MareWW(FALSE);
+//			switch (n) {
+//				case 0:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//					break;
+//				case 1:
+//					regionMapSectionId = MAPSEC_DELTA_DRACI;
+//					break;
+//				case 2:
+//					regionMapSectionId = MAPSEC_MARE_TROPICUM;
+//					break;
+//				case 3:
+//					regionMapSectionId = MAPSEC_ACTA_ECHONA;
+//					break;
+//				default:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//			}
+//		}
+//		//CityClara 
+//		if (mapGroup == MAP_GROUP(MAP_CITY_CLARA) && mapNum == MAP_NUM(MAP_CITY_CLARA))
+//		{
+//			n = GetDynamicMapSec_CityClara(FALSE);
+//			switch (n) {
+//				case 0:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//					break;
+//				case 1:
+//					regionMapSectionId = MAPSEC_ACTA_ECHONA;
+//					break;
+//				case 2:
+//					regionMapSectionId = MAPSEC_SILVA;
+//					break;
+//				case 3:
+//					regionMapSectionId = MAPSEC_VIA_FIDELIUM;
+//					break;
+//				case 4:
+//					regionMapSectionId = MAPSEC_SINUS_CLARUS;
+//					break;
+//				case 5:
+//					regionMapSectionId = MAPSEC_CASTALIA;
+//					break;
+//				default:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//			}
+//		}
+//		//MareW
+//		if (mapGroup == MAP_GROUP(MAP_MARE_W) && mapNum == MAP_NUM(MAP_MARE_W))
+//		{
+//			n = GetDynamicMapSec_MareW(FALSE);
+//			switch (n) {
+//				case 0:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//					break;
+//				case 1:
+//					regionMapSectionId = MAPSEC_ACTA_ECHONA;
+//					break;
+//				case 2:
+//					regionMapSectionId = MAPSEC_MARE_INTERNUM;
+//					break;
+//				case 3:
+//					regionMapSectionId = MAPSEC_MARE_TRANQUILLUM;
+//					break;
+//				case 4:
+//					regionMapSectionId = MAPSEC_MARE_TROPICUM;
+//					break;
+//				default:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//			}
+//		}
+//		//SRoute18
+//		if (mapGroup == MAP_GROUP(MAP_SROUTE18) && mapNum == MAP_NUM(MAP_SROUTE18))
+//		{
+//			n = GetDynamicMapSec_SRoute18(FALSE);
+//			switch (n) {
+//				case 0:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//					break;
+//				case 1:
+//					regionMapSectionId = MAPSEC_SINUS_PACIFICUS;
+//					break;
+//				case 2:
+//					regionMapSectionId = MAPSEC_CASTRUM;
+//					break;
+//				case 3:
+//					regionMapSectionId = MAPSEC_SINUS_CLARUS;
+//					break;
+//				case 4:
+//					regionMapSectionId = MAPSEC_MARE_INTERNUM;
+//					break;
+//				default:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//			}
+//		}
+//        //MareS5
+//		if (mapGroup == MAP_GROUP(MAP_MARE_S5) && mapNum == MAP_NUM(MAP_MARE_S5))
+//		{
+//			n = GetDynamicMapSec_MareS5(FALSE);
+//			switch (n) {
+//				case 1:
+//					regionMapSectionId = MAPSEC_MARE_TROPICUM;
+//					break;
+//				case 2:
+//					regionMapSectionId = MAPSEC_ACTA_ECHONA;
+//					break;
+//				case 3:
+//					regionMapSectionId = MAPSEC_ISLA_PINEA;
+//					break;
+//				default:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//			}
+//		} 
+//		//Route4CS
+//		if (mapGroup == MAP_GROUP(MAP_ROUTE4CS) && mapNum == MAP_NUM(MAP_ROUTE4CS))
+//		{
+//			n = GetDynamicMapSec_Route4CS(FALSE);
+//			switch (n) {
+//				case 0:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//					break;
+//				case 1:
+//					regionMapSectionId = MAPSEC_VIA_LITORALIS;
+//					break;
+//				case 2:
+//					regionMapSectionId = MAPSEC_VIA_FIDELIUM;
+//					break;
+//				case 3:
+//					regionMapSectionId = MAPSEC_SINUS_PACIFICUS;
+//					break;
+//				default:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//			}
+//		}
+//		//Route6CS
+//		if (mapGroup == MAP_GROUP(MAP_ROUTE6CS) && mapNum == MAP_NUM(MAP_ROUTE6CS))
+//		{
+//			n = GetDynamicMapSec_Route6CS(FALSE);
+//			switch (n) {
+//				case 0:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//					break;
+//				case 1:
+//					regionMapSectionId = MAPSEC_VIA_LITORALIS;
+//					break;
+//				case 2:
+//					regionMapSectionId = MAPSEC_VILLA_VIVARIA;
+//					break;
+//				case 3:
+//					regionMapSectionId = MAPSEC_SINUS_PACIFICUS;
+//					break;
+//				default:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//			}
+//		}
+//		//Route7CS
+//		if (mapGroup == MAP_GROUP(MAP_ROUTE7CS) && mapNum == MAP_NUM(MAP_ROUTE7CS))
+//		{
+//			n = GetDynamicMapSec_Route7CS(FALSE);
+//			switch (n) {
+//				//Via Litoralis
+//				case 1:
+//					regionMapSectionId = MAPSEC_VIA_LITORALIS;
+//					break;
+//				//Mare Internum
+//				case 2:
+//					regionMapSectionId = MAPSEC_MARE_INTERNUM;
+//					break;
+//				//Montes Vigiliae
+//				case 3:
+//					regionMapSectionId = MAPSEC_MONTES_VIGILIAE;
+//					break;
+//				//Villla Vallis
+//				case 4:
+//					regionMapSectionId = MAPSEC_VILLA_VALLIS;
+//					break;
+//				//Sabina Nova
+//				case 5:
+//					regionMapSectionId = MAPSEC_SABINA_NOVA;
+//					break;
+//				default:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//			}
+//		}
+//		//Route5CS
+//		if (mapGroup == MAP_GROUP(MAP_ROUTE5CS) && mapNum == MAP_NUM(MAP_ROUTE5CS))
+//		{
+//			n = GetDynamicMapSec_Route5CS(FALSE);
+//			switch (n) {
+//				//Venator Mons
+//				case 1:
+//					regionMapSectionId = MAPSEC_VENATOR_MONS;
+//					break;
+//				//Via Litoralis
+//				case 2:
+//					regionMapSectionId = MAPSEC_VIA_LITORALIS;
+//					break;
+//				//Villa Venatorum
+//				case 3:
+//					regionMapSectionId = MAPSEC_VILLA_VENATORUM;
+//					break;
+//				default:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//			}
+//		}
+//		//Sanjo - Sabina Nova or Via Magna
+//		if (mapGroup == MAP_GROUP(MAP_SANJO) && mapNum == MAP_NUM(MAP_SANJO)) 
+//		{
+//			//Sabina Nova or Via Magna
+//			if (IsSanjoSabinaNova(FALSE))
+//				regionMapSectionId = MAPSEC_SABINA_NOVA;
+//			else 
+//				regionMapSectionId = MAPSEC_VIA_MAGNA;
+//		}
+//		//DoakTown - Robustica or Via Magna
+//		if (mapGroup == MAP_GROUP(MAP_DOAK_TOWN) && mapNum == MAP_NUM(MAP_DOAK_TOWN)) 
+//		{
+//			//Robustica or Via Magna
+//			if (IsDoakTownRobustica(FALSE))
+//				regionMapSectionId = MAPSEC_ROBUSTICA;
+//			else 
+//				regionMapSectionId = MAPSEC_VIA_MAGNA;
+//		}
+//		//SRoute19 - Mare Internum or Montes Vigiliae
+//		if (mapGroup == MAP_GROUP(MAP_SROUTE19) && mapNum == MAP_NUM(MAP_SROUTE19)) 
+//		{
+//			//Mare Internum or Montes Vigiliae
+//			if (IsSRoute19MareInternum(FALSE))
+//				regionMapSectionId = MAPSEC_MARE_INTERNUM;
+//			else 
+//				regionMapSectionId = MAPSEC_MONTES_VIGILIAE;
+//		}
+//		//Route9CS - Via Saxosa or Montes Vigiliae
+//		if (mapGroup == MAP_GROUP(MAP_ROUTE9CS) && mapNum == MAP_NUM(MAP_ROUTE9CS)) 
+//		{
+//			if (IsRoute9CSViaSaxosa(FALSE))
+//				regionMapSectionId = MAPSEC_VIA_SAXOSA;
+//			else 
+//				regionMapSectionId = MAPSEC_MONTES_VIGILIAE;
+//		}
+//		//Route16CS - Venator Mons or Cacnorum 
+//		if (mapGroup == MAP_GROUP(MAP_ROUTE16CS) && mapNum == MAP_NUM(MAP_ROUTE16CS)) 
+//		{
+//			if (IsRoute16CSVenatorMons(FALSE))
+//				regionMapSectionId = MAPSEC_VENATOR_MONS;
+//			else 
+//				regionMapSectionId = MAPSEC_D_COLUMNARIS;
+//		}
+//		//Tucson
+//		if (mapGroup == MAP_GROUP(MAP_TUCSON) && mapNum == MAP_NUM(MAP_TUCSON))
+//		{
+//			n = GetDynamicMapSec_Tucson(FALSE);
+//			switch (n) {
+//				//Via Magan
+//				case 1:
+//					regionMapSectionId = MAPSEC_VIA_MAGNA;
+//					break;
+//				//Oasis
+//				case 2:
+//					regionMapSectionId = MAPSEC_OASIS;
+//					break;
+//				//Deseret
+//				case 3:
+//					regionMapSectionId = MAPSEC_DESERET;
+//					break;
+//				default:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//			}
+//		}
+//        //Pyramids - D Cactorum or Vallis Pyramidis
+//        if (mapGroup == MAP_GROUP(MAP_PYRAMIDS) && mapNum == MAP_NUM(MAP_PYRAMIDS)) 
+//		{
+//			if (IsPyramidsDCactorum(FALSE))
+//				regionMapSectionId = MAPSEC_D_CACTORUM;
+//			else 
+//				regionMapSectionId = MAPSEC_VALLIS_PYRAMIDIS;
+//		}
+//        //Vegas - Peccatum or Via Magna
+//        if (mapGroup == MAP_GROUP(MAP_VEGAS) && mapNum == MAP_NUM(MAP_VEGAS)) 
+//		{
+//			n = GetDynamicMapSec_Vegas(FALSE);
+//			switch (n) {
+//				case 1:
+//					regionMapSectionId = MAPSEC_PECCATUM;
+//					break;
+//				case 2:
+//					regionMapSectionId = MAPSEC_VIA_MAGNA;
+//					break;
+//				case 3:
+//					regionMapSectionId = MAPSEC_D_COLUMNARIS;
+//					break;
+//				default:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//			}
+//		}
+//        //Elicius Beach - Via Saxosa, Tranquilitas, Montes Vigilliae, Acta Tranquilla, Mare Tranquilum
+//        if (mapGroup == MAP_GROUP(MAP_ELICIUS_BEACH) && mapNum == MAP_NUM(MAP_ELICIUS_BEACH)) 
+//		{
+//			n = GetDynamicMapSec_EliciusBeach(FALSE);
+//			switch (n) {
+//				case 1:
+//					regionMapSectionId = MAPSEC_VIA_SAXOSA;
+//					break;
+//				case 2:
+//					regionMapSectionId = MAPSEC_TRANQUILLITAS;
+//					break;
+//				case 3:
+//					regionMapSectionId = MAPSEC_MONTES_VIGILIAE;
+//					break;
+//				case 4:
+//					regionMapSectionId = MAPSEC_ACTA_TRANQUILLA;
+//					break;
+//				case 5:
+//					regionMapSectionId = MAPSEC_MARE_TRANQUILLUM;
+//					break;
+//				default:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//			}
+//		}
+//        //Route10CS - Tranquilitas, Acta Tranquilla, Mare Tranquilum
+//        if (mapGroup == MAP_GROUP(MAP_ROUTE10CS) && mapNum == MAP_NUM(MAP_ROUTE10CS)) 
+//		{
+//			n = GetDynamicMapSec_Route10CS(FALSE);
+//			switch (n) {
+//				case 1:
+//					regionMapSectionId = MAPSEC_TRANQUILLITAS;
+//					break;
+//				case 2:
+//					regionMapSectionId = MAPSEC_ACTA_TRANQUILLA;
+//					break;
+//				case 3:
+//					regionMapSectionId = MAPSEC_MARE_TRANQUILLUM;
+//					break;
+//				default:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//			}
+//		}
+//		//Route11CS - Portus Urbis, Acta Tranquilla, Mare Tranquilum
+//        if (mapGroup == MAP_GROUP(MAP_ROUTE11CS) && mapNum == MAP_NUM(MAP_ROUTE11CS)) 
+//		{
+//			n = GetDynamicMapSec_Route11CS(FALSE);
+//			switch (n) {
+//				case 1:
+//					regionMapSectionId = MAPSEC_PORTUS_URBIS;
+//					break;
+//				case 2:
+//					regionMapSectionId = MAPSEC_ACTA_TRANQUILLA;
+//					break;
+//				case 3:
+//					regionMapSectionId = MAPSEC_MARE_TRANQUILLUM;
+//					break;
+//				default:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//			}
+//		}
+//		//PenninsulaE - Castrum or Mare Tranquillum 
+//		if (mapGroup == MAP_GROUP(MAP_PENNINSULA_E) && mapNum == MAP_NUM(MAP_PENNINSULA_E))
+//		{
+//            if (IsPenninsulaECastrum(FALSE))
+//				regionMapSectionId = MAPSEC_CASTRUM;
+//			else 
+//				regionMapSectionId = MAPSEC_MARE_TRANQUILLUM;
+//		}
+//		//Hippodrome 
+//        if (mapGroup == MAP_GROUP(MAP_HIPPODROME) && mapNum == MAP_NUM(MAP_HIPPODROME)) 
+//		{
+//			//1: Villae Rusticae
+//			//2: Circus
+//			//3: Ilium
+//			//4: Urbia
+//			n = GetDynamicMapSec_Hippodrome(FALSE);
+//			switch (n) {
+//				case 1:
+//					regionMapSectionId = MAPSEC_VILLAE_RUSTICAE;
+//					break;
+//				case 2:
+//					regionMapSectionId = MAPSEC_CIRCUS;
+//					break;
+//				case 3:
+//					regionMapSectionId = MAPSEC_ILIUM;
+//					break;
+//				case 4:
+//					regionMapSectionId = MAPSEC_URBIA;
+//					break;
+//				default:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//			}
+//		}
+//		//BikeMapE - Via Magna or Villae Rusticae 
+//		if (mapGroup == MAP_GROUP(MAP_BIKE_MAP_E) && mapNum == MAP_NUM(MAP_BIKE_MAP_E))
+//		{
+//            if (IsBikeMapEViaMagna(FALSE))
+//				regionMapSectionId = MAPSEC_VIA_MAGNA;
+//			else 
+//				regionMapSectionId = MAPSEC_VILLAE_RUSTICAE;
+//		}
+//		//BikeMapW - Via Magna or Villae Rusticae 
+//		if (mapGroup == MAP_GROUP(MAP_BIKE_MAP_W) && mapNum == MAP_NUM(MAP_BIKE_MAP_W))
+//		{
+//            if (IsBikeMapWViaMagna(FALSE))
+//				regionMapSectionId = MAPSEC_VIA_MAGNA;
+//			else 
+//				regionMapSectionId = MAPSEC_VILLAE_RUSTICAE;
+//		}
+//		//BikeRouteFarm - Via Magna or Villae Rusticae 
+//		if (mapGroup == MAP_GROUP(MAP_BIKE_ROUTE_FARM) && mapNum == MAP_NUM(MAP_BIKE_ROUTE_FARM))
+//		{
+//            if (IsBikeRouteFarmViaMagna(FALSE))
+//				regionMapSectionId = MAPSEC_VIA_MAGNA;
+//			else 
+//				regionMapSectionId = MAPSEC_VILLAE_RUSTICAE;
+//		}
+//		//SanjoRockFiller - Sabina Nova or Villae Rusticae 
+//		if (mapGroup == MAP_GROUP(MAP_SANJO_ROCK_FILLER) && mapNum == MAP_NUM(MAP_SANJO_ROCK_FILLER))
+//		{
+//            if (IsSanjoRockFillerSabinaNova(FALSE))
+//				regionMapSectionId = MAPSEC_SABINA_NOVA;
+//			else 
+//				regionMapSectionId = MAPSEC_VILLAE_RUSTICAE;
+//		}
+//		//GatoCityParkN - Thermae or Hortus Publicus 
+//		if (mapGroup == MAP_GROUP(MAP_GATO_CITY_PARK_N) && mapNum == MAP_NUM(MAP_GATO_CITY_PARK_N))
+//		{
+//            if (IsGatoCityParkNThermae(FALSE))
+//				regionMapSectionId = MAPSEC_THERMAE;
+//			else 
+//				regionMapSectionId = MAPSEC_HORTUS_PUBLICUS;
+//		}
+//        //MareS4 
+//        if (mapGroup == MAP_GROUP(MAP_MARE_S4) && mapNum == MAP_NUM(MAP_MARE_S4)) 
+//		{
+//			//1: Mare Tropicum
+//			//2: Mare Tranquillum
+//			//3: Mare Subtropicum
+//			//4: Isla Herba Bona
+//            //5: Isla Hesperia
+//            //6: Scylla Charybdis
+//			n = GetDynamicMapSec_MareS4(FALSE);
+//			switch (n) {
+//				case 1:
+//					regionMapSectionId = MAPSEC_MARE_TROPICUM;
+//					break;
+//				case 2:
+//					regionMapSectionId = MAPSEC_MARE_TRANQUILLUM;
+//					break;
+//				case 3:
+//					regionMapSectionId = MAPSEC_MARE_SUBTROPICUM;
+//					break;
+//				case 4:
+//					regionMapSectionId = MAPSEC_ISLA_HERBA_BONA;
+//					break;
+//				case 5:
+//					regionMapSectionId = MAPSEC_ISLA_HESPERIA;
+//					break;
+//				case 6:
+//					regionMapSectionId = MAPSEC_SCYLLA_CHARYBDIS;
+//					break;
+//				default:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//			}
+//		}
+//		//MareS3 
+//        if (mapGroup == MAP_GROUP(MAP_MARE_S3) && mapNum == MAP_NUM(MAP_MARE_S3)) 
+//		{
+//			//1: Mare Tranquillum
+//			//2: Mare Subtropicum
+//			//3: Isla Herba Bona
+//			n = GetDynamicMapSec_MareS3(FALSE);
+//			switch (n) {
+//				case 1:
+//					regionMapSectionId = MAPSEC_MARE_TRANQUILLUM;
+//					break;
+//				case 2:
+//					regionMapSectionId = MAPSEC_MARE_SUBTROPICUM;
+//					break;
+//				case 3:
+//					regionMapSectionId = MAPSEC_ISLA_HERBA_BONA;
+//					break;
+//				default:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//			}
+//		}
+//		//MareS2 
+//        if (mapGroup == MAP_GROUP(MAP_MARE_S2) && mapNum == MAP_NUM(MAP_MARE_S2)) 
+//		{
+//			//1: Mare Tranquillum
+//			//2: Mare Mortuorum
+//			//3: Mare Subtropicum
+//			//4: Isla Herba Bona
+//			//5: Mortia
+//			n = GetDynamicMapSec_MareS2(FALSE);
+//			switch (n) {
+//				case 1:
+//					regionMapSectionId = MAPSEC_MARE_TRANQUILLUM;
+//					break;
+//				case 2:
+//					regionMapSectionId = MAPSEC_MARE_MORTUORUM;
+//					break;
+//				case 3:
+//					regionMapSectionId = MAPSEC_MARE_SUBTROPICUM;
+//					break;
+//				case 4:
+//					regionMapSectionId = MAPSEC_ISLA_HERBA_BONA;
+//					break;
+//				case 5:
+//					regionMapSectionId = MAPSEC_MORTIA;
+//					break;
+//				default:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//			}
+//		}
+//		//MareS1 
+//        if (mapGroup == MAP_GROUP(MAP_MARE_S1) && mapNum == MAP_NUM(MAP_MARE_S1)) 
+//		{
+//            //1: Mortia
+//			//2: Mare Mortuorum
+//			n = GetDynamicMapSec_MareS1(FALSE);
+//			switch (n) {
+//				case 1:
+//					regionMapSectionId = MAPSEC_MORTIA;
+//					break;
+//				case 2:
+//					regionMapSectionId = MAPSEC_MARE_MORTUORUM;
+//					break;
+//				default:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//			}
+//        }
+//		//BigIslandN 
+//        if (mapGroup == MAP_GROUP(MAP_BIG_ISLAND_N) && mapNum == MAP_NUM(MAP_BIG_ISLAND_N)) 
+//		{
+//			//1: Mare Mortuorum
+//            //2: Mare Oriens
+//            //3: Mare Subtropicum
+//            //4: Isla Ignifera
+//			n = GetDynamicMapSec_BigIslandN(FALSE);
+//			switch (n) {
+//				case 1:
+//					regionMapSectionId = MAPSEC_MARE_MORTUORUM;
+//					break;
+//				case 2:
+//					regionMapSectionId = MAPSEC_MARE_ORIENS;
+//					break;
+//				case 3:
+//					regionMapSectionId = MAPSEC_MARE_SUBTROPICUM;
+//					break;
+//				case 4:
+//					regionMapSectionId = MAPSEC_ISLA_IGNIFERA;
+//					break;
+//				default:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//			}
+//        }
+//		//BigIslandS 
+//        if (mapGroup == MAP_GROUP(MAP_BIG_ISLAND_S) && mapNum == MAP_NUM(MAP_BIG_ISLAND_S)) 
+//		{
+//			//1: Ignis Mons
+//            //2: Isla Ignifera
+//            //3: Mare Subtropicum
+//            //4: Mare Oriens
+//			n = GetDynamicMapSec_BigIslandS(FALSE);
+//			switch (n) {
+//				case 1:
+//					regionMapSectionId = MAPSEC_IGNIS_MONS;
+//					break;
+//				case 2:
+//					regionMapSectionId = MAPSEC_ISLA_IGNIFERA;
+//					break;
+//				case 3:
+//					regionMapSectionId = MAPSEC_MARE_SUBTROPICUM;
+//					break;
+//				case 4:
+//					regionMapSectionId = MAPSEC_MARE_ORIENS;
+//					break;
+//				default:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//			}
+//        }
+//		//OceanPerimeterBigIslandS 
+//        if (mapGroup == MAP_GROUP(MAP_OCEAN_PERIMETER_BIG_ISALND_S) && mapNum == MAP_NUM(MAP_OCEAN_PERIMETER_BIG_ISALND_S)) 
+//		{
+//			//1: Isla Ignifera
+//            //2: Mare Subtropicum 
+//            //3: Mare Oriens 
+//			n = GetDynamicMapSec_OceanPerimeterBigIslandS(FALSE);
+//			switch (n) {
+//				case 1:
+//					regionMapSectionId = MAPSEC_ISLA_IGNIFERA;
+//					break;
+//				case 2:
+//					regionMapSectionId = MAPSEC_MARE_SUBTROPICUM;
+//					break;
+//				case 3:
+//					regionMapSectionId = MAPSEC_MARE_ORIENS;
+//					break;
+//				default:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//			}
+//        }
+//		//BigIslandFillerW 
+//        if (mapGroup == MAP_GROUP(MAP_BIG_ISLAND_FILLER_W) && mapNum == MAP_NUM(MAP_BIG_ISLAND_FILLER_W)) 
+//		{
+//			//1: Isla Ignifera
+//            //2: Mare Subtropicum 
+//			n = GetDynamicMapSec_BigIslandFillerW(FALSE);
+//			switch (n) {
+//				case 1:
+//					regionMapSectionId = MAPSEC_ISLA_IGNIFERA;
+//					break;
+//				case 2:
+//					regionMapSectionId = MAPSEC_MARE_SUBTROPICUM;
+//					break;
+//				default:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//			}
+//        }
+//		//MareS7
+//        if (mapGroup == MAP_GROUP(MAP_MARE_S7) && mapNum == MAP_NUM(MAP_MARE_S7)) 
+//		{
+//			//1: Isla Ithaca
+//			//2: Mare Subtropicum
+//			//3: Isla Herba Bona
+//			//4: Isla Arida
+//			//5: Isla Ignifera
+//			n = GetDynamicMapSec_MareS7(FALSE);
+//			switch (n) {
+//				case 1:
+//					regionMapSectionId = MAPSEC_ISLA_ITHACA;
+//					break;
+//				case 2:
+//					regionMapSectionId = MAPSEC_MARE_SUBTROPICUM;
+//					break;
+//				case 3:
+//					regionMapSectionId = MAPSEC_ISLA_HERBA_BONA;
+//					break;
+//				case 4:
+//					regionMapSectionId = MAPSEC_ISLA_ARIDA;
+//					break;
+//				case 5:
+//					regionMapSectionId = MAPSEC_ISLA_IGNIFERA;
+//					break;
+//				default:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//			}
+//        }
+//		//MareS8
+//        if (mapGroup == MAP_GROUP(MAP_MARE_S8) && mapNum == MAP_NUM(MAP_MARE_S8)) 
+//		{
+//			//1: Isla Ithaca
+//			//2: Mare Subtropicum
+//			//3: Mare Tropicum
+//			//4: Isla Hesperia
+//			//5: Isla Tropica
+//			//6: Isla Elenna
+//			n = GetDynamicMapSec_MareS8(FALSE);
+//			switch (n) {
+//				case 1:
+//					regionMapSectionId = MAPSEC_ISLA_ITHACA;
+//					break;
+//				case 2:
+//					regionMapSectionId = MAPSEC_MARE_SUBTROPICUM;
+//					break;
+//				case 3:
+//					regionMapSectionId = MAPSEC_MARE_TROPICUM;
+//					break;
+//				case 4:
+//					regionMapSectionId = MAPSEC_ISLA_HESPERIA;
+//					break;
+//				case 5:
+//					regionMapSectionId = MAPSEC_ISLA_TROPICA;
+//					break;
+//				case 6:
+//					regionMapSectionId = MAPSEC_ISLA_ELENNA;
+//					break;
+//				default:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//			}
+//        }
+//		//MareS9
+//        if (mapGroup == MAP_GROUP(MAP_MARE_S9) && mapNum == MAP_NUM(MAP_MARE_S9)) 
+//		{
+//			//1: Isla Tropica 
+//			//2: Mare Subtropicum
+//			//3: Mare Tropicum
+//			//4: Isla Hesperia
+//			//5: Tropicana
+//			n = GetDynamicMapSec_MareS9(FALSE);
+//			switch (n) {
+//				case 1:
+//					regionMapSectionId = MAPSEC_ISLA_TROPICA;
+//					break;
+//				case 2:
+//					regionMapSectionId = MAPSEC_MARE_SUBTROPICUM;
+//					break;
+//				case 3:
+//					regionMapSectionId = MAPSEC_MARE_TROPICUM;
+//					break;
+//				case 4:
+//					regionMapSectionId = MAPSEC_ISLA_HESPERIA;
+//					break;
+//				case 5:
+//					regionMapSectionId = MAPSEC_TROPICANA;
+//					break;
+//				default:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//			}
+//        }
+//		//MareS10
+//        if (mapGroup == MAP_GROUP(MAP_MARE_S10) && mapNum == MAP_NUM(MAP_MARE_S10)) 
+//		{
+//			//1 Isla Tropica
+//			//2 Mare Occidens
+//			//3 Mare Tropicum
+//			//4 Isla Solata
+//			//5 Mare Subtropicum
+//			n = GetDynamicMapSec_MareS10(FALSE);
+//			switch (n) {
+//				case 1:
+//					regionMapSectionId = MAPSEC_ISLA_TROPICA;
+//					break;
+//				case 2:
+//					regionMapSectionId = MAPSEC_MARE_OCCIDENS;
+//					break;
+//				case 3:
+//					regionMapSectionId = MAPSEC_MARE_TROPICUM;
+//					break;
+//				case 4:
+//					regionMapSectionId = MAPSEC_ISLA_SOLATA;
+//					break;
+//				case 5:
+//					regionMapSectionId = MAPSEC_MARE_SUBTROPICUM;
+//					break;
+//				default:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//			}
+//        }
+//		//OceanPerimeter2
+//        if (mapGroup == MAP_GROUP(MAP_OCEAN_PERIMETER2) && mapNum == MAP_NUM(MAP_OCEAN_PERIMETER2)) 
+//		{
+//			//1 Mare Subtropicum
+//			//2 Mare Occidens
+//			n = GetDynamicMapSec_OceanPerimeter2(FALSE);
+//			switch (n) {
+//				case 1:
+//					regionMapSectionId = MAPSEC_MARE_SUBTROPICUM;
+//					break;
+//				case 2:
+//					regionMapSectionId = MAPSEC_MARE_OCCIDENS;
+//					break;
+//				default:
+//					regionMapSectionId = MAPSEC_DYNAMIC;
+//			}
+//        }
+//
+//        //Other Maps Go Here
+//		DebugPrintf("\nBottom of Dynamic BG Theme\nregionMapSectionId: %d", regionMapSectionId);
+//	}
+//
+//    if (OW_POPUP_GENERATION == GEN_5)
+//        secondaryPopUpWindowId = GetSecondaryPopUpWindowId();
+//
+//    //if (regionMapSectionId >= KANTO_MAPSEC_START)
+//    //{
+//    //    if (regionMapSectionId > KANTO_MAPSEC_END)
+//    //        regionMapSectionId -= KANTO_MAPSEC_COUNT;
+//    //    else
+//    //        regionMapSectionId = 0; // Discard kanto region sections;
+//    //}
+//
+//    if (OW_POPUP_GENERATION == GEN_5)
+//    {
+//        popUpThemeId = sRegionMapSectionId_To_PopUpThemeIdMapping_BW[regionMapSectionId];
+//        switch (popUpThemeId)
+//        {
+//        // add additional gen 5-style pop-up themes as cases here
+//        default: // MAPPOPUP_THEME_BW_DEFAULT
+//            if (OW_POPUP_BW_COLOR == OW_POPUP_BW_COLOR_WHITE)
+//                LoadPalette(sMapPopUpTilesPalette_BW_White, BG_PLTT_ID(14), sizeof(sMapPopUpTilesPalette_BW_White));
+//            else
+//                LoadPalette(sMapPopUpTilesPalette_BW_Black, BG_PLTT_ID(14), sizeof(sMapPopUpTilesPalette_BW_Black));
+//
+//            CopyToWindowPixelBuffer(popupWindowId, sMapPopUpTilesPrimary_BW, sizeof(sMapPopUpTilesPrimary_BW), 0);
+//            CopyToWindowPixelBuffer(secondaryPopUpWindowId, sMapPopUpTilesSecondary_BW, sizeof(sMapPopUpTilesSecondary_BW), 0);
+//            break;
+//        }
+//
+//        PutWindowTilemap(popupWindowId);
+//        PutWindowTilemap(secondaryPopUpWindowId);
+//    }
+//    else
+//    {
+//        popUpThemeId = sMapSectionToThemeId[regionMapSectionId];
+//        LoadBgTiles(GetWindowAttribute(popupWindowId, WINDOW_BG), sMapPopUp_OutlineTable[popUpThemeId], 0x400, 0x21D);
+//        CallWindowFunction(popupWindowId, DrawMapNamePopUpFrame);
+//        PutWindowTilemap(popupWindowId);
+//        if (gMapHeader.weather == WEATHER_UNDERWATER_BUBBLES)
+//            LoadPalette(&sMapPopUp_Palette_Underwater, BG_PLTT_ID(14), sizeof(sMapPopUp_Palette_Underwater));
+//        else
+//            LoadPalette(sMapPopUp_PaletteTable[popUpThemeId], BG_PLTT_ID(14), sizeof(sMapPopUp_PaletteTable[0]));
+//        BlitBitmapToWindow(popupWindowId, sMapPopUp_Table[popUpThemeId], 0, 0, 80, 24);
+//    }
+//}

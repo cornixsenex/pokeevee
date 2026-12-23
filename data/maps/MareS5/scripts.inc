@@ -4,8 +4,6 @@ MareS5_MapScripts::
 	.byte 0
 
 MareS5_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-# 13 "data/maps/MareS5/scripts.pory"
-	specialvar VAR_TEMP_5, GetDynamicMapSec_MareS5_F
 # 15 "data/maps/MareS5/scripts.pory"
 	compare VAR_ULYSSES_STATE, 15
 	goto_if_lt MareS5_MapScripts_MAP_SCRIPT_ON_TRANSITION_2

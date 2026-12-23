@@ -141,57 +141,6 @@ enum RegionMapType GetRegionMapType(u32 mapSecId);
 u32 FilterFlyDestination(struct RegionMap* regionMap);
 void SetFlyDestination(struct RegionMap* regionMap);
 
-//Cornix Custom - Dynamic Maps
-bool32 IsRoute3CSRiverDelta(bool32 useWarpInfo);
-u32 GetDynamicMapSec_MareWWW(bool32 useWarpInfo);
-u32 GetDynamicMapSec_Route17CS(bool32 useWarpInfo);
-u32 GetDynamicMapSec_LakeIra(bool32 useWarpInfo);
-bool32 IsLakeIraSouthUpperDracoWest(bool32 useWarpInfo);
-bool32 IsSilvanWoodsNUpperDracoEast(bool32 useWarpInfo);
-u32 GetDynamicMapSec_SilvanWoods(bool32 useWarpInfo);
-u32 GetDynamicMapSec_MareS6(bool32 useWarpInfo);
-u32 GetDynamicMapSec_MareWW(bool32 useWarpInfo);
-u32 GetDynamicMapSec_CityClara(bool32 useWarpInfo);
-u32 GetDynamicMapSec_MareW(bool32 useWarpInfo);
-u32 GetDynamicMapSec_SRoute18(bool32 useWarpInfo);
-bool32 GetDynamicMapSec_MareS5(bool32 useWarpInfo);
-u32 GetDynamicMapSec_Route4CS(bool32 useWarpInfo);
-u32 GetDynamicMapSec_Route5CS(bool32 useWarpInfo);
-u32 GetDynamicMapSec_Route6CS(bool32 useWarpInfo);
-u32 GetDynamicMapSec_Route7CS(bool32 useWarpInfo);
-bool32 IsSanjoSabinaNova(bool32 useWarpInfo);
-bool32 IsDoakTownRobustica(bool32 useWarpInfo);
-bool32 IsSRoute19MareInternum(bool32 useWarpInfo);
-bool32 IsRoute9CSViaSaxosa(bool32 useWarpInfo);
-bool32 IsRoute16CSVenatorMons(bool32 useWarpInfo);
-u32 GetDynamicMapSec_Tucson(bool32 useWarpInfo);
-bool32 IsPyramidsDCactorum(bool32 useWarpInfo);
-u32 GetDynamicMapSec_Vegas(bool32 useWarpInfo);
-u32 GetDynamicMapSec_EliciusBeach(bool32 useWarpInfo);
-u32 GetDynamicMapSec_Route10CS(bool32 useWarpInfo);
-u32 GetDynamicMapSec_Route11CS(bool32 useWarpInfo);
-u32 IsPenninsulaECastrum(bool32 useWarpInfo);
-u32 GetDynamicMapSec_Hippodrome(bool32 useWarpInfo);
-u32 IsBikeMapEViaMagna(bool32 useWarpInfo);
-u32 IsBikeMapWViaMagna(bool32 useWarpInfo);
-u32 IsBikeRouteFarmViaMagna(bool32 useWarpInfo);
-u32 IsSanjoRockFillerSabinaNova(bool32 useWarpInfo);
-u32 IsGatoCityParkNThermae(bool32 useWarpInfo);
-u32 GetDynamicMapSec_MareS4(bool32 useWarpInfo);
-u32 GetDynamicMapSec_MareS3(bool32 useWarpInfo);
-u32 GetDynamicMapSec_MareS2(bool32 useWarpInfo);
-u32 GetDynamicMapSec_MareS1(bool32 useWarpInfo);
-u32 GetDynamicMapSec_BigIslandN(bool32 useWarpInfo);
-u32 GetDynamicMapSec_BigIslandS(bool32 useWarpInfo);
-u32 GetDynamicMapSec_OceanPerimeterBigIslandS(bool32 useWarpInfo);
-u32 GetDynamicMapSec_BigIslandFillerW(bool32 useWarpInfo);
-u32 GetDynamicMapSec_MareS7(bool32 useWarpInfo);
-u32 GetDynamicMapSec_MareS8(bool32 useWarpInfo);
-u32 GetDynamicMapSec_MareS9(bool32 useWarpInfo);
-u32 GetDynamicMapSec_MareS10(bool32 useWarpInfo);
-u32 GetDynamicMapSec_OceanPerimeter2(bool32 useWarpInfo);
-
-
 extern const struct RegionMapLocation gRegionMapEntries[];
 extern const struct RegionMapInfo gRegionMapInfos[];
 

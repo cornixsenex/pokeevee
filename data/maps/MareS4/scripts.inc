@@ -34,8 +34,6 @@ MareS4_MapScripts_MAP_SCRIPT_ON_LOAD_6:
 	return
 
 MareS4_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-# 39 "data/maps/MareS4/scripts.pory"
-	specialvar VAR_TEMP_5, GetDynamicMapSec_MareS4_F
 # 41 "data/maps/MareS4/scripts.pory"
 	compare VAR_ARGO_STATE, 1
 	goto_if_ne MareS4_MapScripts_MAP_SCRIPT_ON_TRANSITION_2

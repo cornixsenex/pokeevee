@@ -4,8 +4,6 @@ BigIslandFillerW_MapScripts::
 	.byte 0
 
 BigIslandFillerW_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-# 10 "data/maps/BigIslandFillerW/scripts.pory"
-	specialvar VAR_TEMP_5, GetDynamicMapSec_MareS2_F
 	return
 
 

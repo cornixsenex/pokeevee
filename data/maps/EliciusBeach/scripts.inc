@@ -4,8 +4,6 @@ EliciusBeach_MapScripts::
 	.byte 0
 
 EliciusBeach_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-# 16 "data/maps/EliciusBeach/scripts.pory"
-	specialvar VAR_TEMP_5, GetDynamicMapSec_EliciusBeach_F
 # 19 "data/maps/EliciusBeach/scripts.pory"
 	goto_if_unset FLAG_ROUTE9CS_CLEARBLOCK, EliciusBeach_MapScripts_MAP_SCRIPT_ON_TRANSITION_2
 EliciusBeach_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:

@@ -9,7 +9,7 @@ mapscripts OceanPerimeterBigIsalndS_MapScripts {
     
     MAP_SCRIPT_ON_TRANSITION {
         //Handle Dynamic map
-		specialvar (VAR_TEMP_5, GetDynamicMapSec_OceanPerimeterBigIslandS_F)
+		//specialvar (VAR_TEMP_5, GetDynamicMapSec_OceanPerimeterBigIslandS_F)
     }
 
 }

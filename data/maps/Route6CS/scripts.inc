@@ -1,35 +1,5 @@
 Route6CS_MapScripts::
-# 10 "data/maps/Route6CS/scripts.pory"
-	map_script MAP_SCRIPT_ON_TRANSITION, Route6CS_MapScripts_MAP_SCRIPT_ON_TRANSITION
 	.byte 0
-
-Route6CS_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-# 11 "data/maps/Route6CS/scripts.pory"
-	specialvar VAR_RESULT, GetDynamicMapSec_Route6CS_F
-# 12 "data/maps/Route6CS/scripts.pory"
-	switch VAR_RESULT
-# 13 "data/maps/Route6CS/scripts.pory"
-	case 1, Route6CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_2
-# 15 "data/maps/Route6CS/scripts.pory"
-	case 2, Route6CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_3
-# 17 "data/maps/Route6CS/scripts.pory"
-	case 3, Route6CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_4
-	return
-
-Route6CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_2:
-# 14 "data/maps/Route6CS/scripts.pory"
-	setvar VAR_TEMP_5, 1
-	return
-
-Route6CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_3:
-# 16 "data/maps/Route6CS/scripts.pory"
-	setvar VAR_TEMP_5, 2
-	return
-
-Route6CS_MapScripts_MAP_SCRIPT_ON_TRANSITION_4:
-# 18 "data/maps/Route6CS/scripts.pory"
-	setvar VAR_TEMP_5, 3
-	return
 
 
 Route6CS_Script_Transition_ViaLitoralis::

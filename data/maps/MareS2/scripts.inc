@@ -4,25 +4,6 @@ MareS2_MapScripts::
 	.byte 0
 
 MareS2_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-# 20 "data/maps/MareS2/scripts.pory"
-	specialvar VAR_TEMP_5, GetDynamicMapSec_MareS2_F
-# 22 "data/maps/MareS2/scripts.pory"
-	compare VAR_TEMP_5, 2
-	goto_if_eq MareS2_MapScripts_MAP_SCRIPT_ON_TRANSITION_2
-	return
-
-MareS2_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
-# 23 "data/maps/MareS2/scripts.pory"
-	setflag FLAG_MANUAL_WEATHER
-# 24 "data/maps/MareS2/scripts.pory"
-	setweather WEATHER_FOG_DIAGONAL
-# 25 "data/maps/MareS2/scripts.pory"
-	doweather
-	return
-
-MareS2_MapScripts_MAP_SCRIPT_ON_TRANSITION_2:
-# 22 "data/maps/MareS2/scripts.pory"
-	goto_if_unset FLAG_MANUAL_WEATHER, MareS2_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
 	return
 
 

@@ -6,18 +6,6 @@ BigIslandS_MapScripts::
 	.byte 0
 
 BigIslandS_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-# 24 "data/maps/BigIslandS/scripts.pory"
-	specialvar VAR_TEMP_5, GetDynamicMapSec_BigIslandS_F
-# 26 "data/maps/BigIslandS/scripts.pory"
-	compare VAR_TEMP_5, 1
-	goto_if_eq BigIslandS_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
-	return
-
-BigIslandS_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
-# 27 "data/maps/BigIslandS/scripts.pory"
-	setweather WEATHER_VOLCANIC_ASH
-# 28 "data/maps/BigIslandS/scripts.pory"
-	doweather
 	return
 
 BigIslandS_MapScripts_MAP_SCRIPT_ON_RESUME:

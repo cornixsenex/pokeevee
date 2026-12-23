@@ -8,68 +8,48 @@ BigIslandN_MapScripts::
 	.byte 0
 
 BigIslandN_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-# 32 "data/maps/BigIslandN/scripts.pory"
-	specialvar VAR_TEMP_5, GetDynamicMapSec_BigIslandN_F
-# 34 "data/maps/BigIslandN/scripts.pory"
-	compare VAR_TEMP_5, 3
-	goto_if_eq BigIslandN_MapScripts_MAP_SCRIPT_ON_TRANSITION_3
-BigIslandN_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
 # 41 "data/maps/BigIslandN/scripts.pory"
 	compare VAR_ARGO_STATE, 2
-	goto_if_eq BigIslandN_MapScripts_MAP_SCRIPT_ON_TRANSITION_6
+	goto_if_eq BigIslandN_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
 # 46 "data/maps/BigIslandN/scripts.pory"
 	compare VAR_ARGO_STATE, 7
-	goto_if_lt BigIslandN_MapScripts_MAP_SCRIPT_ON_TRANSITION_13
-BigIslandN_MapScripts_MAP_SCRIPT_ON_TRANSITION_12:
+	goto_if_lt BigIslandN_MapScripts_MAP_SCRIPT_ON_TRANSITION_8
+BigIslandN_MapScripts_MAP_SCRIPT_ON_TRANSITION_7:
 # 48 "data/maps/BigIslandN/scripts.pory"
 	compare VAR_ARGO_STATE, 7
-	goto_if_eq BigIslandN_MapScripts_MAP_SCRIPT_ON_TRANSITION_8
+	goto_if_eq BigIslandN_MapScripts_MAP_SCRIPT_ON_TRANSITION_3
 # 50 "data/maps/BigIslandN/scripts.pory"
 	compare VAR_ARGO_STATE, 14
-	goto_if_eq BigIslandN_MapScripts_MAP_SCRIPT_ON_TRANSITION_9
+	goto_if_eq BigIslandN_MapScripts_MAP_SCRIPT_ON_TRANSITION_4
 # 53 "data/maps/BigIslandN/scripts.pory"
 	call BigIslandN_Script_HideArgo
 	return
 
-BigIslandN_MapScripts_MAP_SCRIPT_ON_TRANSITION_2:
-# 35 "data/maps/BigIslandN/scripts.pory"
-	clearflag FLAG_MANUAL_WEATHER
-# 36 "data/maps/BigIslandN/scripts.pory"
-	setweather WEATHER_NONE
-# 37 "data/maps/BigIslandN/scripts.pory"
-	doweather
-	goto BigIslandN_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
-
-BigIslandN_MapScripts_MAP_SCRIPT_ON_TRANSITION_3:
-# 34 "data/maps/BigIslandN/scripts.pory"
-	goto_if_set FLAG_MANUAL_WEATHER, BigIslandN_MapScripts_MAP_SCRIPT_ON_TRANSITION_2
-	goto BigIslandN_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
-
-BigIslandN_MapScripts_MAP_SCRIPT_ON_TRANSITION_6:
+BigIslandN_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
 # 42 "data/maps/BigIslandN/scripts.pory"
 	call BigIslandN_Script_ShowArgo2
 	return
 
-BigIslandN_MapScripts_MAP_SCRIPT_ON_TRANSITION_7:
+BigIslandN_MapScripts_MAP_SCRIPT_ON_TRANSITION_2:
 # 47 "data/maps/BigIslandN/scripts.pory"
 	call BigIslandN_Script_ShowArgo3
 	return
 
-BigIslandN_MapScripts_MAP_SCRIPT_ON_TRANSITION_8:
+BigIslandN_MapScripts_MAP_SCRIPT_ON_TRANSITION_3:
 # 49 "data/maps/BigIslandN/scripts.pory"
 	call BigIslandN_Script_ShowArgo7
 	return
 
-BigIslandN_MapScripts_MAP_SCRIPT_ON_TRANSITION_9:
+BigIslandN_MapScripts_MAP_SCRIPT_ON_TRANSITION_4:
 # 51 "data/maps/BigIslandN/scripts.pory"
 	call BigIslandN_Script_ShowArgoExit
 	return
 
-BigIslandN_MapScripts_MAP_SCRIPT_ON_TRANSITION_13:
+BigIslandN_MapScripts_MAP_SCRIPT_ON_TRANSITION_8:
 # 46 "data/maps/BigIslandN/scripts.pory"
 	compare VAR_ARGO_STATE, 1
-	goto_if_ne BigIslandN_MapScripts_MAP_SCRIPT_ON_TRANSITION_7
-	goto BigIslandN_MapScripts_MAP_SCRIPT_ON_TRANSITION_12
+	goto_if_ne BigIslandN_MapScripts_MAP_SCRIPT_ON_TRANSITION_2
+	goto BigIslandN_MapScripts_MAP_SCRIPT_ON_TRANSITION_7
 
 BigIslandN_MapScripts_MAP_SCRIPT_ON_LOAD:
 # 58 "data/maps/BigIslandN/scripts.pory"

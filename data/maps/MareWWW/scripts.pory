@@ -9,17 +9,17 @@ mapscripts MareWWW_MapScripts {
 		//1 == Mare Occidens
 		//2 == River Delta
 		//3 == Playa Echona
-		specialvar (VAR_RESULT, GetDynamicMapSec_MareWWW_F)
-		if (var(VAR_RESULT) == 2) {
-			setvar (VAR_TEMP_5, 2)
-		} elif (var(VAR_RESULT) == 1){
-			setvar (VAR_TEMP_5, 1)
-		} elif (var(VAR_TEMP_5 == 3)) {
-			setvar (VAR_TEMP_5, 3)
-		} else {
-			msgbox("ERROR: VAR 5 OOB!")
-			closemessage
-		}
+		//specialvar (VAR_RESULT, GetDynamicMapSec_MareWWW_F)
+		//if (var(VAR_RESULT) == 2) {
+		//	setvar (VAR_TEMP_5, 2)
+		//} elif (var(VAR_RESULT) == 1){
+		//	setvar (VAR_TEMP_5, 1)
+		//} elif (var(VAR_TEMP_5 == 3)) {
+		//	setvar (VAR_TEMP_5, 3)
+		//} else {
+		//	msgbox("ERROR: VAR 5 OOB!")
+		//	closemessage
+		//}
 			
 	}
 

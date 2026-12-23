@@ -4,18 +4,6 @@ MareS10_MapScripts::
 	.byte 0
 
 MareS10_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-# 13 "data/maps/MareS10/scripts.pory"
-	specialvar VAR_TEMP_5, GetDynamicMapSec_MareS10_F
-# 15 "data/maps/MareS10/scripts.pory"
-	compare VAR_TEMP_5, 4
-	goto_if_eq MareS10_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
-	return
-
-MareS10_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
-# 16 "data/maps/MareS10/scripts.pory"
-	setweather WEATHER_DROUGHT
-# 17 "data/maps/MareS10/scripts.pory"
-	doweather
 	return
 
 
