@@ -2,10 +2,10 @@
 Test Bed elevations in Leaf and Player House
 
 #DYNAMIC MUSIC
-Dynamic Map music is not working
-	On transition to dynamic map nothing plays
-	On transition from dynamic map cantina music plays
-Dynamic weather is apparently working correctly
+Camera Transitions are not working at all 
+	>to is silent
+	>from is cantina
+Warps always start the (correct) music from the top, even between Alba and Alba House
 
 
 Test dynamic popup, music, weather (set florea to rain for test)
