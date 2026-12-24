@@ -939,19 +939,24 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
 
     if (OW_HIDE_REPEAT_MAP_POPUP)
     {
-        if (gMapHeader.regionMapSectionId != sLastMapSectionId)
-            ShowMapNamePopup();
+		// This is map name popups on standard camera transitions
 
-		// Cornix added this block to handle edge cases where I want the map to
-		else if (sLastMapSectionId == MAPSEC_DYNAMIC) {
+		// A dynamic map is involved - go to dynamic map helper
+		if (gMapHeader.regionMapSectionId == MAPSEC_DYNAMIC || sLastMapSectionId == MAPSEC_DYNAMIC) {
 			if (DynamicMap_ShouldMapNamePopup(gMapHeader.regionMapSectionId, sLastMapSectionId)) {
 				ShowMapNamePopup();
 			}
 		}
 
+		// A dynamic map is not invloved, this is vanialla behavior
+		else if (gMapHeader.regionMapSectionId != sLastMapSectionId)
+            ShowMapNamePopup();
+
+
     }
     else
     {
+		errorf("OW_HIDE_REPEAT_MAP_POPUP is evaluating false");
         if (gMapHeader.regionMapSectionId != MAPSEC_BATTLE_FRONTIER
          || gMapHeader.regionMapSectionId != sLastMapSectionId)
             ShowMapNamePopup();
@@ -2179,6 +2184,9 @@ void CB2_ReturnToFieldFadeFromBlack(void)
     CB2_ReturnToField();
 }
 
+// CS - This is apparently only called from CB2_ContinueSavedGame()
+// I dont need to handle dynamic maps - I always want the popup
+// to appear on game load & it's already fetching correct data 261224
 static void FieldCB_FadeTryShowMapPopup(void)
 {
 	DebugPrintf("FieldCB_FadeTryShowMapPopup");
@@ -2434,8 +2442,10 @@ static bool32 LoadMapInStepsLocal(u8 *state, bool32 a2)
             MapPreview_LoadGfx(gMapHeader.regionMapSectionId);
             RunMapPreviewScreenFadeIn(gMapHeader.regionMapSectionId);
         }
-        else if (gMapHeader.showMapName == TRUE && SecretBaseMapPopupEnabled() == TRUE)
+        else if (gMapHeader.showMapName == TRUE && SecretBaseMapPopupEnabled() == TRUE) {
+			// This is apparently only called on warps
             ShowMapNamePopup();
+		}
         (*state)++;
         break;
     case 12:

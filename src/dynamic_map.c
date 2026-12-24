@@ -91,21 +91,32 @@ enum OverworldWeather DynamicMap_GetWeather()
 // ================================== //
 
 // Adapted from old CheckDoMapPopupOnDynamicWarp() - see docs/old_dynamic_map_code.c
-bool32 DynamicMap_ShouldMapNamePopup(u8 destMapSection, u16 lastMapSection)
+bool32 DynamicMap_ShouldMapNamePopup(mapsec_u8_t dest, mapsec_u16_t last)
 {
-    DebugPrintf("DynamicMap_ShouldMapNamePopup()");
+
+    // DebugPrintf("DynamicMap_ShouldMapNamePopup()");
 	
 	// Default is don't show the popup so ONLY show in these specific cases
 	// IE func is INCLUSIVE only add entries where you specifically want popups
 
-	// Both dest and 
-	if (destMapSection == MAPSEC_DYNAMIC && lastMapSection == MAPSEC_DYNAMIC) {
+	// This should be a blurb explaining if x,y are on dest or last
+	s16 x = gSaveBlock1Ptr->pos.x;
+	s16 y = gSaveBlock1Ptr->pos.y;
+	errorf("x: %d, y: %d", x, y); // remove this after testing
+	
+	// Both dest and last are dynamic
+	if (dest == MAPSEC_DYNAMIC && last == MAPSEC_DYNAMIC) {
+		errorf("DynamicMap_ShouldMapNamePopup between two dynamic maps");
 
 		return FALSE;
 	}
-	
+
 	// Dest map is DYNAMIC / Handle warp into Dynamic Map
-	else if (destMapSection == MAPSEC_DYNAMIC) {
+	else if (dest == MAPSEC_DYNAMIC) {
+
+		//From Via Florea to Alba:
+//		if (last == MAPSEC_VIA_FLOREA) {
+
 
 
 		// default is don't show popup
@@ -114,7 +125,7 @@ bool32 DynamicMap_ShouldMapNamePopup(u8 destMapSection, u16 lastMapSection)
 	}
 
 	// Previous map is DYNAMIC / Handle warp from Dynamic into normal map
-	else if (lastMapSection == MAPSEC_DYNAMIC) {
+	else if (last == MAPSEC_DYNAMIC) {
 		
 		// default is don't show popup
 		return FALSE;
@@ -122,7 +133,7 @@ bool32 DynamicMap_ShouldMapNamePopup(u8 destMapSection, u16 lastMapSection)
 	
 	// Fail loudly because this should never happen
 	else {
-		errorf("Neither last -%d- nor dest -%d- are DYNAMIC OR they are equal", lastMapSection, destMapSection);
+		errorf("Neither last -%d- nor dest -%d- are DYNAMIC OR they are equal", last, dest);
 		return FALSE;
 	}
 

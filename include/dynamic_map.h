@@ -7,6 +7,6 @@ mapsec_u16_t DynamicMap_GetMapSecId();
 enum OverworldWeather DynamicMap_GetWeather();
 
 // Global Helpers
-bool32 DynamicMap_ShouldMapNamePopup(u8 destMapSection, u16 lastMapSection);
+bool32 DynamicMap_ShouldMapNamePopup(mapsec_u8_t dest, mapsec_u16_t last);
 
 #endif // GUARD_DYNAMIC_MAP_H

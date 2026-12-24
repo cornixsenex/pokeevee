@@ -1,7 +1,17 @@
 
-Map names are loading the correct string and (probably) background
+#DYNAMIC MAP POPUPS
 Map names are popping up when not neccesary (nearly every single transition)
-Crashes / errors are fixed (?)
+called in 3 places:
+	LoadMapFromCameraTransition()
+		>Normal Transitions between maps
+	FieldCB_FadeTryShowMapPopup()
+		>Load Game
+	LoadMapInStepsLocal()
+		>Warps
+NOW: I have the correct location (I think!) to call the dyanmic map helper. Need to write the exceptions for via florea / alba
+Currently testing if x,y is from last map or dest map for doc (not super important in this case but going forward will be)
+
+#DYNAMIC MUSIC
 Dynamic Map music is not working
 	On transition to dynamic map nothing plays
 	On transition from dynamic map cantina music plays
