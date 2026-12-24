@@ -29,6 +29,7 @@
       "dest_warp_id": "0"
     },
     {
+      "warp_id": "WARP_ID_ALBA_SCHOOL_DOOR",
       "x": 15,
       "y": 36,
       "elevation": 0,

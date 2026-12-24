@@ -3,6 +3,7 @@
 #include "dynamic_map.h"
 
 #include "overworld.h"
+#include "constants/map_event_ids.h"
 #include "constants/region_map_sections.h"
 #include "constants/songs.h"
 #include "constants/weather.h"
@@ -33,8 +34,11 @@ struct DynamicMapData
 static enum DynamicMapID GetDynamicMapID(bool32 useWarpInfo);
 static enum DynamicMapID GetDynamicMapID_Alba(s16 x, s16 y);
 
+// OMG big helper idk if this exists already I'll ask rhh but yeah
+static bool32 IsMapEqual(s8 mapGroup, s8 mapNum, s32 mapTest);
+
 // ================================== //
-// STATIC FUNC INITIALIZATION  //
+// STATIC DATA INITIALIZATION  //
 // ================================== //
 
 static const struct DynamicMapData sDynamicMapInfo[DYNMAP_COUNT] = 
@@ -99,10 +103,9 @@ bool32 DynamicMap_ShouldMapNamePopup(mapsec_u8_t dest, mapsec_u16_t last)
 	// Default is don't show the popup so ONLY show in these specific cases
 	// IE func is INCLUSIVE only add entries where you specifically want popups
 
-	// This should be a blurb explaining if x,y are on dest or last
-	s16 x = gSaveBlock1Ptr->pos.x;
+	// These values correspond to the dest map
+//	s16 x = gSaveBlock1Ptr->pos.x; // Uncomment when needed
 	s16 y = gSaveBlock1Ptr->pos.y;
-	errorf("x: %d, y: %d", x, y); // remove this after testing
 	
 	// Both dest and last are dynamic
 	if (dest == MAPSEC_DYNAMIC && last == MAPSEC_DYNAMIC) {
@@ -114,10 +117,14 @@ bool32 DynamicMap_ShouldMapNamePopup(mapsec_u8_t dest, mapsec_u16_t last)
 	// Dest map is DYNAMIC / Handle warp into Dynamic Map
 	else if (dest == MAPSEC_DYNAMIC) {
 
-		//From Via Florea to Alba:
-//		if (last == MAPSEC_VIA_FLOREA) {
-
-
+		// dest is Map Alba
+		// Only between via florea and alba NOT the top
+		// via florea / sabine grove at top of alba map
+		if (last == MAPSEC_VIA_FLOREA) {
+			if (y > 25)
+				return TRUE;
+			return FALSE;
+		}
 
 		// default is don't show popup
 		return FALSE;
@@ -126,6 +133,15 @@ bool32 DynamicMap_ShouldMapNamePopup(mapsec_u8_t dest, mapsec_u16_t last)
 
 	// Previous map is DYNAMIC / Handle warp from Dynamic into normal map
 	else if (last == MAPSEC_DYNAMIC) {
+
+		// last is Alba
+		// Not from sabine grove to via florea
+		if (dest == MAPSEC_VIA_FLOREA) {
+			if (y > 25)
+				return TRUE;
+			
+			return FALSE;
+		}
 		
 		// default is don't show popup
 		return FALSE;
@@ -137,8 +153,18 @@ bool32 DynamicMap_ShouldMapNamePopup(mapsec_u8_t dest, mapsec_u16_t last)
 		return FALSE;
 	}
 
-	
+}
 
+// No parameters needed - just use gWarpDestination
+bool32 DynamicMap_ShouldMapNamePopupOnWarp()
+{
+
+	// Enter Alba from Schola
+	if (IsMapEqual(gWarpDestination.mapGroup, gWarpDestination.mapNum, MAP_ALBA) && gWarpDestination.warpId == WARP_ID_ALBA_SCHOOL_DOOR)
+			return TRUE;
+
+	// Default is no
+	return FALSE;
 }
 
 // ================================== //
@@ -149,18 +175,16 @@ enum DynamicMapID GetDynamicMapID(bool32 useWarpInfo)
 {
 	s32 mapGroup, mapNum;
 	s16 x, y;
-    
-	DebugPrintf("GetDynamicMapID()");
 
 	// Should we use the current map, or the map we're warping to
-	// BTW sWarpDestination is global data - grep for it! XD CS 261220
+	// BTW gWarpDestination is global data - grep for it! XD CS 261220
 	
     if (useWarpInfo) {
 		// We're warping to a dynamic map = use dest warp coords
-        mapGroup = sWarpDestination.mapGroup;
-        mapNum = sWarpDestination.mapNum;
-		x = sWarpDestination.x;
-		y = sWarpDestination.y;
+        mapGroup = gWarpDestination.mapGroup;
+        mapNum = gWarpDestination.mapNum;
+		x = gWarpDestination.x;
+		y = gWarpDestination.y;
     } else { 
 		// We're already on or camera transitioning to a dynamic map 
 		// So use player coords
@@ -196,5 +220,21 @@ static enum DynamicMapID GetDynamicMapID_Alba(s16 x, s16 y)
 		return DYNMAP_VIA_FLOREA;
 	}
 
+}
+
+
+
+
+// ================================== //
+// MISC STATIC HELPER DEFINITIONS     //
+// ================================== //
+
+static bool32 IsMapEqual(s8 mapGroup, s8 mapNum, s32 mapTest)
+{
+	if (mapGroup == MAP_GROUP(mapTest) &&
+		  mapNum == MAP_NUM(mapTest))
+		return TRUE;
+
+	return FALSE;
 }
 

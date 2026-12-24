@@ -200,6 +200,9 @@ static void CameraCB_CreditsPan(struct CameraObject *camera);
 static void Task_OvwldCredits_FadeOut(u8 taskId);
 static void Task_OvwldCredits_WaitFade(u8 taskId);
 
+// Cornix helper for the warp map name pop ups 261224
+static bool32 ShouldMapNamePopupOnWarp();
+
 static u8 sPlayerLinkStates[MAX_LINK_PLAYERS];
 // This callback is called with a player's key code. It then returns an
 // adjusted key code, effectively intercepting the input before anything
@@ -225,8 +228,9 @@ s16 gTimeUpdateCounter; // playTimeVBlanks will eventually overflow, so this is 
 EWRAM_DATA static u8 sObjectEventLoadFlag = 0;
 EWRAM_DATA struct WarpData gLastUsedWarp = {0};
 
-//CS removed static to access sWarpDestination from dynamic_map funcs
-EWRAM_DATA struct WarpData sWarpDestination = {0};  // init new warp position
+// formerly sWarpDestination CS removed made global to access 
+// struct gWarpDestination from dynamic_map funcs
+EWRAM_DATA struct WarpData gWarpDestination = {0};  // init new warp position
 
 EWRAM_DATA static struct WarpData sFixedDiveWarp = {0};
 EWRAM_DATA static struct WarpData sFixedHoleWarp = {0};
@@ -413,6 +417,7 @@ void DoWhiteOut(void)
         if (ShouldRetireFromSafariOnWhiteout())
             SetSafariExitWarp();
     }
+	errorf("WarpIntoMap");	
     WarpIntoMap();
 }
 
@@ -630,7 +635,7 @@ const struct MapLayout *GetMapLayout(u16 mapLayoutId)
 void ApplyCurrentWarp(void)
 {
     gLastUsedWarp = gSaveBlock1Ptr->location;
-    gSaveBlock1Ptr->location = sWarpDestination;
+    gSaveBlock1Ptr->location = gWarpDestination;
     sFixedDiveWarp = sDummyWarpData;
     sFixedHoleWarp = sDummyWarpData;
 }
@@ -673,7 +678,7 @@ struct MapHeader const *const Overworld_GetMapHeaderByGroupAndId(u16 mapGroup, u
 
 struct MapHeader const *const GetDestinationWarpMapHeader(void)
 {
-    return Overworld_GetMapHeaderByGroupAndId(sWarpDestination.mapGroup, sWarpDestination.mapNum);
+    return Overworld_GetMapHeaderByGroupAndId(gWarpDestination.mapGroup, gWarpDestination.mapNum);
 }
 
 static void LoadCurrentMapData(void)
@@ -722,12 +727,12 @@ void WarpIntoMap(void)
 
 void SetWarpDestination(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y)
 {
-    SetWarpData(&sWarpDestination, mapGroup, mapNum, warpId, x, y);
+    SetWarpData(&gWarpDestination, mapGroup, mapNum, warpId, x, y);
 }
 
 void SetWarpDestinationFromWarpData(struct WarpData warp)
 {
-    sWarpDestination = warp;
+    gWarpDestination = warp;
 }
 
 //Cornix customized to maintaint x and y for dest warp - vanilla was setting it to -1, -1 for some reason - maybe important IDK 250418
@@ -756,7 +761,7 @@ void SetDynamicWarpWithCoords(s32 unused, s8 mapGroup, s8 mapNum, s8 warpId, s8 
 
 void SetWarpDestinationToDynamicWarp(u8 unusedWarpId)
 {
-    sWarpDestination = gSaveBlock1Ptr->dynamicWarp;
+    gWarpDestination = gSaveBlock1Ptr->dynamicWarp;
 }
 
 void SetWarpDestinationToHealLocation(u8 healLocationId)
@@ -776,14 +781,14 @@ static bool32 IsWhiteoutCutscene(void)
 void SetWarpDestinationToLastHealLocation(void)
 {
     if (IsWhiteoutCutscene())
-        SetWhiteoutRespawnWarpAndHealerNPC(&sWarpDestination);
+        SetWhiteoutRespawnWarpAndHealerNPC(&gWarpDestination);
     else
-        sWarpDestination = gSaveBlock1Ptr->lastHealLocation;
+        gWarpDestination = gSaveBlock1Ptr->lastHealLocation;
 }
 
 void SetWarpDestinationForTeleport(void)
 {
-    sWarpDestination = gSaveBlock1Ptr->lastHealLocation;
+    gWarpDestination = gSaveBlock1Ptr->lastHealLocation;
 }
 
 void SetLastHealLocationWarp(u8 healLocationId)
@@ -796,7 +801,7 @@ void SetLastHealLocationWarp(u8 healLocationId)
 void UpdateEscapeWarp(s16 x, s16 y)
 {
     enum MapType currMapType = GetCurrentMapType();
-    enum MapType destMapType = GetMapTypeByGroupAndId(sWarpDestination.mapGroup, sWarpDestination.mapNum);
+    enum MapType destMapType = GetMapTypeByGroupAndId(gWarpDestination.mapGroup, gWarpDestination.mapNum);
     if (IsMapTypeOutdoors(currMapType) && IsMapTypeOutdoors(destMapType) != TRUE)
         SetEscapeWarp(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum, WARP_ID_NONE, x - MAP_OFFSET, y - MAP_OFFSET + 1);
 }
@@ -808,7 +813,7 @@ void SetEscapeWarp(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y)
 
 void SetWarpDestinationToEscapeWarp(void)
 {
-    sWarpDestination = gSaveBlock1Ptr->escapeWarp;
+    gWarpDestination = gSaveBlock1Ptr->escapeWarp;
 }
 
 void SetFixedDiveWarp(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y)
@@ -818,7 +823,7 @@ void SetFixedDiveWarp(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y)
 
 static void SetWarpDestinationToDiveWarp(void)
 {
-    sWarpDestination = sFixedDiveWarp;
+    gWarpDestination = sFixedDiveWarp;
 }
 
 void SetFixedHoleWarp(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y)
@@ -829,14 +834,14 @@ void SetFixedHoleWarp(s8 mapGroup, s8 mapNum, s8 warpId, s8 x, s8 y)
 void SetWarpDestinationToFixedHoleWarp(s16 x, s16 y)
 {
     if (IsDummyWarp(&sFixedHoleWarp) == TRUE)
-        sWarpDestination = gLastUsedWarp;
+        gWarpDestination = gLastUsedWarp;
     else
         SetWarpDestination(sFixedHoleWarp.mapGroup, sFixedHoleWarp.mapNum, WARP_ID_NONE, x, y);
 }
 
 static void SetWarpDestinationToContinueGameWarp(void)
 {
-    sWarpDestination = gSaveBlock1Ptr->continueGameWarp;
+    gWarpDestination = gSaveBlock1Ptr->continueGameWarp;
 }
 
 void SetContinueGameWarpToHealLocation(u8 healLocationId)
@@ -1317,9 +1322,9 @@ u16 GetCurrLocationDefaultMusic(void)
 // Touched up for dynamic map refactor 261222
 u16 GetWarpDestinationMusic(bool32 useWarpData)
 {
-    u16 music = GetLocationMusic(&sWarpDestination, TRUE);
+    u16 music = GetLocationMusic(&gWarpDestination, TRUE);
 	//Handle Dynamic Map Music
-	DebugPrintf("GetWarpDestinationMusic()\n sWarpDestination Data XXX\nmapGroup: %d\nmapNum: %d\nwarpId: %d\nx: %d\ny: %d\n", sWarpDestination.mapGroup, sWarpDestination.mapNum, sWarpDestination.warpId, sWarpDestination.x, sWarpDestination.y);
+	DebugPrintf("GetWarpDestinationMusic()\n gWarpDestination Data XXX\nmapGroup: %d\nmapNum: %d\nwarpId: %d\nx: %d\ny: %d\n", gWarpDestination.mapGroup, gWarpDestination.mapNum, gWarpDestination.warpId, gWarpDestination.x, gWarpDestination.y);
 	if (music == MUS_DYNAMIC) 
 	{
 		DynamicMap_GetMusic(useWarpData);
@@ -1443,10 +1448,10 @@ void TryFadeOutOldMapMusic(void)
             && VarGet(VAR_SKY_PILLAR_STATE) == 2
             && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_SOOTOPOLIS_CITY)
             && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_SOOTOPOLIS_CITY)
-            && sWarpDestination.mapGroup == MAP_GROUP(MAP_SOOTOPOLIS_CITY)
-            && sWarpDestination.mapNum == MAP_NUM(MAP_SOOTOPOLIS_CITY)
-            && sWarpDestination.x == 29
-            && sWarpDestination.y == 53)
+            && gWarpDestination.mapGroup == MAP_GROUP(MAP_SOOTOPOLIS_CITY)
+            && gWarpDestination.mapNum == MAP_NUM(MAP_SOOTOPOLIS_CITY)
+            && gWarpDestination.x == 29
+            && gWarpDestination.y == 53)
             return;
         FadeOutMapMusic(GetMapMusicFadeoutSpeed());
     }
@@ -2189,9 +2194,12 @@ void CB2_ReturnToFieldFadeFromBlack(void)
 // to appear on game load & it's already fetching correct data 261224
 static void FieldCB_FadeTryShowMapPopup(void)
 {
-	DebugPrintf("FieldCB_FadeTryShowMapPopup");
-    if (gMapHeader.showMapName == TRUE && SecretBaseMapPopupEnabled() == TRUE)
-        ShowMapNamePopup();
+	// CS I just always want it to show on game load...
+	// I also dont want to continue using / worrying about the showMapName
+	// field in the map header 261224
+	ShowMapNamePopup();
+//    if (gMapHeader.showMapName == TRUE && SecretBaseMapPopupEnabled() == TRUE)
+//        ShowMapNamePopup();
     FieldCB_WarpExitFadeFromBlack();
 }
 
@@ -2437,15 +2445,25 @@ static bool32 LoadMapInStepsLocal(u8 *state, bool32 a2)
         (*state)++;
         break;
     case 11:
-        if (ShouldRunMapPreview() && CurrentMapHasPreviewScreen(MPS_TYPE_FADE_IN) == TRUE)
-        {
-            MapPreview_LoadGfx(gMapHeader.regionMapSectionId);
-            RunMapPreviewScreenFadeIn(gMapHeader.regionMapSectionId);
-        }
-        else if (gMapHeader.showMapName == TRUE && SecretBaseMapPopupEnabled() == TRUE) {
-			// This is apparently only called on warps
-            ShowMapNamePopup();
+		// This is the map popup stuff for map loading via warps
+		// I am disabling the frlg map preview screens (pretty but meh)
+		// What I want is if the location changes then show it otherwise
+		// no. Note I wrote that helper func CS 261224
+
+		if (ShouldMapNamePopupOnWarp()) {
+			ShowMapNamePopup();
 		}
+
+		// OLD / RHH
+//        if (ShouldRunMapPreview() && CurrentMapHasPreviewScreen(MPS_TYPE_FADE_IN) == TRUE)
+//        {
+//            MapPreview_LoadGfx(gMapHeader.regionMapSectionId);
+//            RunMapPreviewScreenFadeIn(gMapHeader.regionMapSectionId);
+//        }
+//        else if (gMapHeader.showMapName == TRUE && SecretBaseMapPopupEnabled() == TRUE) {
+//			// This is apparently only called on warps
+//            ShowMapNamePopup();
+//		}
         (*state)++;
         break;
     case 12:
@@ -3965,7 +3983,7 @@ static bool32 SetUpScrollSceneForCredits(u8 *state, u8 unused)
         sCreditsOverworld_CmdIndex++;
         warp.x = sCreditsOverworld_Script[sCreditsOverworld_CmdIndex].unk_0;
         warp.y = sCreditsOverworld_Script[sCreditsOverworld_CmdIndex].unk_2;
-        sWarpDestination = warp;
+        gWarpDestination = warp;
         sCreditsOverworld_CmdLength = sCreditsOverworld_Script[sCreditsOverworld_CmdIndex].unk_4;
         WarpIntoMap();
         gPaletteFade.bufferTransferDisabled = TRUE;
@@ -4110,4 +4128,35 @@ static void Task_OvwldCredits_WaitFade(u8 taskId)
         SetMainCallback2(CB2_LoadMap);
         DestroyTask(taskId);
     }
+}
+
+// This seemed the easier solution than writing a new EWRAM
+// copy of sLastMapSectionId which was getting overwritten so now
+// I'll just manually handle every edge case with this - ugh 261224
+static bool32 ShouldMapNamePopupOnWarp()
+{
+
+	mapsec_u16_t dest = gMapHeader.regionMapSectionId;
+	
+	// Intended functionality is to only show map name popups when
+	// the actual map section / name changes so this is an
+	// inclusive list of times I explicitly want the popup to show
+	
+	// All dynamic maps are handled by helper func
+	if (dest == MAPSEC_DYNAMIC) {
+		return DynamicMap_ShouldMapNamePopupOnWarp();
+	}
+
+	// Schola from Alba
+	if (dest == MAPSEC_SCHOLA) {
+		return TRUE;
+	}
+
+	// NOTE for future: This will cause problems when you have multiple 
+	// indoor maps with the same mapsec, a cave for example with 
+	// mutliple rooms all MAPSEC_CAVE will popup every time you enter
+	// that map. Maybe then use the showMapPopup header bool idk 261224
+
+	// Most warps should not show pop up so default is FALSE
+	return FALSE;
 }

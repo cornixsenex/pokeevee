@@ -1,34 +1,11 @@
 
-#DYNAMIC MAP POPUPS
-Map names are popping up when not neccesary (nearly every single transition)
-called in 3 places:
-	LoadMapFromCameraTransition()
-		>Normal Transitions between maps
-	FieldCB_FadeTryShowMapPopup()
-		>Load Game
-	LoadMapInStepsLocal()
-		>Warps
-NOW: I have the correct location (I think!) to call the dyanmic map helper. Need to write the exceptions for via florea / alba
-Currently testing if x,y is from last map or dest map for doc (not super important in this case but going forward will be)
+Test Bed elevations in Leaf and Player House
 
 #DYNAMIC MUSIC
 Dynamic Map music is not working
 	On transition to dynamic map nothing plays
 	On transition from dynamic map cantina music plays
 Dynamic weather is apparently working correctly
-
-
-Between Via Florea and Dynamic ALba overworld.c 1630 errorf
-	>GetLocationMusic()
-	>func is only called in overworld.c
-	>called in two locations: GetCurrLocationDefaultMusic() and GetWarpDestinationMusic()
-	>both also called only on overworld.c
-	>GetWarpDestinationMusic() calls:
-		>TransitionMapMusic()
-			>scripted dynamic map transitions
-			>auto transitions on start / stop surf (deprecated)
-			>LoadMapFromCameraTransition
-		>TryFadeOutOldMapMusic()
 
 
 Test dynamic popup, music, weather (set florea to rain for test)
