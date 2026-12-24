@@ -64,7 +64,7 @@ enum {
 extern struct WarpData gLastUsedWarp;
 extern struct LinkPlayerObjectEvent gLinkPlayerObjectEvents[4];
 
-extern struct WarpData sWarpDestination;
+extern struct WarpData sWarpDestination; // Cornix for dynamic maps
 
 extern u16 *gOverworldTilemapBuffer_Bg2;
 extern u16 *gOverworldTilemapBuffer_Bg1;

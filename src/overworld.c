@@ -188,7 +188,9 @@ static void CB1_OverworldLink(void);
 static void SetKeyInterceptCallback(u16 (*func)(u32));
 static void SetFieldVBlankCallback(void);
 static void FieldClearVBlankHBlankCallbacks(void);
-//static void TransitionMapMusic(void); - CS moved to include/overworld.h for DynamicMaps show popup on start / end surfing (Lake Ira)
+// CS moved to header - DynamicMaps scripted sub map transitions and
+// transition on start / end surfing (Lake Ira)
+//static void TransitionMapMusic(void); 
 static u8 GetAdjustedInitialTransitionFlags(struct InitialPlayerAvatarState *playerStruct, u16 metatileBehavior, enum MapType mapType);
 static enum Direction GetAdjustedInitialDirection(struct InitialPlayerAvatarState *playerStruct, u8 transitionFlags, u16 metatileBehavior, enum MapType mapType);
 static u16 GetCenterScreenMetatileBehavior(void);
@@ -222,6 +224,10 @@ s16 gTimeUpdateCounter; // playTimeVBlanks will eventually overflow, so this is 
 // EWRAM vars
 EWRAM_DATA static u8 sObjectEventLoadFlag = 0;
 EWRAM_DATA struct WarpData gLastUsedWarp = {0};
+
+//CS removed static to access sWarpDestination from dynamic_map funcs
+EWRAM_DATA struct WarpData sWarpDestination = {0};  // init new warp position
+
 EWRAM_DATA static struct WarpData sFixedDiveWarp = {0};
 EWRAM_DATA static struct WarpData sFixedHoleWarp = {0};
 EWRAM_DATA static mapsec_u16_t sLastMapSectionId = 0;
@@ -390,8 +396,6 @@ static void (*const sMovementStatusHandler[])(struct LinkPlayerObjectEvent *, st
     MovementStatusHandler_TryAdvanceScript,
 };
 
-//Note cornix did this to access sWarpDestination from dynamic region_map.c funcs
-struct WarpData sWarpDestination = {0};  // init new warp position
 
 // code
 void DoWhiteOut(void)
@@ -672,11 +676,9 @@ struct MapHeader const *const GetDestinationWarpMapHeader(void)
     return Overworld_GetMapHeaderByGroupAndId(sWarpDestination.mapGroup, sWarpDestination.mapNum);
 }
 
-//NOTE: Cornix Custom hack warp map name popup touched  this function - added the bool32 check
-static void LoadCurrentMapData(bool32 updateLastMapSec)
+static void LoadCurrentMapData(void)
 {
-	if (updateLastMapSec)
-		sLastMapSectionId = gMapHeader.regionMapSectionId;
+    sLastMapSectionId = gMapHeader.regionMapSectionId;
     gMapHeader = *Overworld_GetMapHeaderByGroupAndId(gSaveBlock1Ptr->location.mapGroup, gSaveBlock1Ptr->location.mapNum);
     gSaveBlock1Ptr->mapLayoutId = gMapHeader.mapLayoutId;
     gMapHeader.mapLayout = GetMapLayout(gMapHeader.mapLayoutId);
@@ -714,7 +716,7 @@ static void SetPlayerCoordsFromWarp(void)
 void WarpIntoMap(void)
 {
     ApplyCurrentWarp();
-    LoadCurrentMapData(TRUE); //CornixCustom
+    LoadCurrentMapData();
     SetPlayerCoordsFromWarp();
 }
 
@@ -942,7 +944,7 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
 
 		// Cornix added this block to handle edge cases where I want the map to
 		else if (sLastMapSectionId == MAPSEC_DYNAMIC) {
-			if DynamicMap_ShouldMapNamePopup(gMapHeader.regionMapSectionId, sLastMapSectionId) {
+			if (DynamicMap_ShouldMapNamePopup(gMapHeader.regionMapSectionId, sLastMapSectionId)) {
 				ShowMapNamePopup();
 			}
 		}
@@ -962,7 +964,7 @@ static void LoadMapFromWarp(bool32 a1)
     bool8 isOutdoors;
     bool8 isIndoors;
 
-    LoadCurrentMapData(FALSE); //Cornix Custom
+    LoadCurrentMapData();
     if (!(sObjectEventLoadFlag & SKIP_OBJECT_EVENT_LOAD))
     {
         if (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR)
@@ -1266,7 +1268,6 @@ u16 GetLocationMusic(struct WarpData *warp, bool32 isWarp)
     {
         DebugPrintf("GetLocationMusic is DYNAMIC");
         if (isWarp) {
-			errorf("GetLocationMusic is trying to access a dynamic warp map - should be handled by GetWarpDestinationMusic()");
             return DynamicMap_GetMusic(TRUE);
 		}
         else 
@@ -1392,10 +1393,12 @@ void TransitionMapMusic(void)
         newMusic = GetNightMusicFromTrack(newMusic);
         if (newMusic != currentMusic)
         {
-            if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_MACH_BIKE | PLAYER_AVATAR_FLAG_ACRO_BIKE))
-                FadeOutAndFadeInNewMapMusic(newMusic, 4, 4);
-            else
-                FadeOutAndPlayNewMapMusic(newMusic, 8);
+			// I dont have bike music so I just removed that check
+			FadeOutAndPlayNewMapMusic(newMusic, 8);
+          //  if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_MACH_BIKE | PLAYER_AVATAR_FLAG_ACRO_BIKE))
+          //      FadeOutAndFadeInNewMapMusic(newMusic, 4, 4);
+          //  else
+          //      FadeOutAndPlayNewMapMusic(newMusic, 8);
         }
     }
 }

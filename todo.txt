@@ -1,3 +1,13 @@
+
+Map names are loading the correct string and (probably) background
+Map names are popping up when not neccesary (nearly every single transition)
+Crashes / errors are fixed (?)
+Dynamic Map music is not working
+	On transition to dynamic map nothing plays
+	On transition from dynamic map cantina music plays
+Dynamic weather is apparently working correctly
+
+
 Between Via Florea and Dynamic ALba overworld.c 1630 errorf
 	>GetLocationMusic()
 	>func is only called in overworld.c
@@ -10,7 +20,6 @@ Between Via Florea and Dynamic ALba overworld.c 1630 errorf
 			>LoadMapFromCameraTransition
 		>TryFadeOutOldMapMusic()
 
-NOTE: This is a whole can of worms tbh you should probably start over from rhh and re-build the entire system I dont fully understand wtf I was doing or why or what I need to actually do to get this to work - sorry
 
 Test dynamic popup, music, weather (set florea to rain for test)
 Test debug map warp to dynamic map
