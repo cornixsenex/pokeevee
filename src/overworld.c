@@ -900,15 +900,16 @@ bool8 SetDiveWarpDive(u16 x, u16 y)
     return SetDiveWarp(CONNECTION_DIVE, x, y);
 }
 
+// Cornix modified to support the dynamic music transitions
+// Removed Battle frontier check and moved TransitionMapMusic() call
+// after ApplyCurrentWarp() so the warps are actually updated
 void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
 {
     SetWarpDestination(mapGroup, mapNum, WARP_ID_NONE, -1, -1);
+    ApplyCurrentWarp(); // Must be BEFORE TransitionMapMusic()
+	
+	TransitionMapMusic();// Moved after ApplyCurrentWarp()
 
-    // Dont transition map music between BF Outside West/East
-    if (gMapHeader.regionMapSectionId != MAPSEC_BATTLE_FRONTIER)
-        TransitionMapMusic();
-
-    ApplyCurrentWarp();
     LoadCurrentMapData();
     LoadObjEventTemplatesFromHeader();
     TrySetMapSaveWarpStatus();
@@ -941,6 +942,7 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     DoCurrentWeather();
     ResetFieldTasksArgs();
     RunOnResumeMapScript();
+
 
     if (OW_HIDE_REPEAT_MAP_POPUP)
     {
@@ -1353,9 +1355,10 @@ void Overworld_ClearSavedMusic(void)
     gSaveBlock1Ptr->savedMusic = MUS_DUMMY;
 }
 
+// This func is only being called by camera transitions not warps
+// Cornix modified / simplified (removed auto bike and surf music) 261224
 void TransitionMapMusic(void)
 {
-	// This func is only being called by camera transitions not warps
     if (gDisableMapMusicChangeOnMapLoad == MUSIC_DISABLE_STOP)
     {
         StopMapMusic();
@@ -1368,24 +1371,9 @@ void TransitionMapMusic(void)
     {
         u16 newMusic = GetWarpDestinationMusic();
         u16 currentMusic = GetCurrentMapMusic();
-        //Here was Auto-Surf Music 
-        DebugPrintf("Assigned TransitionMapMusic\nnewMusic: %d\ncurrentMusic: %d", newMusic, currentMusic);
-//        if (newMusic != MUS_ABNORMAL_WEATHER && newMusic != MUS_NONE)
-//        {
-//            if (currentMusic == MUS_UNDERWATER || currentMusic == (IS_FRLG ? MUS_RG_SURF : MUS_SURF))
-//                return;
-//            if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
-//                newMusic = (IS_FRLG ? MUS_RG_SURF : MUS_SURF);
-//        }
-        newMusic = GetNightMusicFromTrack(newMusic);
         if (newMusic != currentMusic)
         {
-			// I dont have bike music so I just removed that check
 			FadeOutAndPlayNewMapMusic(newMusic, 8);
-          //  if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_MACH_BIKE | PLAYER_AVATAR_FLAG_ACRO_BIKE))
-          //      FadeOutAndFadeInNewMapMusic(newMusic, 4, 4);
-          //  else
-          //      FadeOutAndPlayNewMapMusic(newMusic, 8);
         }
     }
 }
@@ -1415,7 +1403,6 @@ u8 GetMapMusicFadeoutSpeed(void)
 
 void TryFadeOutOldMapMusic(void)
 {
-    DebugPrintf("TryFadeOutOldMapMusic()");
     u16 currentMusic = GetCurrentMapMusic();
     u16 warpMusic = GetNightMusicFromTrack(GetWarpDestinationMusic());
     DebugPrintf("TryFadeOutOldMapMusic - \ncurrentMusic: %d\nwarpMusic: %d\n", currentMusic, warpMusic);

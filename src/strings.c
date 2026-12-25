@@ -1264,6 +1264,8 @@ const u8 gText_Scylla[] = _("SCYLLA");
 //Charybdis
 const u8 gText_Charybdis[] = _("CHARYBDIS");
 
+const u8 gText_DynamicMapError[] = _("DYNAMIC ERROR");
+
 ALIGNED(4) const u8 gText_Ghost[] = _("GHOST");
 const u8 gText_Boulderbadge[] = _("BOULDERBADGE");
 const u8 gText_Cascadebadge[] = _("CASCADEBADGE");

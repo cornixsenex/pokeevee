@@ -75,5 +75,3 @@ mudskipper13
 	>fix DNS tinting field pics
 jorts
 	>Gerudo valley midi
-PurrfectDoodle
-	>FRLG Font

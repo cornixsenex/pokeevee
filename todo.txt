@@ -1,26 +1,3 @@
-#DYNAMIC MUSIC
-Improvement on camera transitions
-	>to is cantina
-	>from is corect5
-
-Warps seem to be working now :D
-
-Warps:
-	>GetWarpDestinationMusic()
-	>GetLocationMusic()
-	>The warp
-	>GetLocationMusic() again
-Camera Transitions:
-	>GetWarpDestinationMusic()
-	GetLocationMusic()
-
-The issue is I think the dynamic map is being resolved incorrectly on camera transitions to dynamic but only on music? IDK
-I think what's happening is it's just being re-called multiple times and getting confused or smth
-For example it's currently saying the map is Via Florea so yeah
-
-
-Test dynamic popup, music, weather (set florea to rain for test)
-Test debug map warp to dynamic map
 Start work on encounter tables (and then dynamics)
 
 Story scripts (docs/story/var_story.txt)

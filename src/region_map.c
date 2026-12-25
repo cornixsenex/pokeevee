@@ -1916,6 +1916,8 @@ u8 *GetMapNameGeneric(u8 *dest, mapsec_u16_t mapSecId)
 
     switch (mapSecId)
     {
+	case MAPSEC_ERROR:
+		return StringCopy(dest, gText_DynamicMapError);
     case MAPSEC_DYNAMIC:
         return StringCopy(dest, gText_Ferry);
     case MAPSEC_SECRET_BASE:

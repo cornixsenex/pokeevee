@@ -2258,6 +2258,9 @@ extern const u8 gText_Aglaopheme[];
 extern const u8 gText_Scylla[];
 extern const u8 gText_Charybdis[];
 
+// Error text for dynamic map returning bad data
+extern const u8 gText_DynamicMapError[];
+
 // CUSTOMS END
 
 #endif // GUARD_STRINGS_H
