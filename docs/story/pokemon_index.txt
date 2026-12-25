@@ -281,6 +281,11 @@ Nidea (d = 2-3, n = 6-10)
 	                   
 
 Via Florea (d = 3-5, n = 5-8)
+	spearow (d)
+	tailow  (d)
+	patrat (n)
+	hoothoot  (n)
+
 	sentret   (d)
 	zigzagoon (n)
 	
@@ -294,10 +299,6 @@ Via Florea (d = 3-5, n = 5-8)
 	ledyba   (d)
 	spinarak (n)
 	
-	spearow (d)
-	tailow  (d)
-	patrat (n)
-	hoothoot  (n)
 	
 	snivy (r)          1, 1 (2)
 

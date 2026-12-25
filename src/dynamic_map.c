@@ -1,6 +1,7 @@
 #include "global.h"
 
 #include "dynamic_map.h"
+#include "wild_encounter.h"
 
 #include "overworld.h"
 #include "constants/map_event_ids.h"
@@ -94,6 +95,48 @@ enum OverworldWeather DynamicMap_GetWeather(void)
 	return sDynamicMapInfo[id].weather;
 }
 
+// Note that this may require you to create empty maps to correspond with each dynamic map section. struct WildPokemonHeader contains just mapGroup and mapNum and I dont want to modify it too much. Creating empty maps isn't really that big of a deal either CS 261225
+u16 DyanmicMap_GetWildMonHeaderId(void)
+{
+	enum DynamicMapID id = GetDynamicMapID(FALSE);
+
+	struct WarpData location;
+
+	switch (id) {
+		case DYNMAP_VIA_FLOREA:
+			location.mapGroup = MAP_GROUP(MAP_VIA_FLOREA);
+			location.mapNum = MAP_NUM(MAP_VIA_FLOREA);
+			break;
+
+		case DYNMAP_ALBA:
+			location.mapGroup = MAP_GROUP(MAP_ALBA);
+			location.mapNum = MAP_NUM(MAP_ALBA);
+			break;
+
+		default:
+			errorf("DynamicMap_GetWildMonHeaderId id is OOB");
+			location.mapGroup = MAP_GROUP(MAP_VIA_FLOREA);
+			location.mapNum = MAP_NUM(MAP_VIA_FLOREA);
+			break;
+	}
+
+
+	u16 i;
+	for (i = 0; ; i++) 
+	{
+        const struct WildPokemonHeader *wildHeader = &gWildMonHeaders[i];
+        if (wildHeader->mapGroup == MAP_GROUP(MAP_UNDEFINED))
+            break;
+
+        if (gWildMonHeaders[i].mapGroup == location.mapGroup &&
+            gWildMonHeaders[i].mapNum == location.mapNum) {
+			return i;
+		}
+	}
+
+	return HEADER_NONE;
+}
+
 // ================================== //
 // GLOBAL HELPERS
 // ================================== //
@@ -171,6 +214,14 @@ bool32 DynamicMap_ShouldMapNamePopupOnWarp(void)
 	return FALSE;
 }
 
+bool32 DynamicMap_IsCurrMapDynamic()
+{
+	if (GetDynamicMapID(FALSE) != DYNMAP_NONE)
+		return TRUE;
+
+	return FALSE;
+}
+
 // ================================== //
 // MASTER DETERMINER
 // ================================== //
@@ -205,7 +256,7 @@ enum DynamicMapID GetDynamicMapID(bool32 useWarpInfo)
 	}
 
 	// Fallback to DYNMAP_NONE to indicate something went wrong (fail loudly!)
-	errorf("\nReturning DYNMAP_NONE\ngroup: %d\n map: %d", mapGroup, mapNum);
+//	errorf("\nReturning DYNMAP_NONE\ngroup: %d\n map: %d", mapGroup, mapNum);
 	return DYNMAP_NONE;
 
 }

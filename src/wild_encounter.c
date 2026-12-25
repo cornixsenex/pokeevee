@@ -2,6 +2,7 @@
 #include "battle_setup.h"
 #include "battle_pike.h"
 #include "battle_pyramid.h"
+#include "dynamic_map.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "fieldmap.h"
@@ -424,6 +425,10 @@ u8 ChooseWildMonLevel(const struct WildPokemon *wildPokemon, u8 wildMonIndex, en
 u16 GetCurrentMapWildMonHeaderId(void)
 {
     u16 i;
+
+	if (DynamicMap_IsCurrMapDynamic()) {
+		return DyanmicMap_GetWildMonHeaderId();
+	}
 
     for (i = 0; ; i++)
     {
