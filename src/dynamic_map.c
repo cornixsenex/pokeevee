@@ -34,8 +34,7 @@ struct DynamicMapData
 static enum DynamicMapID GetDynamicMapID(bool32 useWarpInfo);
 static enum DynamicMapID GetDynamicMapID_Alba(s16 x, s16 y);
 
-// OMG big helper idk if this exists already I'll ask rhh but yeah
-static bool32 IsMapEqual(s8 mapGroup, s8 mapNum, s32 mapTest);
+static bool32 MapMatches(s8 group, s8 num, s32 target);
 
 // ================================== //
 // STATIC DATA INITIALIZATION  //
@@ -165,7 +164,7 @@ bool32 DynamicMap_ShouldMapNamePopupOnWarp(void)
 {
 
 	// Enter Alba from Schola
-	if (IsMapEqual(gWarpDestination.mapGroup, gWarpDestination.mapNum, MAP_ALBA) && gWarpDestination.warpId == WARP_ID_ALBA_SCHOOL_DOOR)
+	if (MapMatches(gWarpDestination.mapGroup, gWarpDestination.mapNum, MAP_ALBA) && gWarpDestination.warpId == WARP_ID_ALBA_SCHOOL_DOOR)
 			return TRUE;
 
 	// Default is no
@@ -201,7 +200,7 @@ enum DynamicMapID GetDynamicMapID(bool32 useWarpInfo)
 
 	// First fetch the actual map, then use xy coords to determine "SubMap"
 
-	if (mapGroup == MAP_GROUP(MAP_ALBA) && mapNum == MAP_NUM(MAP_ALBA)) {
+	if (MapMatches(mapGroup, mapNum, MAP_ALBA)) {
 		return GetDynamicMapID_Alba(x, y);
 	}
 
@@ -235,10 +234,9 @@ static enum DynamicMapID GetDynamicMapID_Alba(s16 x, s16 y)
 // MISC STATIC HELPER DEFINITIONS     //
 // ================================== //
 
-static bool32 IsMapEqual(s8 mapGroup, s8 mapNum, s32 mapTest)
+static bool32 MapMatches(s8 group, s8 num, s32 target)
 {
-	if (mapGroup == MAP_GROUP(mapTest) &&
-		  mapNum == MAP_NUM(mapTest))
+	if (group == MAP_GROUP(target) && num == MAP_NUM(target))
 		return TRUE;
 
 	return FALSE;
