@@ -16,11 +16,18 @@
   "object_events": [],
   "warp_events": [
     {
-      "x": -6,
-      "y": 3,
+      "x": 4,
+      "y": 5,
       "elevation": 0,
-      "dest_map": "MAP_NEW_MAP1",
-      "dest_warp_id": "0"
+      "dest_map": "MAP_ALBA",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 3,
+      "y": 5,
+      "elevation": 0,
+      "dest_map": "MAP_ALBA",
+      "dest_warp_id": "4"
     }
   ],
   "coord_events": [],

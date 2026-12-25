@@ -201,7 +201,7 @@ static void Task_OvwldCredits_FadeOut(u8 taskId);
 static void Task_OvwldCredits_WaitFade(u8 taskId);
 
 // Cornix helper for the warp map name pop ups 261224
-static bool32 ShouldMapNamePopupOnWarp();
+static bool32 ShouldMapNamePopupOnWarp(void);
 
 static u8 sPlayerLinkStates[MAX_LINK_PLAYERS];
 // This callback is called with a player's key code. It then returns an
@@ -1178,77 +1178,79 @@ void SetObjectEventLoadFlag(u8 flag)
     sObjectEventLoadFlag = flag;
 }
 
-static bool16 ShouldLegendaryMusicPlayAtLocation(struct WarpData *warp)
-{
-    if (!FlagGet(FLAG_SYS_WEATHER_CTRL))
-        return FALSE;
-    if (warp->mapGroup == 0)
-    {
-        switch (warp->mapNum)
-        {
-        case MAP_NUM(MAP_LILYCOVE_CITY):
-        case MAP_NUM(MAP_MOSSDEEP_CITY):
-        case MAP_NUM(MAP_SOOTOPOLIS_CITY):
-        case MAP_NUM(MAP_EVER_GRANDE_CITY):
-        case MAP_NUM(MAP_ROUTE124):
-        case MAP_NUM(MAP_ROUTE125):
-        case MAP_NUM(MAP_ROUTE126):
-        case MAP_NUM(MAP_ROUTE127):
-        case MAP_NUM(MAP_ROUTE128):
-            return TRUE;
-        default:
-            //if (VarGet(VAR_SOOTOPOLIS_CITY_STATE) < 4)
-            //    return FALSE;
-            switch (warp->mapNum)
-            {
-            case MAP_NUM(MAP_ROUTE129):
-            case MAP_NUM(MAP_ROUTE130):
-            case MAP_NUM(MAP_ROUTE131):
-                return TRUE;
-            }
-        }
-    }
-    return FALSE;
-}
+// CORNIX doesnt need these 261224
 
-static bool16 NoMusicInSootopolisWithLegendaries(struct WarpData *warp)
-{
-    if (VarGet(VAR_SKY_PILLAR_STATE) != 1)
-        return FALSE;
-    else if (warp->mapGroup != MAP_GROUP(MAP_SOOTOPOLIS_CITY))
-        return FALSE;
-    else if (warp->mapNum == MAP_NUM(MAP_SOOTOPOLIS_CITY))
-        return TRUE;
-    else
-        return FALSE;
-}
+//static bool16 ShouldLegendaryMusicPlayAtLocation(struct WarpData *warp)
+//{
+//    if (!FlagGet(FLAG_SYS_WEATHER_CTRL))
+//        return FALSE;
+//    if (warp->mapGroup == 0)
+//    {
+//        switch (warp->mapNum)
+//        {
+//        case MAP_NUM(MAP_LILYCOVE_CITY):
+//        case MAP_NUM(MAP_MOSSDEEP_CITY):
+//        case MAP_NUM(MAP_SOOTOPOLIS_CITY):
+//        case MAP_NUM(MAP_EVER_GRANDE_CITY):
+//        case MAP_NUM(MAP_ROUTE124):
+//        case MAP_NUM(MAP_ROUTE125):
+//        case MAP_NUM(MAP_ROUTE126):
+//        case MAP_NUM(MAP_ROUTE127):
+//        case MAP_NUM(MAP_ROUTE128):
+//            return TRUE;
+//        default:
+//            //if (VarGet(VAR_SOOTOPOLIS_CITY_STATE) < 4)
+//            //    return FALSE;
+//            switch (warp->mapNum)
+//            {
+//            case MAP_NUM(MAP_ROUTE129):
+//            case MAP_NUM(MAP_ROUTE130):
+//            case MAP_NUM(MAP_ROUTE131):
+//                return TRUE;
+//            }
+//        }
+//    }
+//    return FALSE;
+//}
 
-static bool16 IsInfiltratedWeatherInstitute(struct WarpData *warp)
-{
-    if (VarGet(VAR_WEATHER_INSTITUTE_STATE))
-        return FALSE;
-    else if (warp->mapGroup != MAP_GROUP(MAP_ROUTE119_WEATHER_INSTITUTE_1F))
-        return FALSE;
-    else if (warp->mapNum == MAP_NUM(MAP_ROUTE119_WEATHER_INSTITUTE_1F)
-     || warp->mapNum == MAP_NUM(MAP_ROUTE119_WEATHER_INSTITUTE_2F))
-        return TRUE;
-    else
-        return FALSE;
-}
+//static bool16 NoMusicInSootopolisWithLegendaries(struct WarpData *warp)
+//{
+//    if (VarGet(VAR_SKY_PILLAR_STATE) != 1)
+//        return FALSE;
+//    else if (warp->mapGroup != MAP_GROUP(MAP_SOOTOPOLIS_CITY))
+//        return FALSE;
+//    else if (warp->mapNum == MAP_NUM(MAP_SOOTOPOLIS_CITY))
+//        return TRUE;
+//    else
+//        return FALSE;
+//}
 
-static bool16 IsInfiltratedSpaceCenter(struct WarpData *warp)
-{
-    if (VarGet(VAR_MOSSDEEP_CITY_STATE) == 0)
-        return FALSE;
-    else if (VarGet(VAR_MOSSDEEP_CITY_STATE) > 2)
-        return FALSE;
-    else if (warp->mapGroup != MAP_GROUP(MAP_MOSSDEEP_CITY_SPACE_CENTER_1F))
-        return FALSE;
-    else if (warp->mapNum == MAP_NUM(MAP_MOSSDEEP_CITY_SPACE_CENTER_1F)
-     || warp->mapNum == MAP_NUM(MAP_MOSSDEEP_CITY_SPACE_CENTER_2F))
-        return TRUE;
-    return FALSE;
-}
+//static bool16 IsInfiltratedWeatherInstitute(struct WarpData *warp)
+//{
+//    if (VarGet(VAR_WEATHER_INSTITUTE_STATE))
+//        return FALSE;
+//    else if (warp->mapGroup != MAP_GROUP(MAP_ROUTE119_WEATHER_INSTITUTE_1F))
+//        return FALSE;
+//    else if (warp->mapNum == MAP_NUM(MAP_ROUTE119_WEATHER_INSTITUTE_1F)
+//     || warp->mapNum == MAP_NUM(MAP_ROUTE119_WEATHER_INSTITUTE_2F))
+//        return TRUE;
+//    else
+//        return FALSE;
+//}
+//
+//static bool16 IsInfiltratedSpaceCenter(struct WarpData *warp)
+//{
+//    if (VarGet(VAR_MOSSDEEP_CITY_STATE) == 0)
+//        return FALSE;
+//    else if (VarGet(VAR_MOSSDEEP_CITY_STATE) > 2)
+//        return FALSE;
+//    else if (warp->mapGroup != MAP_GROUP(MAP_MOSSDEEP_CITY_SPACE_CENTER_1F))
+//        return FALSE;
+//    else if (warp->mapNum == MAP_NUM(MAP_MOSSDEEP_CITY_SPACE_CENTER_1F)
+//     || warp->mapNum == MAP_NUM(MAP_MOSSDEEP_CITY_SPACE_CENTER_2F))
+//        return TRUE;
+//    return FALSE;
+//}
 
 static const u16 sNightMusicTable[END_MUS - START_MUS] =
 {
@@ -1264,32 +1266,15 @@ static u16 GetNightMusicFromTrack(u16 track)
     return track;
 }
 
-u16 GetLocationMusic(struct WarpData *warp, bool32 isWarp)
+// Cornix modifed / simplified. I dont need any of the vanilla exceptions and my hack has no night music
+u16 GetLocationMusic(struct WarpData *warp)
 {
-    if (NoMusicInSootopolisWithLegendaries(warp) == TRUE)
-        return MUS_NONE;
-    else if (ShouldLegendaryMusicPlayAtLocation(warp) == TRUE)
-        return MUS_ABNORMAL_WEATHER;
-    else if (IsInfiltratedSpaceCenter(warp) == TRUE)
-        return MUS_ENCOUNTER_MAGMA;
-    else if (IsInfiltratedWeatherInstitute(warp) == TRUE)
-        return MUS_MT_CHIMNEY;
-	else if (gMapHeader.regionMapSectionId == MAPSEC_DYNAMIC)
-    {
-        DebugPrintf("GetLocationMusic is DYNAMIC");
-        if (isWarp) {
-            return DynamicMap_GetMusic(TRUE);
-		}
-        else 
-            return DynamicMap_GetMusic(FALSE);
-    }
-    else {
-		const struct MapHeader *mapHeader = Overworld_GetMapHeaderByGroupAndId(warp->mapGroup, warp->mapNum);
-		if (mapHeader->nightMusic != MUS_NONE && GetTimeOfDay() == TIME_NIGHT)
-			return mapHeader->nightMusic;
-		
-		return mapHeader->music;
-	}
+	const struct MapHeader *mapHeader = Overworld_GetMapHeaderByGroupAndId(warp->mapGroup, warp->mapNum);
+
+	if (mapHeader->music == MUS_DYNAMIC)
+		return DynamicMap_GetMusic(warp);
+	
+	return mapHeader->music;
 }
 
 u16 GetCurrLocationDefaultMusic(void)
@@ -1304,7 +1289,7 @@ u16 GetCurrLocationDefaultMusic(void)
      && GetSavedWeather() == WEATHER_SANDSTORM)
         return MUS_DESERT;
 
-    music = GetLocationMusic(&gSaveBlock1Ptr->location, FALSE);
+    music = GetLocationMusic(&gSaveBlock1Ptr->location);
     if (music != MUS_ROUTE118)
     {
         return music;
@@ -1318,19 +1303,11 @@ u16 GetCurrLocationDefaultMusic(void)
     }
 }
 
-// Cornix touched to hack dynamic music system
-// Touched up for dynamic map refactor 261222
-u16 GetWarpDestinationMusic(bool32 useWarpData)
+// CS removed the Route118 check
+// NOTE: dynamic music is resolved by GetLocationMusic()
+u16 GetWarpDestinationMusic(void)
 {
-    u16 music = GetLocationMusic(&gWarpDestination, TRUE);
-	//Handle Dynamic Map Music
-	DebugPrintf("GetWarpDestinationMusic()\n gWarpDestination Data XXX\nmapGroup: %d\nmapNum: %d\nwarpId: %d\nx: %d\ny: %d\n", gWarpDestination.mapGroup, gWarpDestination.mapNum, gWarpDestination.warpId, gWarpDestination.x, gWarpDestination.y);
-	if (music == MUS_DYNAMIC) 
-	{
-		DynamicMap_GetMusic(useWarpData);
-	}
-	DebugPrintf("Warp Dest Music: %d", music);
-	return music;
+   return GetLocationMusic(&gWarpDestination);
 }
 
 void Overworld_ResetMapMusic(void)
@@ -1378,7 +1355,7 @@ void Overworld_ClearSavedMusic(void)
 
 void TransitionMapMusic(void)
 {
-//    DebugPrintf("Top TransitionMapMusic()");
+	// This func is only being called by camera transitions not warps
     if (gDisableMapMusicChangeOnMapLoad == MUSIC_DISABLE_STOP)
     {
         StopMapMusic();
@@ -1389,7 +1366,7 @@ void TransitionMapMusic(void)
 
     if (FlagGet(FLAG_DONT_TRANSITION_MUSIC) != TRUE)
     {
-        u16 newMusic = GetWarpDestinationMusic(FALSE);
+        u16 newMusic = GetWarpDestinationMusic();
         u16 currentMusic = GetCurrentMapMusic();
         //Here was Auto-Surf Music 
         DebugPrintf("Assigned TransitionMapMusic\nnewMusic: %d\ncurrentMusic: %d", newMusic, currentMusic);
@@ -1440,7 +1417,7 @@ void TryFadeOutOldMapMusic(void)
 {
     DebugPrintf("TryFadeOutOldMapMusic()");
     u16 currentMusic = GetCurrentMapMusic();
-    u16 warpMusic = GetNightMusicFromTrack(GetWarpDestinationMusic(TRUE));
+    u16 warpMusic = GetNightMusicFromTrack(GetWarpDestinationMusic());
     DebugPrintf("TryFadeOutOldMapMusic - \ncurrentMusic: %d\nwarpMusic: %d\n", currentMusic, warpMusic);
     if (FlagGet(FLAG_DONT_TRANSITION_MUSIC) != TRUE && warpMusic != GetCurrentMapMusic())
     {
@@ -4133,7 +4110,7 @@ static void Task_OvwldCredits_WaitFade(u8 taskId)
 // This seemed the easier solution than writing a new EWRAM
 // copy of sLastMapSectionId which was getting overwritten so now
 // I'll just manually handle every edge case with this - ugh 261224
-static bool32 ShouldMapNamePopupOnWarp()
+static bool32 ShouldMapNamePopupOnWarp(void)
 {
 
 	mapsec_u16_t dest = gMapHeader.regionMapSectionId;

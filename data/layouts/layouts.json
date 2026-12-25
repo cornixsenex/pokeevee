@@ -5803,8 +5803,8 @@
       "name": "NewMap1_Layout",
       "width": 7,
       "height": 6,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Mauville",
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_BrendansMaysHouse",
       "border_filepath": "data/layouts/NewMap1/border.bin",
       "blockdata_filepath": "data/layouts/NewMap1/map.bin",
       "layout_version": "emerald"

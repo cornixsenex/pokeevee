@@ -2,7 +2,7 @@
   "id": "MAP_ALBA_HOUSE",
   "name": "Alba_House",
   "layout": "LAYOUT_ALBA_HOUSE",
-  "music": "MUS_LITTLEROOT",
+  "music": "MUS_FIRE_ON_THE_MOUNTAIN2",
   "region_map_section": "MAPSEC_ALBA",
   "requires_flash": false,
   "weather": "WEATHER_NONE",

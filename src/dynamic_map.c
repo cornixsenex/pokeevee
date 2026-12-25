@@ -59,7 +59,7 @@ static const struct DynamicMapData sDynamicMapInfo[DYNMAP_COUNT] =
 	
 	[DYNMAP_ALBA] = {
 		.weather    = WEATHER_SUNNY,
-		.music      = MUS_LITTLEROOT,
+		.music      = MUS_FIRE_ON_THE_MOUNTAIN2,
 		.mapSection = MAPSEC_ALBA,
 	},
 };
@@ -68,21 +68,26 @@ static const struct DynamicMapData sDynamicMapInfo[DYNMAP_COUNT] =
 // GLOBAL ACCESSORS
 // ================================== //
 
-u16 DynamicMap_GetMusic(bool32 useWarpInfo)
+u16 DynamicMap_GetMusic(struct WarpData *warp)
 {
-	enum DynamicMapID id = GetDynamicMapID(useWarpInfo);
+	enum DynamicMapID id = DYNMAP_NONE;
+	if (warp->warpId == WARP_ID_NONE) {
+		id = GetDynamicMapID(FALSE);
+	} else {
+		id = GetDynamicMapID(TRUE);
+	}
 
 	return sDynamicMapInfo[id].music;
 }
 
-mapsec_u16_t DynamicMap_GetMapSecId()
+mapsec_u16_t DynamicMap_GetMapSecId(void)
 {
 	enum DynamicMapID id = GetDynamicMapID(FALSE);
 
 	return sDynamicMapInfo[id].mapSection;
 }
 
-enum OverworldWeather DynamicMap_GetWeather()
+enum OverworldWeather DynamicMap_GetWeather(void)
 {
 	enum DynamicMapID id = GetDynamicMapID(FALSE);
 
@@ -156,7 +161,7 @@ bool32 DynamicMap_ShouldMapNamePopup(mapsec_u8_t dest, mapsec_u16_t last)
 }
 
 // No parameters needed - just use gWarpDestination
-bool32 DynamicMap_ShouldMapNamePopupOnWarp()
+bool32 DynamicMap_ShouldMapNamePopupOnWarp(void)
 {
 
 	// Enter Alba from Schola
@@ -195,12 +200,13 @@ enum DynamicMapID GetDynamicMapID(bool32 useWarpInfo)
     }
 
 	// First fetch the actual map, then use xy coords to determine "SubMap"
-	
+
 	if (mapGroup == MAP_GROUP(MAP_ALBA) && mapNum == MAP_NUM(MAP_ALBA)) {
 		return GetDynamicMapID_Alba(x, y);
 	}
 
 	// Fallback to DYNMAP_NONE to indicate something went wrong (fail loudly!)
+	errorf("\nReturning DYNMAP_NONE\ngroup: %d\n map: %d", mapGroup, mapNum);
 	return DYNMAP_NONE;
 
 }

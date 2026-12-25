@@ -133,9 +133,9 @@ void SetFlashLevel(s32 flashLevel);
 u8 GetFlashLevel(void);
 void SetCurrentMapLayout(u16 mapLayoutId);
 void SetObjectEventLoadFlag(u8 flag);
-u16 GetLocationMusic(struct WarpData *warp, bool32 isWarp); //Cornix changed for dynamic map / music support - note this is in the header on rhh too should be static but idk
+u16 GetLocationMusic(struct WarpData *warp); //note this is in the header on rhh too should be static but idk
 u16 GetCurrLocationDefaultMusic(void);
-u16 GetWarpDestinationMusic(bool32 useWarpData); //Cornix changed for dynamic music support
+u16 GetWarpDestinationMusic(void); 
 void Overworld_ResetMapMusic(void);
 void Overworld_PlaySpecialMapMusic(void);
 void Overworld_SetSavedMusic(u16 songNum);

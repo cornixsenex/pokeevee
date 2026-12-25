@@ -2,12 +2,12 @@
 #define GUARD_DYNAMIC_MAP_H
 
 // Global Acessors
-u16 DynamicMap_GetMusic(bool32 useWarpInfo);
-mapsec_u16_t DynamicMap_GetMapSecId();
-enum OverworldWeather DynamicMap_GetWeather();
+u16 DynamicMap_GetMusic(struct WarpData *warp);
+mapsec_u16_t DynamicMap_GetMapSecId(void);
+enum OverworldWeather DynamicMap_GetWeather(void);
 
 // Global Helpers
 bool32 DynamicMap_ShouldMapNamePopup(mapsec_u8_t dest, mapsec_u16_t last);
-bool32 DynamicMap_ShouldMapNamePopupOnWarp();
+bool32 DynamicMap_ShouldMapNamePopupOnWarp(void);
 
 #endif // GUARD_DYNAMIC_MAP_H
