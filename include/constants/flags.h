@@ -237,11 +237,11 @@
 #define FLAG_PENDING_DAYCARE_EGG             0xCA // Restore daycare
 #define FLAG_FOOTBALL_FIELD_SETUP            0xCB // Trigger running test setup - clear b4 OnFrame
 #define FLAG_FOOTBALL_FIELD_FINISH           0xCC // Trigger post test scene w/ coach
+#define FLAG_SYS_PAUSE_TIME                  0xCD // Pause time config/overorld.h
+#define FLAG_SYS_START_MENU_CLOCK            0xCE
 
 // BREAK // 
 
-#define FLAG_INTERACTED_WITH_STEVEN_SPACE_CENTER    0xCD
-#define FLAG_ENCOUNTERED_LATIAS_OR_LATIOS    0xCE
 #define FLAG_MET_ARCHIE_METEOR_FALLS         0xCF
 #define FLAG_GOT_BASEMENT_KEY_FROM_WATTSON   0xD0
 #define FLAG_GOT_TM_THUNDERBOLT_FROM_WATTSON 0xD1

@@ -52,6 +52,7 @@
 #include "constants/items.h"
 #include "difficulty.h"
 #include "follower_npc.h"
+#include "fake_rtc.h"
 
 extern const u8 EventScript_ResetAllMapFlags[];
 extern const u8 EventScript_ResetAllMapFlagsFrlg[];
@@ -169,6 +170,16 @@ static void Cornix_InitGameData(void)
 	
 	// Start game with auto run DISABLED
 	gSaveBlock2Ptr->autoRun = FALSE;
+	
+	// Set time to Day and Lock Time
+	FakeRtc_ForwardTimeTo(DAY_HOUR_BEGIN, 0, 0);
+	FlagSet(FLAG_SYS_PAUSE_TIME);
+
+	// Game starts on a Tuesday
+	struct SiiRtcInfo *rtc = FakeRtc_GetCurrentTime();
+	while (rtc->dayOfWeek != WEEKDAY_TUE) {
+		FakeRtc_AdvanceTimeBy(1, 0, 0, 0);
+	}
 
 	// Init Level cap?
 	//	VarSet()

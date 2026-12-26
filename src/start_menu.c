@@ -294,7 +294,10 @@ static void ShowSaveInfoWindow(void);
 static void RemoveSaveInfoWindow(void);
 static void HideStartMenuWindow(void);
 static void HideStartMenuDebug(void);
-static void ShowTimeWindow(void); //Time on Start Menu - RavePossum
+
+static bool8 ShouldShowStartClock(void);
+static void RemoveStartClockWindow(void);
+static void ShowTimeWindow(void);
 
 static void BuildStartMenuActions(void)
 {
@@ -475,13 +478,12 @@ static void ShowPyramidFloorWindow(void)
     CopyWindowToVram(sBattlePyramidFloorWindowId, COPYWIN_GFX);
 }
 
-
 static void RemoveExtraStartMenuWindows(void)
 {
     if (GetSafariZoneFlag())
     {
         ClearStdWindowAndFrameToTransparent(sSafariBallsWindowId, FALSE);
-        //CopyWindowToVram(sSafariBallsWindowId, COPYWIN_GFX);
+        CopyWindowToVram(sSafariBallsWindowId, COPYWIN_GFX);
         RemoveWindow(sSafariBallsWindowId);
     }
     if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
@@ -489,12 +491,9 @@ static void RemoveExtraStartMenuWindows(void)
         ClearStdWindowAndFrameToTransparent(sBattlePyramidFloorWindowId, FALSE);
         RemoveWindow(sBattlePyramidFloorWindowId);
     }
-    else
-    {
-        ClearStdWindowAndFrameToTransparent(sStartClockWindowId, FALSE);
-        RemoveWindow(sStartClockWindowId);
-    }
+    RemoveStartClockWindow();
 }
+
 
 static bool32 PrintStartMenuActions(s8 *pIndex, u32 count)
 {
@@ -555,7 +554,8 @@ static bool32 InitStartMenuStep(void)
         sInitStartMenuData[0]++;
         break;
     case 4:
-        ShowTimeWindow();
+		if (ShouldShowStartClock())
+			ShowTimeWindow();
         sInitStartMenuData[0]++;
         break;
     case 5:
@@ -693,8 +693,11 @@ static bool8 HandleStartMenuInput(void)
         return TRUE;
     }
     //RavePossum Time Start Menu
-    RemoveExtraStartMenuWindows();
-    ShowTimeWindow();
+	if (ShouldShowStartClock())
+	{
+		RemoveExtraStartMenuWindows();
+		ShowTimeWindow();
+	}
     return FALSE;
 }
 
@@ -728,11 +731,11 @@ static bool8 StartMenuPokemonCallback(void)
         return TRUE;
     }
 
-    if (!GetSafariZoneFlag() && gSaveBlock2Ptr->playTimeSeconds == 0) 
-    {
-        RemoveExtraStartMenuWindows();
-        ShowTimeWindow();
-    }
+	if (ShouldShowStartClock() && gSaveBlock2Ptr->playTimeSeconds == 0)
+	{
+		RemoveExtraStartMenuWindows();
+		ShowTimeWindow();
+	}
 
     return FALSE;
 }
@@ -836,43 +839,6 @@ static bool8 StartMenuDebugCallback(void)
 return TRUE;
 }
 
-#define CLOCK_WINDOW_WIDTH 65
-
-//RavePossum Time Start Menu
-static void ShowTimeWindow(void)
-{
-    sStartClockWindowId = AddWindow(&sWindowTemplate_StartClock);
-    PutWindowTilemap(sStartClockWindowId);
-    DrawStdWindowFrame(sStartClockWindowId, FALSE);
-
-    //Calculate Time
-    if (OW_USE_FAKE_RTC)
-    {
-        struct SiiRtcInfo *rtc = FakeRtc_GetCurrentTime();
-        StringExpandPlaceholders(gStringVar1, gDayNameStringsTable[rtc->dayOfWeek]);
-        ConvertIntToDecimalStringN(gStringVar2, rtc->hour, STR_CONV_MODE_LEFT_ALIGN, 3);
-        ConvertIntToDecimalStringN(gStringVar3, rtc->minute, STR_CONV_MODE_LEADING_ZEROS, 2);
-    }
-    else
-    {
-        u32 day = ((gLocalTime.days - 1) + 6) % 7 ;
-        RtcCalcLocalTime();
-        StringExpandPlaceholders(gStringVar1, gDayNameStringsTable[day]);
-        ConvertIntToDecimalStringN(gStringVar2, gLocalTime.hours, STR_CONV_MODE_LEFT_ALIGN, 3);
-        ConvertIntToDecimalStringN(gStringVar3, gLocalTime.minutes, STR_CONV_MODE_LEADING_ZEROS, 2);
-    }
-
-    //Format String
-    StringAppend (gStringVar2, gText_Colon2);
-    StringAppend (gStringVar2, gStringVar3);
-
-    //Print String
-    AddTextPrinterParameterized(sStartClockWindowId, FONT_NORMAL, gStringVar1, 1, 1, TEXT_SKIP_DRAW, NULL);
-    AddTextPrinterParameterized(sStartClockWindowId, FONT_NORMAL, gStringVar2, 61, 1, TEXT_SKIP_DRAW, NULL);
-    
-    CopyWindowToVram(sStartClockWindowId, COPYWIN_GFX);
-}
-
 static bool8 StartMenuSafariZoneRetireCallback(void)
 {
     RemoveExtraStartMenuWindows();
@@ -881,6 +847,8 @@ static bool8 StartMenuSafariZoneRetireCallback(void)
 
     return TRUE;
 }
+
+#define CLOCK_WINDOW_WIDTH 65
 
 static void HideStartMenuDebug(void)
 {
@@ -1579,4 +1547,64 @@ void Script_ForceSaveGame(struct ScriptContext *ctx)
     ShowSaveInfoWindow();
     gMenuCallback = SaveCallback;
     sSaveDialogCallback = SaveSavingMessageCallback;
+}
+
+
+
+// Time Menu Funcs
+static bool8 ShouldShowStartClock(void)
+{
+    return FlagGet(FLAG_SYS_START_MENU_CLOCK)
+        && !GetSafariZoneFlag()
+        && CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE;
+}
+
+static void RemoveStartClockWindow(void)
+{
+    if (sStartClockWindowId != WINDOW_NONE)
+    {
+        ClearStdWindowAndFrameToTransparent(sStartClockWindowId, TRUE);
+        CopyWindowToVram(sStartClockWindowId, COPYWIN_MAP);
+        RemoveWindow(sStartClockWindowId);
+        sStartClockWindowId = WINDOW_NONE;
+    }
+}
+
+static void ShowTimeWindow(void)
+{
+    if (!ShouldShowStartClock())
+    {
+        RemoveStartClockWindow();
+        return;
+    }
+
+    if (sStartClockWindowId == WINDOW_NONE)
+        sStartClockWindowId = AddWindow(&sWindowTemplate_StartClock);
+
+    PutWindowTilemap(sStartClockWindowId);
+    DrawStdWindowFrame(sStartClockWindowId, FALSE);
+
+    if (OW_USE_FAKE_RTC)
+    {
+        struct SiiRtcInfo *rtc = FakeRtc_GetCurrentTime();
+        StringExpandPlaceholders(gStringVar1, gDayNameStringsTable[rtc->dayOfWeek]);
+        ConvertIntToDecimalStringN(gStringVar2, rtc->hour, STR_CONV_MODE_LEFT_ALIGN, 3);
+        ConvertIntToDecimalStringN(gStringVar3, rtc->minute, STR_CONV_MODE_LEADING_ZEROS, 2);
+    }
+    else
+    {
+        RtcCalcLocalTime();
+        u32 day = ((gLocalTime.days - 1) + 6) % 7;
+        StringExpandPlaceholders(gStringVar1, gDayNameStringsTable[day]);
+        ConvertIntToDecimalStringN(gStringVar2, gLocalTime.hours, STR_CONV_MODE_LEFT_ALIGN, 3);
+        ConvertIntToDecimalStringN(gStringVar3, gLocalTime.minutes, STR_CONV_MODE_LEADING_ZEROS, 2);
+    }
+
+    StringAppend(gStringVar2, gText_Colon2);
+    StringAppend(gStringVar2, gStringVar3);
+
+    AddTextPrinterParameterized(sStartClockWindowId, FONT_NORMAL, gStringVar1, 1, 1, TEXT_SKIP_DRAW, NULL);
+    AddTextPrinterParameterized(sStartClockWindowId, FONT_NORMAL, gStringVar2, 61, 1, TEXT_SKIP_DRAW, NULL);
+
+    CopyWindowToVram(sStartClockWindowId, COPYWIN_GFX);
 }

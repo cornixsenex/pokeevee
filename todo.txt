@@ -1,6 +1,9 @@
-Start work on encounter tables (and then dynamics)
-
 Story scripts (docs/story/var_story.txt)
+	>New Game
+	>On warp start game
+	>granny name leaf
+	>:q
+
 Flavor Scripts (NPC, environmental mons, hints etc)
 Set level curve
 Play test / adjust level curve

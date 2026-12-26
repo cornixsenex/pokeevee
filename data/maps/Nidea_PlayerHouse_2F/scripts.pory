@@ -1,1 +1,4 @@
 mapscripts Nidea_PlayerHouse_2F_MapScripts {}
+
+script Nidea_PlayerHouse_2F_Script_Clock {
+}	
