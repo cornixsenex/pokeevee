@@ -8,3 +8,190 @@ Flavor Scripts (NPC, environmental mons, hints etc)
 Set level curve
 Play test / adjust level curve
 Finish touches > release > ch. 2 
+
+
+
+# `dynamic_map.c` — Review
+
+## What it is
+
+This is the "dynamic map" subsystem from a pokeemerald‑expansion‑style decomp. The idea: **one physical map file stands in for several logical maps.** Here `MAP_ALBA` is a single map, but the region‑map section, weather, music, and wild encounter table all change depending on where the player is standing (`y > 25` → Alba, `y <= 25` → Via Florea).
+
+So instead of splitting the area into two map files (with two sets of borders, two warps, duplicated map headers), you keep one map and *virtualize* the sub‑areas.
+
+## How it works, flow-wise
+
+```
+                       ┌──────────────────────────────┐
+caller ──► DynamicMap_GetMusic/GetMapSecId/           │
+           GetWeather/GetWildMonHeaderId              │
+                        │                             │
+                        ▼                             │
+              GetDynamicMapID(useWarpInfo)            │
+                  │            │                      │
+   useWarpInfo=TRUE│           │FALSE                 │
+   gWarpDestination │           │ gSaveBlock1Ptr       │
+        (x,y,map)   │           │  (x,y,map)          │
+                  └─────┬───────┘                     │
+                        ▼                             │
+             MapMatches(map, MAP_ALBA)?               │
+                        │ yes                         │
+                        ▼                             │
+             GetDynamicMapID_Alba(x, y)               │
+                   y > 25 ? ALBA : VIA_FLOREA         │
+                        │                             │
+                        ▼                             │
+        sDynamicMapInfo[id] ──► weather/music/mapsec  ┘
+```
+
+**Section by section:**
+
+| Section | Purpose |
+|---|---|
+| `enum DynamicMapID` + `sDynamicMapInfo` | The "virtual map" registry. Enum is the index; designated initializers make it order‑safe. |
+| Global accessors | Thin wrappers that resolve an id and read a field out of the table. |
+| `DyanmicMap_GetWildMonHeaderId` | Linear scan of `gWildMonHeaders` for a `(mapGroup, mapNum)` match, using a stand‑in map label per sub‑map (per the comment, "empty maps" exist purely to key the encounter table). |
+| `DynamicMap_ShouldMapNamePopup` | Decides whether the region‑map name popup fires when crossing the dynamic boundary. Uses `MAPSEC_DYNAMIC` as the "I'm somewhere dynamic" sentinel on one side. |
+| `...OnWarp` | Special case: entering Alba from the school door. |
+| `GetDynamicMapID` | The single source of truth for "which am I right now". |
+| `GetDynamicMapID_Alba` | Per‑map geometry rule. |
+| `MapMatches` | `(group, num) == MAP_GROUP/MAP_NUM(target)` helper. |
+
+Overall the file is **well organized** — banner comments, data at top, statics grouped, one clear "master determiner". The problems are mostly in the details.
+
+---
+
+## Structural issues, in rough order of importance
+
+### 1. `static` forward declaration, non‑`static` definition
+```c
+static enum DynamicMapID GetDynamicMapID(bool32 useWarpInfo);  // top
+...
+enum DynamicMapID GetDynamicMapID(bool32 useWarpInfo) {        // definition
+```
+C preserves internal linkage here (the earlier `static` declaration wins), so it compiles — but it's confusing, and it means the "master determiner" is unreachable from the header. Either make both `static`, or make both external and declare it in `dynamic_map.h`. Given that the whole point of the design is "everything asks the determiner," I'd lean toward **exposing it** and letting callers `switch` on the id rather than adding a new accessor per property.
+
+### 2. `errorf` in non‑fatal / recoverable paths
+`errorf` (→ `Errorf`) is a hard halt in this codebase, not a log line.
+
+* `DyanmicMap_GetWildMonHeaderId`'s `default:` calls `errorf` and then sets `location` to Via Florea. **That fallback is dead code** — `errorf` never returns. It reads as defensive programming but isn't.
+* `DynamicMap_ShouldMapNamePopup` errors on "both sides dynamic". But a warp *between two sub‑areas of the same dynamic map* (Via Florea → Alba via an internal warp) is a legitimate state that could plausibly hit this branch. That's an invariant I would not want to hard‑crash a save over.
+* `DynamicMap_ShouldMapNamePopup`'s final `else` ("neither is DYNAMIC") — if the caller can ever pass two ordinary mapsecs, this locks the game.
+
+Recommendation: use `DEBUG_ASSERT` / `DEBUG_WARN` for invariants you want caught in dev but not in release, and return a sane default. Reserve `errorf` for genuinely unrecoverable states.
+
+### 3. The magic number `25` is duplicated across two unrelated functions
+`GetDynamicMapID_Alba` uses `y > 25`; `DynamicMap_ShouldMapNamePopup` uses `y > 25` twice, hard‑coded to the *Via Florea ↔ Alba* transition. Move the border and the popup logic silently breaks.
+
+Minimum fix — a named constant:
+```c
+#define ALBA_VIA_FLOREA_BORDER_Y 25   // y > this => lower half (Alba)
+```
+Better fix — make the popup logic derive from the id rather than re‑deriving geometry:
+```c
+// "show the popup iff we crossed a sub-map boundary"
+return DynamicMap_IDForMapSec(dest) != DynamicMap_IDForMapSec(last);
+```
+with an explicit opt‑out list for the cases you *don't* want (Sabine Grove at the top, etc.). Right now the function speaks in **mapsecs** while the determiner speaks in **map labels + ids**, and the two vocabularies are only glued together by duplicated literals.
+
+### 4. `MAPSEC_ERROR` / `MUS_CANTINA` as "not a dynamic map" is a footgun
+`DynamicMap_GetMapSecId()`, `GetWeather()`, and `GetMusic()` all pass `FALSE` and will happily return `MAPSEC_ERROR` / `MUS_CANTINA` / underwater bubbles on **any ordinary map**, as long as the caller forgets to check `DynamicMap_IsCurrMapDynamic()` first. Nothing in the API enforces or documents that contract.
+
+Options:
+* Push the fallback to the caller explicitly: `u16 DynamicMap_GetMusic(u16 fallback, const struct WarpData *warp)`.
+* Or have each accessor internally guard and return a "use the map's real value" sentinel that the caller resolves.
+
+At minimum, document the precondition in the header and above each accessor — this is the kind of thing that bites you three weeks later when the region map shows `MAPSEC_ERROR` for Route 101.
+
+### 5. Inconsistent coordinate source: warp vs. current position
+* `DynamicMap_GetMusic` consults `gWarpDestination` when `warp->warpId != WARP_ID_NONE`.
+* `GetMapSecId`, `GetWeather`, `GetWildMonHeaderId`, `IsCurrMapDynamic` **always** use the player's live position.
+
+During a door warp / camera transition, `gSaveBlock1Ptr->location` and `gSaveBlock1Ptr->pos` can be briefly out of sync (new map, old coords, or vice versa). That gives you a one‑frame wrong region‑map section or wrong weather, and it's the classic source of "the music flickers on warp" bugs.
+
+Also, sniffs `warpId` to decide *whether the warp changes maps at all*, which conflates "this warp has an id" with "this warp targets another map". Cleaner: pass the source explicitly, `NULL` meaning "current":
+
+```c
+static const struct DynamicMapData *DynamicMap_GetData(const struct WarpData *warp);
+// warp == NULL  =>  gSaveBlock1Ptr coords
+// warp != NULL  =>  gWarpDestination coords
+```
+Then all five accessors share one resolution path and can't drift apart.
+
+### 6. `bool32 useWarpInfo` is a boolean trap
+`GetDynamicMapID(FALSE)` appears five times with no context. Replace with a self‑documenting enum:
+```c
+enum DynamicMapCoordSource { DYNMAP_SRC_CURRENT, DYNMAP_SRC_WARP_DEST };
+```
+or the `const struct WarpData *` approach above. This is a cheap change that makes every call site readable.
+
+### 7. Unbounded loop + type/return mismatch in the header scan
+```c
+for (i = 0; ; i++) {
+    if (wildHeader->mapGroup == MAP_GROUP(MAP_UNDEFINED)) break;
+    ...
+}
+```
+This relies entirely on the sentinel existing and being well‑formed; a truncated/corrupt table walks off the end of `gWildMonHeaders`. Bound it:
+```c
+for (i = 0; i < ARRAY_COUNT(gWildMonHeaders); i++)
+```
+Also, if this is called per‑frame (music/weather checks are), it's a linear scan over the whole wild table on every call — consider caching the resolved id or header index alongside the map.
+
+### 8. Fold the encounter map into the table
+The `switch` in `DyanmicMap_GetWildMonHeaderId` is really just per‑map data that belongs in `sDynamicMapInfo` alongside weather/music/mapsec. Add a field and delete the switch:
+
+```c
+struct DynamicMapData
+{
+    enum OverworldWeather weather;
+    u16 music;
+    mapsec_u16_t mapSection;
+    mapLabel_t encounterMap;   // map whose wild header to use (may be a stub map)
+};
+```
+```c
+const struct DynamicMapData *data = DynamicMap_GetData(NULL);
+return WildEncounter_FindHeaderId(MAP_GROUP(data->encounterMap),
+                                  MAP_NUM(data->encounterMap));
+```
+That also fixes the "empty maps just to key a table" wart noted in the comment — the encounter key is now just data, and a future "wild header not keyed by map" refactor only touches one place.
+
+### 9. Generalize the geometry rule
+`GetDynamicMapID_Alba` is fine as a one‑off, but as soon as you add a third band ("Sabine Grove at the top", which the popup code implies exists), you'll be writing `if / else if` chains. A band table scales:
+
+```c
+struct DynamicMapBand { s16 yMin, yMax; enum DynamicMapID id; };
+static const struct DynamicMapBand sAlbaBands[] = { ... };
+```
+Then `GetDynamicMapID` becomes "look up the map's bands, find the one containing y" — no new function per map, and the popup logic can reuse the same table.
+
+### 10. `DynamicMap_ShouldMapNamePopupOnWarp` will not scale
+It's currently a hard‑coded `MAP_ALBA + WARP_ID_ALBA_SCHOOL_DOOR` pair. Same as #8: put `warpIdThatForcesPopup` (or a small `{map, warpId}` table) into the data. Also note it never checks whether the destination is dynamic at all.
+
+---
+
+## Minor / stylistic
+
+* **`DyanmicMap_GetWildMonHeaderId`** — typo in the name (`Dyanmic`). Fix it now; grep‑ability matters more in a hack than naming purity, but this will confuse future you.
+* **`MapMatches(s8 group, s8 num, s32 target)`** — `GetDynamicMapID` declares `s32 mapGroup, mapNum` and then narrows to `s8` at the call. Make the widths agree (`mapLabel_t` for target, matching widths for group/num). Also check whether a `MapMatches`‑equivalent already exists in the tree before keeping a private copy.
+* **Field types**: `u8 weather` should be `enum OverworldWeather`, and the return of `GetWeather` relies on an implicit widening. Same for music if you have a song type. Free type checking.
+* **`DynamicMap_IsCurrMapDynamic`** — "Curr" is the only abbreviation in the file; `DynamicMap_IsActive` / `..._IsActive` reads better. And the body is `if (x) return TRUE; return FALSE;` → `return GetDynamicMapID(NULL) != DYNMAP_NONE;`.
+* **Commented‑out "fail loudly" `errorf`** in `GetDynamicMapID`'s fallback contradicts the comment right above it. Either restore it as a `DEBUG_ASSERT` or drop the "fail loudly!" claim.
+* **Const‑ness**: `struct WarpData *warp` should be `const struct WarpData *`.
+* **Documentation drift**: several comments are long rationale/decision logs ("Coding a parralel support lane feels wasteful… CS 261222"). Fine to keep, but this file already references `docs/old_dynamic_map_code.c` — consider moving the dated reasoning into `docs/` and leaving one‑line summaries in the code.
+
+---
+
+## Suggested shape after cleanup
+
+```c
+// dynamic_map.h
+enum DynamicMapCoordSource { DYNMAP_SRC_CURRENT, DYNMAP_SRC_WARP_DEST };
+
+enum DynamicMapID DynamicMap_GetID(enum DynamicMapCoordSource src);
+const struct DynamicMapData *DynamicMap_GetData(enum DynamicMapCoordSource src);
+bool32 DynamicMap_IsActive(enum DynamicMapCoordSource src);
+```
+
+Everything else in the file becomes a two‑liner against `DynamicMap_GetData`, the table gains the encounter map + popup fields, and the geometry rules live in band tables instead of `if (y > 25)` scattered across three functions. The core design (virtual mapsecs + a single determiner) is sound — it's the duplicated literals and the inconsistent warp/current handling that I'd fix first.
