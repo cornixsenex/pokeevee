@@ -2139,3 +2139,6 @@ const u32 gItemIcon_TrivisShard5[] = INCGFX_U32("graphics/items/icons/trivis_sha
 const u32 gItemIcon_TrivisShard6[] = INCGFX_U32("graphics/items/icons/trivis_shard6.png", ".4bpp.smol");
 const u32 gItemIcon_TrivisShard7[] = INCGFX_U32("graphics/items/icons/trivis_shard7.png", ".4bpp.smol");
 const u32 gItemIcon_TrivisShard8[] = INCGFX_U32("graphics/items/icons/trivis_shard8.png", ".4bpp.smol");
+
+const u32 gItemIcon_PocketWatch[] = INCGFX_U32("graphics/items/icons/pocket_watch.png", ".4bpp.smol");
+const u16 gItemIconPalette_PocketWatch[] = INCGFX_U16("graphics/items/icon_palettes/pocket_watch.pal", ".gbapal");

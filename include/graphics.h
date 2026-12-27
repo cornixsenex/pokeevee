@@ -1758,6 +1758,9 @@ extern const u32 gItemIcon_TrivisShard6[];
 extern const u32 gItemIcon_TrivisShard7[];
 extern const u32 gItemIcon_TrivisShard8[];
 extern const u16 gItemIconPalette_Trivis[];
+
+extern const u32 gItemIcon_PocketWatch[];
+extern const u16 gItemIconPalette_PocketWatch[];
 //End Kustom Items
 
 extern const u32 gItemIcon_FairyFeather[];

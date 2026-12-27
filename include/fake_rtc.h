@@ -14,5 +14,6 @@ u32 FakeRtc_GetSecondsRatio(void);
 void Script_PauseFakeRtc(void);
 void Script_ResumeFakeRtc(void);
 void Script_ToggleFakeRtc(void);
+void Script_BufferTimeStrings(void); // Cornix Pocket Watch 261727
 
 #endif // GUARD_FAKE_RTC_UTIL_H

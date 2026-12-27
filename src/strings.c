@@ -1263,6 +1263,8 @@ const u8 gText_Aglaopheme[] = _("AGLAOPHEME");
 const u8 gText_Scylla[] = _("SCYLLA");
 //Charybdis
 const u8 gText_Charybdis[] = _("CHARYBDIS");
+// Clock / Pocket Watch
+const u8 gText_PocketWatch[] = _("Time is {STR_VAR_1}:{STR_VAR_2}.{PAUSE_UNTIL_PRESS}");
 
 const u8 gText_DynamicMapError[] = _("DYNAMIC ERROR");
 

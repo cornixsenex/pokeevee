@@ -2259,6 +2259,10 @@ extern const u8 gText_Aglaopheme[];
 extern const u8 gText_Scylla[];
 extern const u8 gText_Charybdis[];
 
+// Clock / Pocket Watch
+extern const u8 gText_PocketWatch[];
+
+
 // Error text for dynamic map returning bad data
 extern const u8 gText_DynamicMapError[];
 

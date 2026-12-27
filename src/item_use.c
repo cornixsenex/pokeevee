@@ -14,6 +14,7 @@
 #include "event_object_lock.h"
 #include "event_object_movement.h"
 #include "event_scripts.h"
+#include "fake_rtc.h" // Cornix Pocket Watch 261727
 #include "fieldmap.h"
 #include "field_effect.h"
 #include "field_player_avatar.h"
@@ -1773,6 +1774,22 @@ void ItemUseOutOfBattle_TrivisMap(u8 taskId)
     else
     {
         gTasks[taskId].func = ItemUseOnFieldCB_TrivisMap;
+    }
+}
+
+// Cornix Pocket Watch 261227
+void ItemUseOutOfBattle_PocketWatch(u8 taskId)
+{
+
+	Script_BufferTimeStrings();
+
+    if (!gTasks[taskId].tUsingRegisteredKeyItem)
+    {
+        DisplayItemMessage(taskId, FONT_NORMAL, gText_PocketWatch, CloseItemMessage);
+    }
+    else
+    {
+        DisplayItemMessageOnField(taskId, gText_PocketWatch, Task_CloseCantUseKeyItemMessage);
     }
 }
 

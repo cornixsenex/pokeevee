@@ -16892,6 +16892,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_ZRing,
         .iconPalette = gItemIconPalette_ZRing,
     },
+	
+	[ITEM_POCKET_WATCH] =
+    {
+        .name = ITEM_NAME("Pocket Watch"),
+        .price = 0,
+        .importance = 1,
+        .description = COMPOUND_STRING(
+            "A small gold pocket\n"
+            "watch. It belonged\n"
+            "to your father."),
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_PocketWatch,
+        .iconPic = gItemIcon_PocketWatch,
+        .iconPalette = gItemIconPalette_PocketWatch,
+    },
 
 ///	KUSTOM ITEMS END ///
 
