@@ -16,6 +16,9 @@ script Nidea_PlayerHouse_2F_Script_Gamecube {
 }	
 
 script Nidea_PlayerHouse_2F_Script_Clock {
+	callnative (Script_BufferTimeStrings)
+	msgbox (Common_Text_ClockTime)
+	closemessage
 	
 	end
 }	
@@ -24,3 +27,7 @@ script Nidea_PlayerHouse_2F_Script_Bed {
 	
 	end
 }	
+
+text Common_Text_ClockTime {
+	format("Time is {STR_VAR_1}:{STR_VAR_2}.")
+}

@@ -145,3 +145,12 @@ void Script_ToggleFakeRtc(void)
 
     FlagToggle(OW_FLAG_PAUSE_TIME);
 }
+
+// Allow time to be represented as strings via scripts (see DebugMenu_CalculateTime)
+void Script_BufferTimeStrings(void)
+{
+	struct SiiRtcInfo *rtc = FakeRtc_GetCurrentTime();
+	ConvertIntToDecimalStringN(gStringVar1, rtc->hour, STR_CONV_MODE_LEFT_ALIGN, 3);
+	ConvertIntToDecimalStringN(gStringVar2, rtc->minute, STR_CONV_MODE_LEADING_ZEROS, 2);
+
+}
