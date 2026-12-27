@@ -1,4 +1,26 @@
 mapscripts Nidea_PlayerHouse_2F_MapScripts {}
 
+script Nidea_PlayerHouse_2F_Script_PC {
+	
+	end
+}	
+
+script Nidea_PlayerHouse_2F_Script_Book {
+	
+	end
+}	
+
+script Nidea_PlayerHouse_2F_Script_Gamecube {
+	
+	end
+}	
+
 script Nidea_PlayerHouse_2F_Script_Clock {
+	
+	end
+}	
+
+script Nidea_PlayerHouse_2F_Script_Bed {
+	
+	end
 }	

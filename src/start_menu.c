@@ -50,8 +50,6 @@
 #include "constants/battle_frontier.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
-#include "rtc.h" //Start Menu Clock
-#include "fake_rtc.h" //Start Menu Clock
 
 // Menu actions
 enum
@@ -92,7 +90,6 @@ EWRAM_DATA static u8 sStartMenuCursorPos = 0;
 EWRAM_DATA static u8 sNumStartMenuActions = 0;
 EWRAM_DATA static u8 sCurrentStartMenuActions[9] = {0};
 EWRAM_DATA static s8 sInitStartMenuData[2] = {0};
-EWRAM_DATA static u8 sStartClockWindowId = 0; // Time Start Menu
 
 EWRAM_DATA static u8 (*sSaveDialogCallback)(void) = NULL;
 EWRAM_DATA static u8 sSaveDialogTimer = 0;
@@ -129,7 +126,7 @@ static u8 SaveYesNoCallback(void);
 static u8 SaveConfirmInputCallback(void);
 static u8 SaveFileExistsCallback(void);
 static u8 SaveConfirmOverwriteDefaultNoCallback(void);
-//static u8 SaveConfirmOverwriteCallback(void);
+static u8 SaveConfirmOverwriteCallback(void);
 static u8 SaveOverwriteInputCallback(void);
 static u8 SaveSavingMessageCallback(void);
 static u8 SaveDoSaveCallback(void);
@@ -151,24 +148,12 @@ static bool8 FieldCB_ReturnToFieldStartMenu(void);
 static const struct WindowTemplate sWindowTemplate_SafariBalls = {
     .bg = 0,
     .tilemapLeft = 1,
-    .tilemapTop = 5, //Modified from Start Menu Clock
+    .tilemapTop = 1,
     .width = 9,
     .height = 4,
     .paletteNum = 15,
     .baseBlock = 0x8
 };
-
-//Start Menu Clock
-static const struct WindowTemplate sWindowTemplate_StartClock = {
-    .bg = 0, 
-    .tilemapLeft = 1, 
-    .tilemapTop = 1, 
-    .width = 11, // If you want to shorten the dates to Sat., Sun., etc., change this to 9
-    .height = 2, 
-    .paletteNum = 15,
-    .baseBlock = 0x30
-};
-
 
 static const u8 *const sPyramidFloorNames[FRONTIER_STAGES_PER_CHALLENGE + 1] =
 {
@@ -185,7 +170,7 @@ static const u8 *const sPyramidFloorNames[FRONTIER_STAGES_PER_CHALLENGE + 1] =
 static const struct WindowTemplate sWindowTemplate_PyramidFloor = {
     .bg = 0,
     .tilemapLeft = 1,
-    .tilemapTop = 5,
+    .tilemapTop = 1,
     .width = 10,
     .height = 4,
     .paletteNum = 15,
@@ -195,7 +180,7 @@ static const struct WindowTemplate sWindowTemplate_PyramidFloor = {
 static const struct WindowTemplate sWindowTemplate_PyramidPeak = {
     .bg = 0,
     .tilemapLeft = 1,
-    .tilemapTop = 5,
+    .tilemapTop = 1,
     .width = 12,
     .height = 4,
     .paletteNum = 15,
@@ -295,10 +280,6 @@ static void RemoveSaveInfoWindow(void);
 static void HideStartMenuWindow(void);
 static void HideStartMenuDebug(void);
 
-static bool8 ShouldShowStartClock(void);
-static void RemoveStartClockWindow(void);
-static void ShowTimeWindow(void);
-
 static void BuildStartMenuActions(void)
 {
     sNumStartMenuActions = 0;
@@ -356,11 +337,9 @@ static void BuildNormalStartMenu(void)
 
     if (FlagGet(FLAG_SYS_POKENAV_GET) == TRUE)
         AddStartMenuAction(MENU_ACTION_POKENAV);
-	
-	if (FlagGet(FLAG_SYS_TRAINER_CARD_GET) == TRUE)
-		AddStartMenuAction(MENU_ACTION_PLAYER);
-    
-	AddStartMenuAction(MENU_ACTION_SAVE);
+
+    AddStartMenuAction(MENU_ACTION_PLAYER);
+    AddStartMenuAction(MENU_ACTION_SAVE);
     AddStartMenuAction(MENU_ACTION_OPTION);
     AddStartMenuAction(MENU_ACTION_EXIT);
 }
@@ -491,9 +470,7 @@ static void RemoveExtraStartMenuWindows(void)
         ClearStdWindowAndFrameToTransparent(sBattlePyramidFloorWindowId, FALSE);
         RemoveWindow(sBattlePyramidFloorWindowId);
     }
-    RemoveStartClockWindow();
 }
-
 
 static bool32 PrintStartMenuActions(s8 *pIndex, u32 count)
 {
@@ -526,7 +503,6 @@ static bool32 PrintStartMenuActions(s8 *pIndex, u32 count)
     return FALSE;
 }
 
-//NOTE: modified for RavePossum Start Menu Time
 static bool32 InitStartMenuStep(void)
 {
     s8 state = sInitStartMenuData[0];
@@ -554,15 +530,10 @@ static bool32 InitStartMenuStep(void)
         sInitStartMenuData[0]++;
         break;
     case 4:
-		if (ShouldShowStartClock())
-			ShowTimeWindow();
-        sInitStartMenuData[0]++;
-        break;
-    case 5:
         if (PrintStartMenuActions(&sInitStartMenuData[1], 2))
             sInitStartMenuData[0]++;
         break;
-    case 6:
+    case 5:
         sStartMenuCursorPos = InitMenuNormal(GetStartMenuWindowId(), FONT_NORMAL, 0, 9, 16, sNumStartMenuActions, sStartMenuCursorPos);
         CopyWindowToVram(GetStartMenuWindowId(), COPYWIN_MAP);
         return TRUE;
@@ -645,7 +616,6 @@ void ShowStartMenu(void)
     LockPlayerFieldControls();
 }
 
-//NOTE: Modified for RavePossum Start Menu
 static bool8 HandleStartMenuInput(void)
 {
     if (JOY_NEW(DPAD_UP))
@@ -692,12 +662,7 @@ static bool8 HandleStartMenuInput(void)
         HideStartMenu();
         return TRUE;
     }
-    //RavePossum Time Start Menu
-	if (ShouldShowStartClock())
-	{
-		RemoveExtraStartMenuWindows();
-		ShowTimeWindow();
-	}
+
     return FALSE;
 }
 
@@ -717,10 +682,8 @@ bool8 StartMenuPokedexCallback(void)
     return FALSE;
 }
 
-//NOTE: Modified for RavePossum Time Menu Start
 static bool8 StartMenuPokemonCallback(void)
 {
-	
     if (!gPaletteFade.active)
     {
         PlayRainStoppingSoundEffect();
@@ -730,12 +693,6 @@ static bool8 StartMenuPokemonCallback(void)
 
         return TRUE;
     }
-
-	if (ShouldShowStartClock() && gSaveBlock2Ptr->playTimeSeconds == 0)
-	{
-		RemoveExtraStartMenuWindows();
-		ShowTimeWindow();
-	}
 
     return FALSE;
 }
@@ -847,8 +804,6 @@ static bool8 StartMenuSafariZoneRetireCallback(void)
 
     return TRUE;
 }
-
-#define CLOCK_WINDOW_WIDTH 65
 
 static void HideStartMenuDebug(void)
 {
@@ -1139,7 +1094,7 @@ static u8 SaveFileExistsCallback(void)
     }
     else
     {
-		sSaveDialogCallback = SaveSavingMessageCallback;
+        ShowSaveMessage(gText_AlreadySavedFile, SaveConfirmOverwriteCallback);
     }
 
     return SAVE_IN_PROGRESS;
@@ -1152,12 +1107,12 @@ static u8 SaveConfirmOverwriteDefaultNoCallback(void)
     return SAVE_IN_PROGRESS;
 }
 
-//static u8 SaveConfirmOverwriteCallback(void)
-//{
-//    DisplayYesNoMenuDefaultYes(); // Show Yes/No menu
-//    sSaveDialogCallback = SaveOverwriteInputCallback;
-//    return SAVE_IN_PROGRESS;
-//}
+static u8 SaveConfirmOverwriteCallback(void)
+{
+    DisplayYesNoMenuDefaultYes(); // Show Yes/No menu
+    sSaveDialogCallback = SaveOverwriteInputCallback;
+    return SAVE_IN_PROGRESS;
+}
 
 static u8 SaveOverwriteInputCallback(void)
 {
@@ -1547,64 +1502,4 @@ void Script_ForceSaveGame(struct ScriptContext *ctx)
     ShowSaveInfoWindow();
     gMenuCallback = SaveCallback;
     sSaveDialogCallback = SaveSavingMessageCallback;
-}
-
-
-
-// Time Menu Funcs
-static bool8 ShouldShowStartClock(void)
-{
-    return FlagGet(FLAG_SYS_START_MENU_CLOCK)
-        && !GetSafariZoneFlag()
-        && CurrentBattlePyramidLocation() == PYRAMID_LOCATION_NONE;
-}
-
-static void RemoveStartClockWindow(void)
-{
-    if (sStartClockWindowId != WINDOW_NONE)
-    {
-        ClearStdWindowAndFrameToTransparent(sStartClockWindowId, TRUE);
-        CopyWindowToVram(sStartClockWindowId, COPYWIN_MAP);
-        RemoveWindow(sStartClockWindowId);
-        sStartClockWindowId = WINDOW_NONE;
-    }
-}
-
-static void ShowTimeWindow(void)
-{
-    if (!ShouldShowStartClock())
-    {
-        RemoveStartClockWindow();
-        return;
-    }
-
-    if (sStartClockWindowId == WINDOW_NONE)
-        sStartClockWindowId = AddWindow(&sWindowTemplate_StartClock);
-
-    PutWindowTilemap(sStartClockWindowId);
-    DrawStdWindowFrame(sStartClockWindowId, FALSE);
-
-    if (OW_USE_FAKE_RTC)
-    {
-        struct SiiRtcInfo *rtc = FakeRtc_GetCurrentTime();
-        StringExpandPlaceholders(gStringVar1, gDayNameStringsTable[rtc->dayOfWeek]);
-        ConvertIntToDecimalStringN(gStringVar2, rtc->hour, STR_CONV_MODE_LEFT_ALIGN, 3);
-        ConvertIntToDecimalStringN(gStringVar3, rtc->minute, STR_CONV_MODE_LEADING_ZEROS, 2);
-    }
-    else
-    {
-        RtcCalcLocalTime();
-        u32 day = ((gLocalTime.days - 1) + 6) % 7;
-        StringExpandPlaceholders(gStringVar1, gDayNameStringsTable[day]);
-        ConvertIntToDecimalStringN(gStringVar2, gLocalTime.hours, STR_CONV_MODE_LEFT_ALIGN, 3);
-        ConvertIntToDecimalStringN(gStringVar3, gLocalTime.minutes, STR_CONV_MODE_LEADING_ZEROS, 2);
-    }
-
-    StringAppend(gStringVar2, gText_Colon2);
-    StringAppend(gStringVar2, gStringVar3);
-
-    AddTextPrinterParameterized(sStartClockWindowId, FONT_NORMAL, gStringVar1, 1, 1, TEXT_SKIP_DRAW, NULL);
-    AddTextPrinterParameterized(sStartClockWindowId, FONT_NORMAL, gStringVar2, 61, 1, TEXT_SKIP_DRAW, NULL);
-
-    CopyWindowToVram(sStartClockWindowId, COPYWIN_GFX);
 }
