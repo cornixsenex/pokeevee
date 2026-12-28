@@ -6544,6 +6544,14 @@ void UpdateMonPersonality(struct BoxPokemon *boxMon, u32 personality)
 void HealPokemon(struct Pokemon *mon)
 {
     u32 data;
+	
+	// Perma Death
+	if (FlagGet(FLAG_SYS_PERMA_DEATH)) {
+		data = GetMonData(mon, MON_DATA_HP);
+		if (data < 1) {
+			return;
+		}
+	}
 
     data = GetMonData(mon, MON_DATA_MAX_HP);
     SetMonData(mon, MON_DATA_HP, &data);
@@ -6557,6 +6565,14 @@ void HealPokemon(struct Pokemon *mon)
 void HealBoxPokemon(struct BoxPokemon *boxMon)
 {
     u32 data;
+	
+	// Perma Death
+	if (FlagGet(FLAG_SYS_PERMA_DEATH)) {
+		data = GetBoxMonData(boxMon, MON_DATA_HP);
+		if (data < 1) {
+			return;
+		}
+	}
 
     data = 0;
     SetBoxMonData(boxMon, MON_DATA_HP_LOST, &data);

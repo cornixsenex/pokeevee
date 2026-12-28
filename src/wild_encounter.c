@@ -427,7 +427,7 @@ u16 GetCurrentMapWildMonHeaderId(void)
     u16 i;
 
 	if (DynamicMap_IsCurrMapDynamic()) {
-		return DyanmicMap_GetWildMonHeaderId();
+		return DynamicMap_GetWildMonHeaderId();
 	}
 
     for (i = 0; ; i++)

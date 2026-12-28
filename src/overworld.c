@@ -417,8 +417,11 @@ void DoWhiteOut(void)
         if (ShouldRetireFromSafariOnWhiteout())
             SetSafariExitWarp();
     }
-	errorf("WarpIntoMap");	
-    WarpIntoMap();
+	// Set  & Lock Time
+	FakeRtc_ForwardTimeTo(DAY_HOUR_BEGIN, 0, 0);
+	FlagSet(FLAG_SYS_PAUSE_TIME);
+
+	WarpIntoMap();
 }
 
 void Overworld_ResetStateAfterFly(void)
@@ -780,10 +783,17 @@ static bool32 IsWhiteoutCutscene(void)
 
 void SetWarpDestinationToLastHealLocation(void)
 {
-    if (IsWhiteoutCutscene())
-        SetWhiteoutRespawnWarpAndHealerNPC(&gWarpDestination);
-    else
-        gWarpDestination = gSaveBlock1Ptr->lastHealLocation;
+	// Cornix custom game over
+	gWarpDestination.mapGroup = MAP_GROUP(MAP_NEW_MAP1);
+	gWarpDestination.mapNum = MAP_NUM(MAP_NEW_MAP1);
+	gWarpDestination.warpId = 0;
+	gWarpDestination.x = 8;
+	gWarpDestination.y = 5;
+
+    //if (IsWhiteoutCutscene())
+    //    SetWhiteoutRespawnWarpAndHealerNPC(&gWarpDestination);
+    //else
+    //    gWarpDestination = gSaveBlock1Ptr->lastHealLocation;
 }
 
 void SetWarpDestinationForTeleport(void)

@@ -1,4 +1,48 @@
-mapscripts Nidea_PlayerHouse_2F_MapScripts {}
+
+// VAR_TEMP_D is trigger for new game offer perma death
+
+mapscripts Nidea_PlayerHouse_2F_MapScripts {
+
+	MAP_SCRIPT_ON_TRANSITION {
+		if (!flag(FLAG_OFFER_PERMA_DEATH)) {
+			setvar (VAR_TEMP_D, 1)
+		}
+	}
+
+	MAP_SCRIPT_ON_FRAME_TABLE [
+		VAR_TEMP_D, 1: Nidea_PlayerHouse_2F_Script_OfferPermaDeath
+	]
+
+}
+
+script Nidea_PlayerHouse_2F_Script_OfferPermaDeath {
+
+	msgbox(Nidea_PlayerHouse_2F_Text_OfferPermaDeath, MSGBOX_YESNO)
+	
+	if (var(VAR_RESULT) == YES) {
+		msgbox (Nidea_PlayerHouse_2F_Text_ConfirmPermaDeathYes, MSGBOX_YESNO)
+		if (var(VAR_RESULT) == YES) {
+			msgbox (Nidea_PlayerHouse_2F_Text_AlertPermaDeathYes)
+			setflag (FLAG_SYS_PERMA_DEATH)
+		} else {
+			call (Nidea_PlayerHouse_2F_Script_OfferPermaDeath)
+		}
+	} else {
+		msgbox (Nidea_PlayerHouse_2F_Text_ConfirmPermaDeathNo, MSGBOX_YESNO)
+		if (var(VAR_RESULT) == YES) {
+			msgbox (Nidea_PlayerHouse_2F_Text_AlertPermaDeathNo)
+		} else {
+			call (Nidea_PlayerHouse_2F_Script_OfferPermaDeath)
+		}
+	}
+	closemessage
+
+	// Only offer once
+	setflag (FLAG_OFFER_PERMA_DEATH)
+		
+	// Prevent continuous execution
+	setvar (VAR_TEMP_D, 0)
+}
 
 script Nidea_PlayerHouse_2F_Script_PC {
 	playse (SE_PC_ON)
@@ -65,7 +109,11 @@ script Nidea_PlayerHouse_2F_Script_BedNoHeal {
 script Common_Script_Bed {
 	msgbox(Common_Text_Bed, MSGBOX_YESNO)
 	if (var(VAR_RESULT) == YES) {
-		call (Common_EventScript_OutOfCenterPartyHeal)
+		playfanfare (MUS_HEAL)
+		fadescreenswapbuffers (FADE_TO_BLACK)
+		special (HealPlayerParty)
+		callnative (UpdateFollowingPokemon)
+		fadescreenswapbuffers (FADE_FROM_BLACK)
 	}
 	closemessage
 	end
@@ -86,4 +134,24 @@ text Nidea_PlayerHouse_2F_Text_TV {
 
 text Nidea_PlayerHouse_2F_Text_Book {
 	format("ARMA VIRVMQVE CANO...\n It's Virgil's Aeneid!")
+}
+
+text Nidea_PlayerHouse_2F_Text_OfferPermaDeath {
+	format("Would you like to activate the Perma Death feature where you will not be able to revive fainted Pokemon?")
+}
+
+text Nidea_PlayerHouse_2F_Text_ConfirmPermaDeathYes {
+	format("This will active Perma Death and be irreversible for this game. Are you sure?")
+}
+
+text Nidea_PlayerHouse_2F_Text_ConfirmPermaDeathNo {
+	format("This will disable Perma Death and be irreversible for this game. Are you sure?")
+}
+
+text Nidea_PlayerHouse_2F_Text_AlertPermaDeathYes {
+	format("Perma Death has been activated!")
+}
+
+text Nidea_PlayerHouse_2F_Text_AlertPermaDeathNo {
+	format("Perma Death has been disabled!")
 }

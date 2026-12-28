@@ -96,7 +96,7 @@ enum OverworldWeather DynamicMap_GetWeather(void)
 }
 
 // Note that this may require you to create empty maps to correspond with each dynamic map section. struct WildPokemonHeader contains just mapGroup and mapNum and I dont want to modify it too much. Creating empty maps isn't really that big of a deal either CS 261225
-u16 DyanmicMap_GetWildMonHeaderId(void)
+u16 DynamicMap_GetWildMonHeaderId(void)
 {
 	enum DynamicMapID id = GetDynamicMapID(FALSE);
 
@@ -113,8 +113,11 @@ u16 DyanmicMap_GetWildMonHeaderId(void)
 			location.mapNum = MAP_NUM(MAP_ALBA);
 			break;
 
+		// This case should never be reached - wild_encounter.c call
+		// is gated by DynamicMap_IsCurrMapDynamic() so this should
+		// fail loudly and set a backup to avoid a crash
 		default:
-			errorf("DynamicMap_GetWildMonHeaderId id is OOB");
+			errorf("DynamicMap_GetWildMonHeaderId %d is OOB", id);
 			location.mapGroup = MAP_GROUP(MAP_VIA_FLOREA);
 			location.mapNum = MAP_NUM(MAP_VIA_FLOREA);
 			break;
@@ -141,12 +144,10 @@ u16 DyanmicMap_GetWildMonHeaderId(void)
 // GLOBAL HELPERS
 // ================================== //
 
-// Adapted from old CheckDoMapPopupOnDynamicWarp() - see docs/old_dynamic_map_code.c
+// This func is only called on camera transitions
 bool32 DynamicMap_ShouldMapNamePopup(mapsec_u8_t dest, mapsec_u16_t last)
 {
 
-    // DebugPrintf("DynamicMap_ShouldMapNamePopup()");
-	
 	// Default is don't show the popup so ONLY show in these specific cases
 	// IE func is INCLUSIVE only add entries where you specifically want popups
 
@@ -156,7 +157,8 @@ bool32 DynamicMap_ShouldMapNamePopup(mapsec_u8_t dest, mapsec_u16_t last)
 	
 	// Both dest and last are dynamic
 	if (dest == MAPSEC_DYNAMIC && last == MAPSEC_DYNAMIC) {
-		errorf("DynamicMap_ShouldMapNamePopup between two dynamic maps");
+		// These will be special cases you'll need to handle when 
+		// the time comes
 
 		return FALSE;
 	}
@@ -196,7 +198,7 @@ bool32 DynamicMap_ShouldMapNamePopup(mapsec_u8_t dest, mapsec_u16_t last)
 	
 	// Fail loudly because this should never happen
 	else {
-		errorf("Neither last -%d- nor dest -%d- are DYNAMIC OR they are equal", last, dest);
+		errorf("Neither last -%d- nor dest -%d- are DYNAMIC", last, dest);
 		return FALSE;
 	}
 
@@ -226,7 +228,7 @@ bool32 DynamicMap_IsCurrMapDynamic()
 // MASTER DETERMINER
 // ================================== //
 
-enum DynamicMapID GetDynamicMapID(bool32 useWarpInfo) 
+static enum DynamicMapID GetDynamicMapID(bool32 useWarpInfo) 
 {
 	s32 mapGroup, mapNum;
 	s16 x, y;
@@ -255,8 +257,10 @@ enum DynamicMapID GetDynamicMapID(bool32 useWarpInfo)
 		return GetDynamicMapID_Alba(x, y);
 	}
 
-	// Fallback to DYNMAP_NONE to indicate something went wrong (fail loudly!)
-//	errorf("\nReturning DYNMAP_NONE\ngroup: %d\n map: %d", mapGroup, mapNum);
+//	I removed the error halt because this func is used for
+//	DynamicMap_IsCurrMapDynamic() which wants to know if DYNMAP is NONE
+//	So make sure sDynamicMapInfo[DYNMAP_NONE] returns LOUD sub data
+//	(bubbles, cantina, error map name) to notify an actual bug
 	return DYNMAP_NONE;
 
 }

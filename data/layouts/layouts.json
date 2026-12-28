@@ -5801,10 +5801,10 @@
     {
       "id": "LAYOUT_NEW_MAP1",
       "name": "NewMap1_Layout",
-      "width": 7,
-      "height": 6,
-      "primary_tileset": "gTileset_Building",
-      "secondary_tileset": "gTileset_BrendansMaysHouse",
+      "width": 17,
+      "height": 11,
+      "primary_tileset": "gTileset_AltGeneral",
+      "secondary_tileset": "gTileset_Nidea",
       "border_filepath": "data/layouts/NewMap1/border.bin",
       "blockdata_filepath": "data/layouts/NewMap1/map.bin",
       "layout_version": "emerald"
