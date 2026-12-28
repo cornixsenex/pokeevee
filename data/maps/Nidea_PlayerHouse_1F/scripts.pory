@@ -2,6 +2,8 @@
 const OBJ_GRANNY = LOCALID_NIDEA_PLAYERHOUSE_1F_GRANNY
 const OBJ_EEVEE  = LOCALID_NIDEA_PLAYERHOUSE_1F_EEVEE
 
+const VAR_VAL_GRANNY_IN_BED = 120
+
 // MAP SCRIPTS
 mapscripts Nidea_PlayerHouse_1F_MapScripts {
 
@@ -25,14 +27,13 @@ script Nidea_PlayerHouse_1F_Script_SetActors {
 		case 10:
 			call (Nidea_PlayerHouse_1F_Script_SetActors_GrannyStairsPost)
 		default:
-			msgbox ("ERROR, VAR_STORY OOB")
-			closemessage
+			break
 	}
 }
 
 // Eevee before partnership
 script Nidea_PlayerHouse_1F_Script_SetActors_EeveeWander {
-	setobjectxyperm (OBJ_EEVEE, 9, 6)
+	setobjectxyperm (OBJ_EEVEE, 6, 6)
 	setobjectmovementtype (OBJ_EEVEE, MOVEMENT_TYPE_WANDER_AROUND)
 }
 
@@ -46,8 +47,8 @@ script Nidea_PlayerHouse_1F_Script_SetActors_GrannyStairsPre {
 
 // After Granny stairs scene but before Hide And Seek
 script Nidea_PlayerHouse_1F_Script_SetActors_GrannyStairsPost {
-	setobjectxyperm (OBJ_GRANNY, 4, 3)
-	setobjectmovementtype (OBJ_GRANNY, MOVEMENT_TYPE_FACE_RIGHT)
+	setobjectxyperm (OBJ_GRANNY, 2, 3)
+	setobjectmovementtype (OBJ_GRANNY, MOVEMENT_TYPE_FACE_UP)
 
 	call (Nidea_PlayerHouse_1F_Script_SetActors_EeveeWander)
 }
@@ -59,33 +60,203 @@ script Nidea_PlayerHouse_1F_Script_Scene_GrannyStairs {
 	// Alert granny and player
 	applymovement (LOCALID_PLAYER, Common_Movement_ExclamationMark)
 	applymovement (OBJ_GRANNY, Common_Movement_ExclamationMark)
-	waitmovement (0)
+	waitmovement
 
 	// G: Oh you're finally awake
+	load_field_pic(FIELD_PIC_GRANNY, 190, 98)
+	msgbox (Nidea_PlayerHouse_1F_Text_Scene_GrannyStairs_Granny1)
+	destroy_field_pic (FIELD_PIC_GRANNY)
+	closemessage
 
 	// Player to G
+	applymovement (LOCALID_PLAYER, Nidea_PlayerHouse_1F_Movement_Scene_GrannyStairs_PlayerToGranny)
+	waitmovement
 
 	// G: Your friend stopped by, what was her name
+	load_field_pic(FIELD_PIC_GRANNY, 190, 98)
+	msgbox (Nidea_PlayerHouse_1F_Text_Scene_GrannyStairs_Granny2)
+	destroy_field_pic (FIELD_PIC_GRANNY)
+	closemessage
 
 	// Name Leaf
+	special (NameLeaf)
+	waitstate
 
 	// G: Yeah that's right leaf!
-
 	// G Why dont you go out and play while I finish breakfast
+	load_field_pic(FIELD_PIC_GRANNY, 190, 98)
+	msgbox (format("That's right, {LEAF}!"))
+	msgbox (Nidea_PlayerHouse_1F_Text_Scene_GrannyStairs_Granny3)
+	destroy_field_pic (FIELD_PIC_GRANNY)
+	closemessage
 
 	// G to kitchen
+	applymovement (OBJ_GRANNY, Common_Movement_WalkLeft2)
+	waitmovement
+	applymovement (OBJ_GRANNY, Common_Movement_FaceUp)
+	waitmovement
 
 	// Set vars
+	setvar (VAR_STORY, 10)
 
 	// fin
-
-
 }
 
 // ACTOR SCRIPTS
+script Nidea_PlayerHouse_1F_Script_Granny {
+	faceplayer
+	switch (var(VAR_STORY)) {
+		// Before hide and seek
+		case 10:
+			load_field_pic(FIELD_PIC_GRANNY, 190, 98)
+			msgbox (Nidea_PlayerHouse_1F_Text_Scene_GrannyStairs_Granny3)
+			destroy_field_pic (FIELD_PIC_GRANNY)
+		default:
+			msgbox("ERROR: VAR_STORY OOB")
+	}
+	closemessage
+	applymovement (OBJ_GRANNY, Common_Movement_FaceUp)
+	waitmovement
+}
+
+script Nidea_PlayerHouse_1F_Script_Eevee {
+
+	specialvar (VAR_RESULT, GetPlayerFacingDirection)
+	switch (var(VAR_RESULT)) {
+		case DIR_SOUTH:
+			applymovement (OBJ_EEVEE, Common_Movement_FaceUp)
+		case DIR_NORTH:
+			applymovement (OBJ_EEVEE, Common_Movement_FaceDown)
+		case DIR_EAST:
+			applymovement (OBJ_EEVEE, Common_Movement_FaceLeft)
+		case DIR_WEST:
+			applymovement (OBJ_EEVEE, Common_Movement_FaceRight)
+	}
+	waitmovement
+
+	applymovement (VAR_LAST_TALKED, Common_Movement_ExclamationMark)
+	waitmovement
+	
+	playmoncry (SPECIES_EEVEE, CRY_MODE_ENCOUNTER)
+	waitmoncry
+
+	specialvar (VAR_RESULT, RandDigit)
+	switch (var(VAR_RESULT)) {
+		case 0:
+			msgbox(Nidea_PlayerHouse_1F_Text_LoveMsg00)
+		case 1:
+			msgbox(Nidea_PlayerHouse_1F_Text_LoveMsg01)
+		case 2:
+			msgbox(Nidea_PlayerHouse_1F_Text_LoveMsg02)
+		case 3:
+			msgbox(Nidea_PlayerHouse_1F_Text_LoveMsg03)
+		case 4:
+			msgbox(Nidea_PlayerHouse_1F_Text_LoveMsg04)
+		case 5:
+			msgbox(Nidea_PlayerHouse_1F_Text_LoveMsg05)
+		case 6:
+			msgbox(Nidea_PlayerHouse_1F_Text_LoveMsg06)
+		case 7:
+			msgbox(Nidea_PlayerHouse_1F_Text_LoveMsg07)
+		case 8:
+			msgbox(Nidea_PlayerHouse_1F_Text_LoveMsg08)
+		case 9:
+			msgbox(Nidea_PlayerHouse_1F_Text_LoveMsg09)
+		default:
+			msgbox(Nidea_PlayerHouse_1F_Text_LoveMsg01)
+	}
+	closemessage
+	
+	setobjectmovementtype (OBJ_EEVEE, MOVEMENT_TYPE_WANDER_AROUND)
+	releaseall // Needed to reestore eevee wander
+}
+
+
 
 // FLAVOR SCRIPTS
+script Nidea_PlayerHouse_1F_Script_TV {
+	msgbox (Nidea_PlayerHouse_1F_Text_TV)
+	closemessage
+}
+
+script Nidea_PlayerHouse_1F_Script_Bed {
+	// Only before she goes to bed, after change
+	if (var(VAR_STORY) < VAR_VAL_GRANNY_IN_BED) {
+		msgbox (Nidea_PlayerHouse_1F_Text_Bed)
+		closemessage
+	}
+}
 
 // MOVEMENT SCRIPTS
 
+movement Nidea_PlayerHouse_1F_Movement_Scene_GrannyStairs_PlayerToGranny {
+	walk_left
+	walk_down
+	walk_left
+}
+
 // TEXT
+
+// GRANNY STAIR SCENE
+text Nidea_PlayerHouse_1F_Text_Scene_GrannyStairs_Granny1 {
+	format("Good morning, sleepyhead! You're finally awake.")
+}
+text Nidea_PlayerHouse_1F_Text_Scene_GrannyStairs_Granny2 {
+	format("Your friend stopped by, what was her name again?")
+}
+
+text Nidea_PlayerHouse_1F_Text_Scene_GrannyStairs_Granny3 {
+	format("Why don't you go out and play" 
+			"while I finish up breakfast. Have fun, but"
+			"stay out of tall grass where Pokemon live.")
+}
+
+// ACTOR TEXT
+text Nidea_PlayerHouse_1F_Text_LoveMsg00 { 
+	format("EEVEE suddenly started walking\ncloser!")
+}
+
+text Nidea_PlayerHouse_1F_Text_LoveMsg01 {
+	format("EEVEE cheeks are becoming\nrosy!")
+}
+
+text Nidea_PlayerHouse_1F_Text_LoveMsg02 {
+	format("Woah! EEVEE suddenly hugged\nyou!")
+}
+
+text Nidea_PlayerHouse_1F_Text_LoveMsg03 {
+	format("Woah! EEVEE is suddenly\nplayful!")
+}
+
+text Nidea_PlayerHouse_1F_Text_LoveMsg04 {
+	format("EEVEE is rubbing against your\nlegs!")
+}
+
+text Nidea_PlayerHouse_1F_Text_LoveMsg05 {
+	format("EEVEE blushes.")
+}
+
+text Nidea_PlayerHouse_1F_Text_LoveMsg06 {
+	format("Ah! EEVEE cuddles you!")
+}
+
+text Nidea_PlayerHouse_1F_Text_LoveMsg07 {
+	format("EEVEE is regarding you with\nadoration!")
+}
+
+text Nidea_PlayerHouse_1F_Text_LoveMsg08 {
+	format("EEVEE got closer to you.")
+}
+
+text Nidea_PlayerHouse_1F_Text_LoveMsg09 { 
+	format("EEVEE is keeping close to your\nfeet.")
+}
+
+// FLAVOR TEXT 
+text Nidea_PlayerHouse_1F_Text_TV {
+	format("It's some kind of borning news show.")
+}
+
+text Nidea_PlayerHouse_1F_Text_Bed {
+	format("She always has too many pillows...")
+}

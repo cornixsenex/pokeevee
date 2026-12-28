@@ -96,8 +96,8 @@ script Nidea_PlayerHouse_2F_Script_BedNoHeal {
 	msgbox(LoonixInsideReal_F2_Text_Bed, MSGBOX_YESNO)
 	if (var(VAR_RESULT) == YES) {
 		closemessage
-		playfanfare (MUS_HEAL)
 		fadescreenswapbuffers (FADE_TO_BLACK)
+		playfanfare (MUS_HEAL)
 		waitfanfare
 		fadescreenswapbuffers (FADE_FROM_BLACK)
 	} else {
@@ -109,13 +109,16 @@ script Nidea_PlayerHouse_2F_Script_BedNoHeal {
 script Common_Script_Bed {
 	msgbox(Common_Text_Bed, MSGBOX_YESNO)
 	if (var(VAR_RESULT) == YES) {
-		playfanfare (MUS_HEAL)
+		closemessage
 		fadescreenswapbuffers (FADE_TO_BLACK)
+		playfanfare (MUS_HEAL)
+		waitfanfare
 		special (HealPlayerParty)
 		callnative (UpdateFollowingPokemon)
 		fadescreenswapbuffers (FADE_FROM_BLACK)
+	} else {
+		closemessage
 	}
-	closemessage
 	end
 }
 

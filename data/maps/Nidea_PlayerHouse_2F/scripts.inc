@@ -151,9 +151,9 @@ Nidea_PlayerHouse_2F_Script_BedNoHeal_2:
 # 98 "data/maps/Nidea_PlayerHouse_2F/scripts.pory"
 	closemessage
 # 99 "data/maps/Nidea_PlayerHouse_2F/scripts.pory"
-	playfanfare MUS_HEAL
-# 100 "data/maps/Nidea_PlayerHouse_2F/scripts.pory"
 	fadescreenswapbuffers FADE_TO_BLACK
+# 100 "data/maps/Nidea_PlayerHouse_2F/scripts.pory"
+	playfanfare MUS_HEAL
 # 101 "data/maps/Nidea_PlayerHouse_2F/scripts.pory"
 	waitfanfare
 # 102 "data/maps/Nidea_PlayerHouse_2F/scripts.pory"
@@ -167,66 +167,70 @@ Common_Script_Bed::
 # 111 "data/maps/Nidea_PlayerHouse_2F/scripts.pory"
 	compare VAR_RESULT, YES
 	goto_if_eq Common_Script_Bed_2
-Common_Script_Bed_1:
-# 118 "data/maps/Nidea_PlayerHouse_2F/scripts.pory"
+# 120 "data/maps/Nidea_PlayerHouse_2F/scripts.pory"
 	closemessage
+Common_Script_Bed_1:
 	end
 
 Common_Script_Bed_2:
 # 112 "data/maps/Nidea_PlayerHouse_2F/scripts.pory"
-	playfanfare MUS_HEAL
+	closemessage
 # 113 "data/maps/Nidea_PlayerHouse_2F/scripts.pory"
 	fadescreenswapbuffers FADE_TO_BLACK
 # 114 "data/maps/Nidea_PlayerHouse_2F/scripts.pory"
-	special HealPlayerParty
+	playfanfare MUS_HEAL
 # 115 "data/maps/Nidea_PlayerHouse_2F/scripts.pory"
-	callnative UpdateFollowingPokemon
+	waitfanfare
 # 116 "data/maps/Nidea_PlayerHouse_2F/scripts.pory"
+	special HealPlayerParty
+# 117 "data/maps/Nidea_PlayerHouse_2F/scripts.pory"
+	callnative UpdateFollowingPokemon
+# 118 "data/maps/Nidea_PlayerHouse_2F/scripts.pory"
 	fadescreenswapbuffers FADE_FROM_BLACK
 	goto Common_Script_Bed_1
 
 
 Common_Text_ClockTime::
-# 123 "data/maps/Nidea_PlayerHouse_2F/scripts.pory"
+# 126 "data/maps/Nidea_PlayerHouse_2F/scripts.pory"
 	.string "Time is {STR_VAR_1}:{STR_VAR_2}.$"
 
 Nidea_PlayerHouse_2F_Text_Gamecube::
-# 127 "data/maps/Nidea_PlayerHouse_2F/scripts.pory"
+# 130 "data/maps/Nidea_PlayerHouse_2F/scripts.pory"
 	.string "It's Metroid Prime!$"
 
 Nidea_PlayerHouse_2F_Text_TV::
-# 131 "data/maps/Nidea_PlayerHouse_2F/scripts.pory"
+# 134 "data/maps/Nidea_PlayerHouse_2F/scripts.pory"
 	.string "If you strike me down I shall become\n"
 	.string "more powerful than you can possibly\l"
 	.string "imagine...$"
 
 Nidea_PlayerHouse_2F_Text_Book::
-# 135 "data/maps/Nidea_PlayerHouse_2F/scripts.pory"
+# 138 "data/maps/Nidea_PlayerHouse_2F/scripts.pory"
 	.string "ARMA VIRVMQVE CANO...\n"
 	.string "It's Virgil's Aeneid!$"
 
 Nidea_PlayerHouse_2F_Text_OfferPermaDeath::
-# 139 "data/maps/Nidea_PlayerHouse_2F/scripts.pory"
+# 142 "data/maps/Nidea_PlayerHouse_2F/scripts.pory"
 	.string "Would you like to activate the Perma\n"
 	.string "Death feature where you will not be\l"
 	.string "able to revive fainted Pokemon?$"
 
 Nidea_PlayerHouse_2F_Text_ConfirmPermaDeathYes::
-# 143 "data/maps/Nidea_PlayerHouse_2F/scripts.pory"
+# 146 "data/maps/Nidea_PlayerHouse_2F/scripts.pory"
 	.string "This will active Perma Death and be\n"
 	.string "irreversible for this game. Are you\l"
 	.string "sure?$"
 
 Nidea_PlayerHouse_2F_Text_ConfirmPermaDeathNo::
-# 147 "data/maps/Nidea_PlayerHouse_2F/scripts.pory"
+# 150 "data/maps/Nidea_PlayerHouse_2F/scripts.pory"
 	.string "This will disable Perma Death and be\n"
 	.string "irreversible for this game. Are you\l"
 	.string "sure?$"
 
 Nidea_PlayerHouse_2F_Text_AlertPermaDeathYes::
-# 151 "data/maps/Nidea_PlayerHouse_2F/scripts.pory"
+# 154 "data/maps/Nidea_PlayerHouse_2F/scripts.pory"
 	.string "Perma Death has been activated!$"
 
 Nidea_PlayerHouse_2F_Text_AlertPermaDeathNo::
-# 155 "data/maps/Nidea_PlayerHouse_2F/scripts.pory"
+# 158 "data/maps/Nidea_PlayerHouse_2F/scripts.pory"
 	.string "Perma Death has been disabled!$"
