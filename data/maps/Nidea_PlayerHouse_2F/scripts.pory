@@ -1,21 +1,37 @@
 mapscripts Nidea_PlayerHouse_2F_MapScripts {}
 
 script Nidea_PlayerHouse_2F_Script_PC {
-	
+	playse (SE_PC_ON)
+	if (!flag(FLAG_SYS_POKEDEX_GET)) {
+		msgbox (gText_PlayerHouseBootPC, MSGBOX_DEFAULT)
+		special (BedroomPC)
+	} else {
+		setvar (VAR_0x8004, PC_LOCATION_BRENDANS_HOUSE)
+		goto (EventScript_PCMainMenu)
+	}
+	waitstate
 	end
-}	
+}
 
 script Nidea_PlayerHouse_2F_Script_Book {
-	
+	msgbox (Nidea_PlayerHouse_2F_Text_Book)
+	closemessage
 	end
 }	
 
 script Nidea_PlayerHouse_2F_Script_Gamecube {
-	
+	msgbox (Nidea_PlayerHouse_2F_Text_Gamecube)
+	closemessage
 	end
 }	
 
-script Nidea_PlayerHouse_2F_Script_Clock {
+script Nidea_PlayerHouse_2F_Script_TV {
+	msgbox (Nidea_PlayerHouse_2F_Text_TV)
+	closemessage
+	end
+}	
+
+script Common_Script_Clock {
 	callnative (Script_BufferTimeStrings)
 	msgbox (Common_Text_ClockTime)
 	closemessage
@@ -24,11 +40,50 @@ script Nidea_PlayerHouse_2F_Script_Clock {
 }	
 
 script Nidea_PlayerHouse_2F_Script_Bed {
-	
+	if (flag(FLAG_SYS_POKEDEX_GET)) {
+		call (Common_Script_Bed)
+	} else {
+		call (Nidea_PlayerHouse_2F_Script_BedNoHeal)
+	}
 	end
 }	
+
+script Nidea_PlayerHouse_2F_Script_BedNoHeal {
+	msgbox(LoonixInsideReal_F2_Text_Bed, MSGBOX_YESNO)
+	if (var(VAR_RESULT) == YES) {
+		closemessage
+		playfanfare (MUS_HEAL)
+		fadescreenswapbuffers (FADE_TO_BLACK)
+		waitfanfare
+		fadescreenswapbuffers (FADE_FROM_BLACK)
+	} else {
+		closemessage
+	}
+	end
+}
+
+script Common_Script_Bed {
+	msgbox(Common_Text_Bed, MSGBOX_YESNO)
+	if (var(VAR_RESULT) == YES) {
+		call (Common_EventScript_OutOfCenterPartyHeal)
+	}
+	closemessage
+	end
+}
+
 
 text Common_Text_ClockTime {
 	format("Time is {STR_VAR_1}:{STR_VAR_2}.")
 }
 
+text Nidea_PlayerHouse_2F_Text_Gamecube {
+	format("It's Metroid Prime!")
+}
+
+text Nidea_PlayerHouse_2F_Text_TV {
+	format("If you strike me down I shall become more powerful than you can possibly imagine...")
+}
+
+text Nidea_PlayerHouse_2F_Text_Book {
+	format("ARMA VIRVMQVE CANO...\n It's Virgil's Aeneid!")
+}

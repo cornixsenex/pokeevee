@@ -16,15 +16,6 @@ script CavumCalypsus_Script_ShowUlysses {
 	return
 }
 
-script Common_Script_Bed {
-	msgbox(Common_Text_Bed, MSGBOX_YESNO)
-	if (var(VAR_RESULT) == YES) {
-		call (Common_EventScript_OutOfCenterPartyHeal)
-	}
-	closemessage
-	end
-}
-
 script CavumCalypsus_Script_UlyssesSceneA {
 	applymovement (LOCALID_PLAYER, Common_Movement_WalkUp)
 	waitmovement (0)

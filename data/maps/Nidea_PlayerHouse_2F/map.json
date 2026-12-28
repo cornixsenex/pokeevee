@@ -31,7 +31,7 @@
       "y": 1,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "Nidea_PlayerHouse_2F_Script_Clock"
+      "script": "Common_Script_Clock"
     },
     {
       "type": "sign",
@@ -72,6 +72,14 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_SOUTH",
       "script": "Nidea_PlayerHouse_2F_Script_Bed"
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Nidea_PlayerHouse_2F_Script_TV"
     }
   ]
 }
