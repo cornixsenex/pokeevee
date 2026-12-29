@@ -98,6 +98,7 @@ script Nidea_PlayerHouse_1F_Script_Scene_GrannyStairs {
 
 	// Set vars
 	setvar (VAR_STORY, 10)
+	callnative (Cornix_Script_UpdateStoryTime)
 
 	// fin
 }

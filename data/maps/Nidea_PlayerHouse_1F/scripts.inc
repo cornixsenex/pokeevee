@@ -115,196 +115,198 @@ Nidea_PlayerHouse_1F_Script_Scene_GrannyStairs::
 	waitmovement
 # 100 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	setvar VAR_STORY, 10
+# 101 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+	callnative Cornix_Script_UpdateStoryTime
 	return
 
 
 Nidea_PlayerHouse_1F_Script_Granny::
-# 107 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
-	faceplayer
 # 108 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+	faceplayer
+# 109 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	switch VAR_STORY
-# 110 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 111 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	case 10, Nidea_PlayerHouse_1F_Script_Granny_3
-# 115 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 116 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	msgbox Nidea_PlayerHouse_1F_Script_Granny_Text_0
 Nidea_PlayerHouse_1F_Script_Granny_1:
-# 117 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
-	closemessage
 # 118 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
-	applymovement LOCALID_NIDEA_PLAYERHOUSE_1F_GRANNY, Common_Movement_FaceUp
+	closemessage
 # 119 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+	applymovement LOCALID_NIDEA_PLAYERHOUSE_1F_GRANNY, Common_Movement_FaceUp
+# 120 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	waitmovement
 	return
 
 Nidea_PlayerHouse_1F_Script_Granny_3:
-# 111 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
-	load_field_pic FIELD_PIC_GRANNY, 190, 98
 # 112 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
-	msgbox Nidea_PlayerHouse_1F_Text_Scene_GrannyStairs_Granny3
+	load_field_pic FIELD_PIC_GRANNY, 190, 98
 # 113 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+	msgbox Nidea_PlayerHouse_1F_Text_Scene_GrannyStairs_Granny3
+# 114 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	destroy_field_pic FIELD_PIC_GRANNY
 	goto Nidea_PlayerHouse_1F_Script_Granny_1
 
 
 Nidea_PlayerHouse_1F_Script_Eevee::
-# 124 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
-	specialvar VAR_RESULT, GetPlayerFacingDirection
 # 125 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
-	switch VAR_RESULT
+	specialvar VAR_RESULT, GetPlayerFacingDirection
 # 126 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+	switch VAR_RESULT
+# 127 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	case DIR_SOUTH, Nidea_PlayerHouse_1F_Script_Eevee_3
-# 128 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 129 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	case DIR_NORTH, Nidea_PlayerHouse_1F_Script_Eevee_4
-# 130 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 131 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	case DIR_EAST, Nidea_PlayerHouse_1F_Script_Eevee_5
-# 132 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 133 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	case DIR_WEST, Nidea_PlayerHouse_1F_Script_Eevee_6
 Nidea_PlayerHouse_1F_Script_Eevee_1:
-# 135 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 136 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	waitmovement
-# 137 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
-	applymovement VAR_LAST_TALKED, Common_Movement_ExclamationMark
 # 138 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+	applymovement VAR_LAST_TALKED, Common_Movement_ExclamationMark
+# 139 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	waitmovement
-# 140 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
-	playmoncry SPECIES_EEVEE, CRY_MODE_ENCOUNTER
 # 141 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+	playmoncry SPECIES_EEVEE, CRY_MODE_ENCOUNTER
+# 142 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	waitmoncry
-# 143 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
-	specialvar VAR_RESULT, RandDigit
 # 144 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
-	switch VAR_RESULT
+	specialvar VAR_RESULT, RandDigit
 # 145 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+	switch VAR_RESULT
+# 146 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	case 0, Nidea_PlayerHouse_1F_Script_Eevee_9
-# 147 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 148 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	case 1, Nidea_PlayerHouse_1F_Script_Eevee_10
-# 149 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 150 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	case 2, Nidea_PlayerHouse_1F_Script_Eevee_11
-# 151 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 152 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	case 3, Nidea_PlayerHouse_1F_Script_Eevee_12
-# 153 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 154 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	case 4, Nidea_PlayerHouse_1F_Script_Eevee_13
-# 155 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 156 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	case 5, Nidea_PlayerHouse_1F_Script_Eevee_14
-# 157 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 158 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	case 6, Nidea_PlayerHouse_1F_Script_Eevee_15
-# 159 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 160 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	case 7, Nidea_PlayerHouse_1F_Script_Eevee_16
-# 161 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 162 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	case 8, Nidea_PlayerHouse_1F_Script_Eevee_17
-# 163 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 164 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	case 9, Nidea_PlayerHouse_1F_Script_Eevee_18
-# 166 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 167 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	msgbox Nidea_PlayerHouse_1F_Text_LoveMsg01
 Nidea_PlayerHouse_1F_Script_Eevee_7:
-# 168 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 169 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	closemessage
-# 170 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
-	setobjectmovementtype LOCALID_NIDEA_PLAYERHOUSE_1F_EEVEE, MOVEMENT_TYPE_WANDER_AROUND
 # 171 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+	setobjectmovementtype LOCALID_NIDEA_PLAYERHOUSE_1F_EEVEE, MOVEMENT_TYPE_WANDER_AROUND
+# 172 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	releaseall
 	return
 
 Nidea_PlayerHouse_1F_Script_Eevee_3:
-# 127 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 128 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	applymovement LOCALID_NIDEA_PLAYERHOUSE_1F_EEVEE, Common_Movement_FaceUp
 	goto Nidea_PlayerHouse_1F_Script_Eevee_1
 
 Nidea_PlayerHouse_1F_Script_Eevee_4:
-# 129 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 130 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	applymovement LOCALID_NIDEA_PLAYERHOUSE_1F_EEVEE, Common_Movement_FaceDown
 	goto Nidea_PlayerHouse_1F_Script_Eevee_1
 
 Nidea_PlayerHouse_1F_Script_Eevee_5:
-# 131 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 132 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	applymovement LOCALID_NIDEA_PLAYERHOUSE_1F_EEVEE, Common_Movement_FaceLeft
 	goto Nidea_PlayerHouse_1F_Script_Eevee_1
 
 Nidea_PlayerHouse_1F_Script_Eevee_6:
-# 133 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 134 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	applymovement LOCALID_NIDEA_PLAYERHOUSE_1F_EEVEE, Common_Movement_FaceRight
 	goto Nidea_PlayerHouse_1F_Script_Eevee_1
 
 Nidea_PlayerHouse_1F_Script_Eevee_9:
-# 146 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 147 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	msgbox Nidea_PlayerHouse_1F_Text_LoveMsg00
 	goto Nidea_PlayerHouse_1F_Script_Eevee_7
 
 Nidea_PlayerHouse_1F_Script_Eevee_10:
-# 148 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 149 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	msgbox Nidea_PlayerHouse_1F_Text_LoveMsg01
 	goto Nidea_PlayerHouse_1F_Script_Eevee_7
 
 Nidea_PlayerHouse_1F_Script_Eevee_11:
-# 150 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 151 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	msgbox Nidea_PlayerHouse_1F_Text_LoveMsg02
 	goto Nidea_PlayerHouse_1F_Script_Eevee_7
 
 Nidea_PlayerHouse_1F_Script_Eevee_12:
-# 152 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 153 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	msgbox Nidea_PlayerHouse_1F_Text_LoveMsg03
 	goto Nidea_PlayerHouse_1F_Script_Eevee_7
 
 Nidea_PlayerHouse_1F_Script_Eevee_13:
-# 154 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 155 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	msgbox Nidea_PlayerHouse_1F_Text_LoveMsg04
 	goto Nidea_PlayerHouse_1F_Script_Eevee_7
 
 Nidea_PlayerHouse_1F_Script_Eevee_14:
-# 156 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 157 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	msgbox Nidea_PlayerHouse_1F_Text_LoveMsg05
 	goto Nidea_PlayerHouse_1F_Script_Eevee_7
 
 Nidea_PlayerHouse_1F_Script_Eevee_15:
-# 158 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 159 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	msgbox Nidea_PlayerHouse_1F_Text_LoveMsg06
 	goto Nidea_PlayerHouse_1F_Script_Eevee_7
 
 Nidea_PlayerHouse_1F_Script_Eevee_16:
-# 160 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 161 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	msgbox Nidea_PlayerHouse_1F_Text_LoveMsg07
 	goto Nidea_PlayerHouse_1F_Script_Eevee_7
 
 Nidea_PlayerHouse_1F_Script_Eevee_17:
-# 162 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 163 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	msgbox Nidea_PlayerHouse_1F_Text_LoveMsg08
 	goto Nidea_PlayerHouse_1F_Script_Eevee_7
 
 Nidea_PlayerHouse_1F_Script_Eevee_18:
-# 164 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 165 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	msgbox Nidea_PlayerHouse_1F_Text_LoveMsg09
 	goto Nidea_PlayerHouse_1F_Script_Eevee_7
 
 
 Nidea_PlayerHouse_1F_Script_TV::
-# 178 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
-	msgbox Nidea_PlayerHouse_1F_Text_TV
 # 179 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+	msgbox Nidea_PlayerHouse_1F_Text_TV
+# 180 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	closemessage
 	return
 
 
 Nidea_PlayerHouse_1F_Script_Bed::
-# 184 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 185 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	compare VAR_STORY, 120
 	goto_if_lt Nidea_PlayerHouse_1F_Script_Bed_1
 	return
 
 Nidea_PlayerHouse_1F_Script_Bed_1:
-# 185 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
-	msgbox Nidea_PlayerHouse_1F_Text_Bed
 # 186 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+	msgbox Nidea_PlayerHouse_1F_Text_Bed
+# 187 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	closemessage
 	return
 
 
-# 192 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
-Nidea_PlayerHouse_1F_Movement_Scene_GrannyStairs_PlayerToGranny:
 # 193 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
-	walk_left
+Nidea_PlayerHouse_1F_Movement_Scene_GrannyStairs_PlayerToGranny:
 # 194 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
-	walk_down
+	walk_left
 # 195 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+	walk_down
+# 196 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	walk_left
 	step_end
 
@@ -313,76 +315,76 @@ Nidea_PlayerHouse_1F_Script_Scene_GrannyStairs_Text_0:
 	.string "That's right, {LEAF}!$"
 
 Nidea_PlayerHouse_1F_Script_Granny_Text_0:
-# 115 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 116 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	.string "ERROR: VAR_STORY OOB$"
 
 Nidea_PlayerHouse_1F_Text_Scene_GrannyStairs_Granny1::
-# 201 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 202 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	.string "Good morning, sleepyhead! You're finally\n"
 	.string "awake.$"
 
 Nidea_PlayerHouse_1F_Text_Scene_GrannyStairs_Granny2::
-# 204 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 205 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	.string "Your friend stopped by, what was her\n"
 	.string "name again?$"
 
 Nidea_PlayerHouse_1F_Text_Scene_GrannyStairs_Granny3::
-# 208 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 209 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	.string "Why don't you go out and play while I\n"
 	.string "finish up breakfast. Have fun, but stay\l"
 	.string "out of tall grass where Pokemon live.$"
 
 Nidea_PlayerHouse_1F_Text_LoveMsg00::
-# 215 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 216 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	.string "EEVEE suddenly started walking\n"
 	.string "closer!$"
 
 Nidea_PlayerHouse_1F_Text_LoveMsg01::
-# 219 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 220 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	.string "EEVEE cheeks are becoming\n"
 	.string "rosy!$"
 
 Nidea_PlayerHouse_1F_Text_LoveMsg02::
-# 223 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 224 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	.string "Woah! EEVEE suddenly hugged\n"
 	.string "you!$"
 
 Nidea_PlayerHouse_1F_Text_LoveMsg03::
-# 227 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 228 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	.string "Woah! EEVEE is suddenly\n"
 	.string "playful!$"
 
 Nidea_PlayerHouse_1F_Text_LoveMsg04::
-# 231 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 232 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	.string "EEVEE is rubbing against your\n"
 	.string "legs!$"
 
 Nidea_PlayerHouse_1F_Text_LoveMsg05::
-# 235 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 236 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	.string "EEVEE blushes.$"
 
 Nidea_PlayerHouse_1F_Text_LoveMsg06::
-# 239 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 240 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	.string "Ah! EEVEE cuddles you!$"
 
 Nidea_PlayerHouse_1F_Text_LoveMsg07::
-# 243 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 244 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	.string "EEVEE is regarding you with\n"
 	.string "adoration!$"
 
 Nidea_PlayerHouse_1F_Text_LoveMsg08::
-# 247 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 248 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	.string "EEVEE got closer to you.$"
 
 Nidea_PlayerHouse_1F_Text_LoveMsg09::
-# 251 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 252 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	.string "EEVEE is keeping close to your\n"
 	.string "feet.$"
 
 Nidea_PlayerHouse_1F_Text_TV::
-# 256 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 257 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	.string "It's some kind of borning news show.$"
 
 Nidea_PlayerHouse_1F_Text_Bed::
-# 260 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
+# 261 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	.string "She always has too many pillows...$"

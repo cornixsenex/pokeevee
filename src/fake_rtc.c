@@ -154,3 +154,50 @@ void Script_BufferTimeStrings(void)
 	ConvertIntToDecimalStringN(gStringVar2, rtc->minute, STR_CONV_MODE_LEADING_ZEROS, 2);
 
 }
+
+// Updates time during Ch. 1 to correspond with current story var
+// 1000 - Wake up
+// 
+void Cornix_Script_UpdateStoryTime(void)
+{
+	u16 val = VarGet(VAR_STORY);
+
+	u32 hour = 0;
+	u32 min = 0;
+
+	switch (val) {
+		// Game Start
+		case 0:
+			hour = 10;
+			break;
+		// After Granny Leaf Name
+		case 10:
+			hour = 10;
+			min  = 15;
+			break;
+		// After Eevee Partner
+		case 60:
+			hour = 12;
+			break;
+		// After Leaf and Blue
+		case 70:
+			hour = 14;
+			hour = 15;
+			break;
+		// After School -> Bed Time
+		case 80:
+			hour = 21;
+			break;
+		default:
+			hour = 0;
+			min = 0;
+			break;
+	}
+
+	if (hour != 0) {
+		FakeRtc_ForwardTimeTo(hour, min, 0);
+	}
+	
+	FlagSet(FLAG_SYS_PAUSE_TIME);
+
+}

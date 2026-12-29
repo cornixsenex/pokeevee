@@ -15,5 +15,6 @@ void Script_PauseFakeRtc(void);
 void Script_ResumeFakeRtc(void);
 void Script_ToggleFakeRtc(void);
 void Script_BufferTimeStrings(void); // Cornix Pocket Watch 261727
+void Cornix_Script_UpdateStoryTime(void); // To set time during ch. 1
 
 #endif // GUARD_FAKE_RTC_UTIL_H
