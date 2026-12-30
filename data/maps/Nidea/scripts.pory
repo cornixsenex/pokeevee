@@ -1,4 +1,9 @@
+// ---- CONSTANTS ----
+
 const OBJ_LEAF = LOCALID_NIDEA_LEAF
+
+
+// ---- MAP SCRIPTS ----
 
 mapscripts Nidea_MapScripts {
 
@@ -23,7 +28,8 @@ mapscripts Nidea_MapScripts {
 
 }
 
-// SET ACTORS
+// ---- SCENE SETUP ----
+
 script Nidea_Script_SetActors {
 	switch (var(VAR_STORY)) {
 		case STORY_ANTE_HIDE_SEEK:
@@ -38,8 +44,7 @@ script Nidea_Script_SetActorsPreHideSeek {
 	setobjectmovementtype (OBJ_LEAF, MOVEMENT_TYPE_FACE_UP)
 }
 
-
-// SET FLAVOR
+// Bird up on cliff
 script Nidea_Script_ShowPidgey {
 	setobjectxyperm (LOCALID_NIDEA_PIDGEY, 23, 2)
 	setobjectmovementtype (LOCALID_NIDEA_PIDGEY, MOVEMENT_TYPE_WANDER_AROUND)
@@ -52,6 +57,14 @@ script Nidea_Script_ShowHoothoot {
 	return
 }
 
+
+// ---- CUTSCENES ----
+
+
+// ---- NPC SCRIPTS ----
+
+
+// ---- FLAVOR SCRIPTS ----
 script Nidea_Script_TownSign {
 	msgbox (Nidea_Text_TownSign)
 	closemessage
@@ -59,6 +72,13 @@ script Nidea_Script_TownSign {
 }
 
 
+// ---- MOVEMENTS ----
+
+
+// ---- TEXT ----
+
 text Nidea_Text_TownSign {
 	format("NIDEA\nA quiet corner of Hespera.")
 }
+
+
