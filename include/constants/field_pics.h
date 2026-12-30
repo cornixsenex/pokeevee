@@ -3,6 +3,8 @@
 //
 
 
+#ifndef GUARD_CONST_FIELD_PICS_H
+#define GUARD_CONST_FIELD_PICS_H
 
 #define FIELD_PIC_LEAF 4
 #define FIELD_PIC_AENEAS 40
@@ -39,3 +41,4 @@
 #define FIELD_PIC_BUTLER 97
 #define FIELD_PIC_NESTOR 48
 
+#endif // GUARD_CONST_FIELD_PICS_H

@@ -31,6 +31,7 @@
 #include "constants/field_effects.h"
 #include "constants/field_move.h"
 #include "constants/field_pics.h"               //CORNIX CUSTOM
+#include "constants/story_vars.h"               //CORNIX CUSTOM
 #include "constants/field_poison.h"
 #include "constants/field_specials.h"
 #include "constants/field_tasks.h"

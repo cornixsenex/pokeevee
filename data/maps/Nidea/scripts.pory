@@ -1,5 +1,3 @@
-const STORY_PRE_HIDE_SEEK = 10
-
 const OBJ_LEAF = LOCALID_NIDEA_LEAF
 
 mapscripts Nidea_MapScripts {
@@ -19,12 +17,16 @@ mapscripts Nidea_MapScripts {
 
 	}
 
+	MAP_SCRIPT_ON_FRAME_TABLE [
+		VAR_STORY, STORY_ANTE_HIDE_SEEK: Nidea_Script_Scene_StartHideSeek
+	]
+
 }
 
 // SET ACTORS
 script Nidea_Script_SetActors {
 	switch (var(VAR_STORY)) {
-		case STORY_PRE_HIDE_SEEK:
+		case STORY_ANTE_HIDE_SEEK:
 			call (Nidea_Script_SetActorsPreHideSeek)
 		default:
 			break
@@ -32,8 +34,8 @@ script Nidea_Script_SetActors {
 }
 
 script Nidea_Script_SetActorsPreHideSeek {
-	setobjectxyperm (OBJ_LEAF, 6, 6)
-	setobjectmovementtype (OBJ_LEAF, MOVEMENT_TYPE_WANDER_AROUND)
+	setobjectxyperm (OBJ_LEAF, 29, 19)
+	setobjectmovementtype (OBJ_LEAF, MOVEMENT_TYPE_FACE_UP)
 }
 
 

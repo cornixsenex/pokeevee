@@ -1,0 +1,25 @@
+
+// Define story states to avoid confusing if(var(VAR_STORY) > 35) stuff for example
+// Cornix Custom obvi
+
+#ifndef GUARD_CONST_VAR_STORY_H
+#define GUARD_CONST_VAR_STORY_H
+
+#define STORY_INIT 0
+#define STORY_ANTE_HIDE_SEEK 10
+#define STORY_LEAF_HIDES_YOU_SEEK 20
+#define STORY_YOU_HIDE_LEAF_SEEKS 30
+#define STORY_LEAF_AND_RATTATA 40
+#define STORY_INSIDE_WITH_GRANNY 50
+#define STORY_ROAD_TO_SCHOLA 60
+#define STORY_SCHOLA 70
+#define STORY_STORM 80
+#define STORY_BED_TIME 90
+#define STORY_TV_NEWS 100
+#define STORY_ANTE_GRANNY_FAREWELL 110
+#define STORY_POST_GRANNY_FAREWELL 120
+#define STORY_BLUE_AND_LEAF 130
+#define STORY_ON_THE_ROAD 140
+
+
+#endif // GUARD_CONST_VAR_STORY_H

@@ -2,8 +2,6 @@
 const OBJ_GRANNY = LOCALID_NIDEA_PLAYERHOUSE_1F_GRANNY
 const OBJ_EEVEE  = LOCALID_NIDEA_PLAYERHOUSE_1F_EEVEE
 
-const VAR_VAL_GRANNY_IN_BED = 120
-
 // MAP SCRIPTS
 mapscripts Nidea_PlayerHouse_1F_MapScripts {
 
@@ -12,7 +10,7 @@ mapscripts Nidea_PlayerHouse_1F_MapScripts {
 	}
 
 	MAP_SCRIPT_ON_FRAME_TABLE [
-		VAR_STORY, 0: Nidea_PlayerHouse_1F_Script_Scene_GrannyStairs
+		VAR_STORY, STORY_INIT: Nidea_PlayerHouse_1F_Script_Scene_GrannyStairs
 	]
 
 }
@@ -22,9 +20,9 @@ mapscripts Nidea_PlayerHouse_1F_MapScripts {
 // Master
 script Nidea_PlayerHouse_1F_Script_SetActors {
 	switch (var(VAR_STORY)) {
-		case 0:
+		case STORY_INIT:
 			call (Nidea_PlayerHouse_1F_Script_SetActors_GrannyStairsPre)
-		case 10:
+		case STORY_ANTE_HIDE_SEEK:
 			call (Nidea_PlayerHouse_1F_Script_SetActors_GrannyStairsPost)
 		default:
 			break
@@ -97,7 +95,7 @@ script Nidea_PlayerHouse_1F_Script_Scene_GrannyStairs {
 	waitmovement
 
 	// Set vars
-	setvar (VAR_STORY, 10)
+	setvar (VAR_STORY, STORY_ANTE_HIDE_SEEK)
 	callnative (Cornix_Script_UpdateStoryTime)
 
 	// fin
@@ -108,7 +106,7 @@ script Nidea_PlayerHouse_1F_Script_Granny {
 	faceplayer
 	switch (var(VAR_STORY)) {
 		// Before hide and seek
-		case 10:
+		case STORY_ANTE_HIDE_SEEK:
 			load_field_pic(FIELD_PIC_GRANNY, 190, 98)
 			msgbox (Nidea_PlayerHouse_1F_Text_Scene_GrannyStairs_Granny3)
 			destroy_field_pic (FIELD_PIC_GRANNY)
@@ -182,7 +180,7 @@ script Nidea_PlayerHouse_1F_Script_TV {
 
 script Nidea_PlayerHouse_1F_Script_Bed {
 	// Only before she goes to bed, after change
-	if (var(VAR_STORY) < VAR_VAL_GRANNY_IN_BED) {
+	if (var(VAR_STORY) < STORY_POST_GRANNY_FAREWELL) {
 		msgbox (Nidea_PlayerHouse_1F_Text_Bed)
 		closemessage
 	}
