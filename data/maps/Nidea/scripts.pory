@@ -59,6 +59,37 @@ script Nidea_Script_ShowHoothoot {
 
 
 // ---- CUTSCENES ----
+script Nidea_Script_Scene_StartHideSeek {
+	// alert player et leaf
+	applymovement (OBJ_LEAF, Common_Movement_ExclamationMark)
+	applymovement (LOCALID_PLAYER, Common_Movement_ExclamationMark)
+	waitmovement
+
+	// L: hey lets go
+	load_field_pic(FIELD_PIC_LEAF, 190, 98)
+	msgbox (Nidea_Text_Scene_StartHideSeek_Leaf1)
+	destroy_field_pic (FIELD_PIC_LEAF)
+	closemessage
+
+	// L et player into pos
+	applymovement (LOCALID_PLAYER, Common_Movement_WalkDown)
+	applymovement (OBJ_LEAF, Common_Movement_WalkLeft)
+	waitmovement
+	applymovement (LOCALID_PLAYER, Common_Movement_FaceLeft)
+	applymovement (OBJ_LEAF, Common_Movement_WalkUp)
+	waitmovement
+
+	// L et player to grove
+	applymovement (LOCALID_PLAYER, Nidea_Movement_ToHideSeek)
+	applymovement (OBJ_LEAF, Nidea_Movement_ToHideSeek)
+	waitmovement (0)
+
+	// l et player face
+	// L: im hiding first
+	// L exit
+	// set vars
+	// fin
+}
 
 
 // ---- NPC SCRIPTS ----
@@ -74,8 +105,30 @@ script Nidea_Script_TownSign {
 
 // ---- MOVEMENTS ----
 
+movement Nidea_Movement_ToHideSeek {
+	walk_left * 6
+	walk_up * 2
+	walk_left * 3
+	walk_up
+	walk_left
+	walk_up
+	walk_left * 8
+	walk_down * 2
+	walk_left
+	walk_down * 5
+}
+
 
 // ---- TEXT ----
+
+// SCENE TEXT
+text Nidea_Text_Scene_StartHideSeek_Leaf1 {
+	format("Hey {PLAYER}, c'mon, let's go play hide and seek!")
+}
+
+// OBJ TEXT
+
+// FLAVOR TEXT
 
 text Nidea_Text_TownSign {
 	format("NIDEA\nA quiet corner of Hespera.")
