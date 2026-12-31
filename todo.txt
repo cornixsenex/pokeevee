@@ -1,9 +1,3 @@
-
-sound effects on hide seek progress
-delay for mon cries
-mutliple ! on eevee intro
-rat not hiding after battle
-
 main story scripts
 Flavor Scripts (NPC, environmental mons, hints etc)
 Set level curve
