@@ -10,6 +10,7 @@
 const OBJ_LEAF = LOCALID_NIDEA_LEAF
 const OBJ_EEVEE = VAR_TEMP_4
 const OBJ_RAT   = VAR_TEMP_5
+const OBJ_GRANNY = LOCALID_NIDEA_GRANNY
 
 // VARS
 const VAR_PLAYER_HIDE_POS = VAR_TEMP_2
@@ -325,6 +326,8 @@ script Nidea_Scene_LeafSeek {
 }
 
 script Nidea_Scene_RattataLeaf {
+	// Change Music
+	playbgm (MUS_HELP, TRUE)
 	// alert player
 	applymovement (LOCALID_PLAYER, Common_Movement_ExclamationMark)
 	waitmovement
@@ -403,6 +406,8 @@ script Nidea_Scene_RattataLeaf {
 	setflag (FLAG_FORCE_EEVEE_SLIDE_IN)
 	// Set flags to remove Rattata
 	setflag (FLAG_SYS_CTRL_OBJ_DELETE)
+	// Set music to return after battle
+	playbgm (MUS_RG_PALLET, TRUE)
 	// battle
 	callnative (DoScriptedRattataBattle)
 	waitstate
@@ -417,7 +422,20 @@ script Nidea_Scene_RattataLeaf {
 	waitmovement
 	// TODO
 	// L: You saved me! aknowledge eevee, lets get home
+	load_field_pic(FIELD_PIC_LEAF, 190, 98)
+	msgbox (Nidea_Text_Scene_RattataLeaf_Leaf2)
+	destroy_field_pic (FIELD_PIC_LEAF)
+	closemessage
+	// Setup Granny
+	removeobject (OBJ_GRANNY)
+	setobjectxyperm (OBJ_GRANNY, 29, 18)
+	setobjectmovementtype (OBJ_GRANNY, MOVEMENT_TYPE_FACE_LEFT)
+	addobject (OBJ_GRANNY)
 	// L et player to granny
+	applymovement (OBJ_LEAF, Nidea_Movement_ToGranny)
+	applymovement (OBJ_EEVEE, Nidea_Movement_ToGranny)
+	applymovement (LOCALID_PLAYER, Nidea_Movement_ToGranny)
+	waitmovement
 	// alert player et leaf (et eevee?)
 	// G: whats going on?
 	// L et player face
@@ -478,6 +496,22 @@ movement Nidea_Movement_ToHideSeek {
 	walk_down * 5
 }
 
+movement Nidea_Movement_ToGranny {
+	walk_left * 6
+	walk_up * 15
+	walk_right * 5
+	walk_up
+	walk_right * 3
+	walk_down
+	walk_right
+	walk_down
+	walk_right * 2
+	walk_down
+	walk_right * 2
+	walk_down
+	walk_right * 3
+}
+
 
 // ---- TEXT ----
 
@@ -516,6 +550,11 @@ text Nidea_Text_Scene_LeafSeek_Leaf2 {
 
 text Nidea_Text_Scene_RattataLeaf_Leaf1 {
 	format("Please, help me {PLAYER}! I'm scared of Rattata.")
+}
+
+text Nidea_Text_Scene_RattataLeaf_Leaf2 {
+	format("You saved me! Thank you, {PLAYER}, and thanks, EEVEE."
+			"That was a close one. C'mon, let's head home.")
 }
 
 // OBJ TEXT

@@ -1,5 +1,8 @@
-Hide and Seek. Eevee is sliding in. Finish script thru granny talk
-then into player house again
+
+sound effects on hide seek progress
+delay for mon cries
+mutliple ! on eevee intro
+rat not hiding after battle
 
 main story scripts
 Flavor Scripts (NPC, environmental mons, hints etc)
