@@ -241,11 +241,11 @@
 #define FLAG_SYS_START_MENU_CLOCK            0xCE
 #define FLAG_SYS_PERMA_DEATH                 0xCF
 #define FLAG_OFFER_PERMA_DEATH               0xD0
+#define FLAG_SYS_DISABLE_ENCOUNTERS          0xD1 
+#define FLAG_EEVEE_STARTER_IS_SHINY          0xD2
 
 // BREAK // 
 
-#define FLAG_GOT_TM_THUNDERBOLT_FROM_WATTSON 0xD1
-#define FLAG_FAN_CLUB_STRENGTH_SHARED        0xD2 // Set when you rate the strength of another trainer in Lilycove's Trainer Fan Club.
 #define FLAG_DEFEATED_RIVAL_RUSTBORO         0xD3
 #define FLAG_RECEIVED_RED_OR_BLUE_ORB        0xD4
 #define FLAG_RECEIVED_PREMIER_BALL_RUSTBORO  0xD5

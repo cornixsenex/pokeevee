@@ -41,6 +41,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Nidea_PlayerHouse_1F_Script_Eevee",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_NIDEA_PLAYERHOUSE_1F_EEVEE_SHINY",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES_SHINY(EEVEE)",
+      "x": 2,
+      "y": 0,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_INVISIBLE",
+      "movement_range_x": 2,
+      "movement_range_y": 2,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Nidea_PlayerHouse_1F_Script_Eevee",
+      "flag": "0"
     }
   ],
   "warp_events": [

@@ -13,6 +13,7 @@
 #include "constants/trainer_types.h"
 #include "constants/berry.h"
 #include "constants/rock_smash_item_tables.h"
+#include "constants/story_vars.h"               // CORNIX
 #include "constants/species.h"
 #include "constants/apricorn_tree.h"
 	.include "asm/macros.inc"

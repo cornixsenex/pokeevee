@@ -1,6 +1,14 @@
 // ---- CONSTANTS ----
 
+// VAR_TEMP_1 controls StayHideSeek and prevent tall grass
+// VAR_TEMP_2 controls pos of player during TriggerLeafSeek
+// VAR_TEMP_3 controls player pos on rat scene trigger
+
 const OBJ_LEAF = LOCALID_NIDEA_LEAF
+const OBJ_RAT  = LOCALID_NIDEA_RATTATA
+const OBJ_EEVEE = LOCALID_NIDEA_EEVEE
+const VAR_PLAYER_HIDE_POS = VAR_TEMP_2
+const VAR_PLAYER_RAT_POS  = VAR_TEMP_3
 
 
 // ---- MAP SCRIPTS ----
@@ -20,12 +28,128 @@ mapscripts Nidea_MapScripts {
 			call (Nidea_Script_ShowPidgey)
 		}
 
+		// Setup Keep Hide Seek
+		if (var(VAR_STORY) < STORY_INSIDE_WITH_GRANNY) {
+			setvar (VAR_TEMP_1, 1)
+		}
+
 	}
 
 	MAP_SCRIPT_ON_FRAME_TABLE [
-		VAR_STORY, STORY_ANTE_HIDE_SEEK: Nidea_Script_Scene_StartHideSeek
+		VAR_STORY, STORY_ANTE_HIDE_SEEK: Nidea_Scene_StartHideSeek
 	]
 
+}
+
+// ---- TRIGGERS ----
+
+script Nidea_Trigger_Scene_LeafSeek1 {
+	// finish movement
+	lock
+	// set var
+	setvar (VAR_PLAYER_HIDE_POS, 1)
+	// Scene
+	call (Nidea_Scene_LeafSeek)
+	//fin
+	release
+}
+
+script Nidea_Trigger_Scene_LeafSeek2 {
+	// finish movement
+	lock
+	// set var
+	setvar (VAR_PLAYER_HIDE_POS, 2)
+	// Scene
+	call (Nidea_Scene_LeafSeek)
+	//fin
+	release
+}
+
+script Nidea_Trigger_Scene_LeafSeek3 {
+	// finish movement
+	lock
+	// set var
+	setvar (VAR_PLAYER_HIDE_POS, 3)
+	// Scene
+	call (Nidea_Scene_LeafSeek)
+	//fin
+	release
+}
+
+script Nidea_Trigger_RattataScene1 {
+	// finish movement
+	lock
+	// set var
+	setvar (VAR_PLAYER_RAT_POS, 1)
+	// Scene
+	call (Nidea_Scene_RattataLeaf)
+	// fin
+	release
+}
+
+script Nidea_Trigger_RattataScene2 {
+	// finish movement
+	lock
+	// set var
+	setvar (VAR_PLAYER_RAT_POS, 2)
+	// Scene
+	call (Nidea_Scene_RattataLeaf)
+	// fin
+	release
+}
+
+script Nidea_Trigger_RattataScene3 {
+	// finish movement
+	lock
+	// set var
+	setvar (VAR_PLAYER_RAT_POS, 3)
+	// Scene
+	call (Nidea_Scene_RattataLeaf)
+	// fin
+	release
+}
+
+
+script Nidea_Trigger_StayHideSeek {
+	// finish movement
+	lock
+	// alert player
+	applymovement (LOCALID_PLAYER, Common_Movement_ExclamationMark)
+	waitmovement
+	// msg: dont leave leaf
+	msgbox (Nidea_Text_StayHideSeek)
+	closemessage
+	// walk down 2
+	applymovement (LOCALID_PLAYER, Common_Movement_WalkDown2)
+	waitmovement
+	// fin
+	release
+}
+
+script Nidea_Trigger_AvoidTallGrass {
+	// finish movement
+	lock
+	// alert player
+	applymovement (LOCALID_PLAYER, Common_Movement_ExclamationMark)
+	waitmovement
+	// msg: avoid tall grass
+	msgbox (Nidea_Text_AvoidTallGrass)
+	closemessage
+	// walk two opposite dir
+	specialvar (VAR_RESULT, GetPlayerFacingDirection)
+	switch (var(VAR_RESULT)) {
+		case DIR_NORTH:
+			applymovement (LOCALID_PLAYER, Common_Movement_WalkDown2)
+		case DIR_SOUTH:
+			applymovement (LOCALID_PLAYER, Common_Movement_WalkUp2)
+		case DIR_WEST:
+			applymovement (LOCALID_PLAYER, Common_Movement_WalkRight2)
+		case DIR_EAST:
+			applymovement (LOCALID_PLAYER, Common_Movement_WalkLeft2)
+	}
+	waitmovement
+	// fin
+	release
 }
 
 // ---- SCENE SETUP ----
@@ -59,7 +183,7 @@ script Nidea_Script_ShowHoothoot {
 
 
 // ---- CUTSCENES ----
-script Nidea_Script_Scene_StartHideSeek {
+script Nidea_Scene_StartHideSeek {
 	// alert player et leaf
 	applymovement (OBJ_LEAF, Common_Movement_ExclamationMark)
 	applymovement (LOCALID_PLAYER, Common_Movement_ExclamationMark)
@@ -85,14 +209,175 @@ script Nidea_Script_Scene_StartHideSeek {
 	waitmovement (0)
 
 	// l et player face
+	applymovement (OBJ_LEAF, Common_Movement_FaceRight)
+	applymovement (LOCALID_PLAYER, Common_Movement_FaceLeft)
+	waitmovement
+
 	// L: im hiding first
-	// L exit
+	load_field_pic(FIELD_PIC_LEAF, 190, 98)
+	msgbox (Nidea_Text_Scene_StartHideSeek_Leaf2)
+	destroy_field_pic (FIELD_PIC_LEAF)
+	closemessage
+
+	// L exitHey - fade screen cuz stage is too small
+	fadescreenswapbuffers (FADE_TO_BLACK)
+	removeobject (OBJ_LEAF)
+	setobjectxyperm (OBJ_LEAF, 23, 25)
+	setobjectmovementtype (OBJ_LEAF, MOVEMENT_TYPE_FACE_DOWN)
+	addobject (OBJ_LEAF)
+	turnobject (LOCALID_PLAYER, DIR_SOUTH)
+	// Test showobjectat needed or not - apparently not needed!
+	fadescreenswapbuffers (FADE_FROM_BLACK)
+
 	// set vars
+	setvar (VAR_STORY, STORY_LEAF_HIDES_YOU_SEEK)
+
 	// fin
+}
+
+script Nidea_Scene_LeafSeek {
+	// alert player
+	applymovement (LOCALID_PLAYER, Common_Movement_ExclamationMark)
+	waitmovement
+	// L: Ready or not here I come
+	load_field_pic(FIELD_PIC_LEAF, 190, 98)
+	msgbox (Nidea_Text_Scene_LeafSeek_Leaf1)
+	destroy_field_pic (FIELD_PIC_LEAF)
+	closemessage
+	// Fade screen update leaf pos turn player
+	fadescreenswapbuffers (FADE_TO_BLACK)
+	// Update leaf pos
+	removeobject (OBJ_LEAF)
+	// Leaf xy and movement type is variable on where player is
+	switch (var(VAR_PLAYER_HIDE_POS)) {
+		case 1:
+			setobjectxyperm (OBJ_LEAF, 12, 38)
+			setobjectmovementtype (OBJ_LEAF, MOVEMENT_TYPE_FACE_LEFT)
+			turnobject (LOCALID_PLAYER, DIR_EAST)
+		case 2:
+			setobjectxyperm (OBJ_LEAF, 12, 39)
+			setobjectmovementtype (OBJ_LEAF, MOVEMENT_TYPE_FACE_LEFT)
+			turnobject (LOCALID_PLAYER, DIR_EAST)
+		case 3:
+			setobjectxyperm (OBJ_LEAF, 11, 39)
+			setobjectmovementtype (OBJ_LEAF, MOVEMENT_TYPE_FACE_DOWN)
+			turnobject (LOCALID_PLAYER, DIR_NORTH)
+		default:
+			msgbox("VAR_PLAYER_HIDE_POS OOB")
+			closemessage
+			setobjectxyperm (OBJ_LEAF, 12, 39)
+			setobjectmovementtype (OBJ_LEAF, MOVEMENT_TYPE_FACE_LEFT)
+			turnobject (LOCALID_PLAYER, DIR_EAST)
+	}
+	addobject (OBJ_LEAF)
+	// Show scene
+	fadescreenswapbuffers (FADE_FROM_BLACK)
+	// L: I found you! Ok my turn again
+	load_field_pic(FIELD_PIC_LEAF, 190, 98)
+	msgbox (Nidea_Text_Scene_LeafSeek_Leaf2)
+	destroy_field_pic (FIELD_PIC_LEAF)
+	closemessage
+	// Fade screen
+	fadescreenswapbuffers (FADE_TO_BLACK)
+	// Leaf pos for rat scene
+	removeobject (OBJ_LEAF)
+	setobjectxyperm (OBJ_LEAF, 15, 29)
+	setobjectmovementtype (OBJ_LEAF, MOVEMENT_TYPE_FACE_RIGHT)
+	addobject (OBJ_LEAF)
+	// Update Rat pos for rat scene
+	removeobject (OBJ_RAT)
+	setobjectxyperm (OBJ_RAT, 16, 29)
+	setobjectmovementtype (OBJ_RAT, MOVEMENT_TYPE_RUN_IN_PLACE_LEFT)
+	addobject (OBJ_RAT)
+	// fade back
+	fadescreenswapbuffers (FADE_FROM_BLACK)
+	// set vars
+	setvar (VAR_STORY, STORY_LEAF_AND_RATTATA)
+}
+
+script Nidea_Scene_RattataLeaf {
+	// alert player
+	applymovement (LOCALID_PLAYER, Common_Movement_ExclamationMark)
+	waitmovement
+	// L: Help!
+	load_field_pic(FIELD_PIC_LEAF, 190, 98)
+	msgbox (format("HELP!"))
+	destroy_field_pic (FIELD_PIC_LEAF)
+	closemessage
+	// Player to pos from trigger var
+	switch (var(VAR_PLAYER_RAT_POS)) {
+		case 1:
+			applymovement (LOCALID_PLAYER, Common_Movement_WalkRight)
+		case 2:
+			applymovement (LOCALID_PLAYER, Common_Movement_FaceUp)
+		case 3:
+			applymovement (LOCALID_PLAYER, Common_Movement_WalkLeft)
+		default:
+			msgbox ("ERROR, VAR_PLAYER_HIDE_POS OOB")
+			closemessage
+			applymovement (LOCALID_PLAYER, Common_Movement_FaceUp)
+	}
+	waitmovement
+	// Player to pos for scene
+	applymovement (LOCALID_PLAYER, Common_Movement_WalkUp7)
+	waitmovement
+	// L: I'm scared of Rat help me please
+	load_field_pic(FIELD_PIC_LEAF, 190, 98)
+	msgbox (Nidea_Text_Scene_RattataLeaf_Leaf1)
+	destroy_field_pic (FIELD_PIC_LEAF)
+	closemessage
+	// Alert player
+	applymovement (LOCALID_PLAYER, Common_Movement_ExclamationMark)
+	waitmovement
+	// Turn player
+	applymovement (LOCALID_PLAYER, Common_Movement_FaceLeft)
+	waitmovement
+	// Setup eevee
+	removeobject (OBJ_EEVEE)
+	// Enter Eevee
+	// alert eevee
+	// turn both to rat
+	// turn rat
+	// rat call
+	// battle
+	// Setup new L position
+	// L: You saved me! aknowledge eevee, lets get home
+	// L et player to granny
+	// alert player et leaf (et eevee?)
+	// G: whats going on?
+	// L et player face
+	// L: I should get going
+	// Exit L
+	// Turn p to g
+	// G: get inside right now
+	// set vars
+	// warp to player hosue - scene cont OnFrameTable there
 }
 
 
 // ---- NPC SCRIPTS ----
+
+script Nidea_Script_Leaf {
+	faceplayer
+	if (var(VAR_STORY) == STORY_LEAF_HIDES_YOU_SEEK) {
+		// alert both
+		applymovement (LOCALID_PLAYER, Common_Movement_ExclamationMark)
+		applymovement (OBJ_LEAF, Common_Movement_ExclamationMark)
+		waitmovement
+		// L: You found me your turn to hide
+		load_field_pic(FIELD_PIC_LEAF, 190, 98)
+		msgbox (Nidea_Text_Leaf_FoundHideSeek)
+		destroy_field_pic (FIELD_PIC_LEAF)
+	} elif (var(VAR_STORY) == STORY_YOU_HIDE_LEAF_SEEKS) {
+		// L: I told you to go hide
+		load_field_pic(FIELD_PIC_LEAF, 190, 98)
+		msgbox (Nidea_Text_Leaf_YouGoHide)
+		destroy_field_pic (FIELD_PIC_LEAF)
+	}
+	closemessage
+	//set var - pretty sure she's only on this map during hide seek
+	setvar (VAR_STORY, STORY_YOU_HIDE_LEAF_SEEKS)
+}
 
 
 // ---- FLAVOR SCRIPTS ----
@@ -126,7 +411,40 @@ text Nidea_Text_Scene_StartHideSeek_Leaf1 {
 	format("Hey {PLAYER}, c'mon, let's go play hide and seek!")
 }
 
+text Nidea_Text_Scene_StartHideSeek_Leaf2 {
+	format("I'm hiding first. Bet you'll never find me!")
+}
+
+text Nidea_Text_StayHideSeek {
+	format("Better not leave {LEAF} behind.")
+}
+
+text Nidea_Text_AvoidTallGrass {
+	format("Better stay out of the tall grass.")
+}
+
+text Nidea_Text_Leaf_FoundHideSeek {
+	format("You found me {PLAYER}! Now you hide and I'll seek!")
+}
+
+text Nidea_Text_Leaf_YouGoHide {
+	format("I told you, it's your turn! Go hide somewhere.")
+}
+
+text Nidea_Text_Scene_LeafSeek_Leaf1 {
+	format("Ok, ready or not, {PLAYER}, here I come!")
+}
+
+text Nidea_Text_Scene_LeafSeek_Leaf2 {
+	format("I found you, {PLAYER}. Now it's my turn again!")
+}
+
+text Nidea_Text_Scene_RattataLeaf_Leaf1 {
+	format("Please, help me {PLAYER}! I'm scared of Rattata.")
+}
+
 // OBJ TEXT
+
 
 // FLAVOR TEXT
 

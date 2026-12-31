@@ -14,6 +14,7 @@ STARTER_MAPSCRIPTS_RE = re.compile(r"^\s*mapscripts\s+\S+\s*\{\s*\}\s*$")
 SECTIONS: tuple[str, ...] = (
     "CONSTANTS",
     "MAP SCRIPTS",
+    "TRIGGERS",
     "SCENE SETUP",
     "CUTSCENES",
     "NPC SCRIPTS",

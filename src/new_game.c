@@ -63,6 +63,8 @@ static void ResetMiniGamesRecords(void);
 static void ResetItemFlags(void);
 static void ResetDexNav(void);
 
+static bool32 Cornix_CalcShinyEevee(void);
+
 EWRAM_DATA bool8 gDifferentSaveFile = FALSE;
 EWRAM_DATA bool8 gEnableContestDebugging = FALSE;
 
@@ -162,6 +164,11 @@ void ResetMenuAndMonGlobals(void)
     ResetPokeblockScrollPositions();
 }
 
+static bool32 Cornix_CalcShinyEevee(void)
+{
+	return (Random32() % 8192) == 420;
+}
+
 static void Cornix_InitGameData(void)
 {
 	// Enable running from start
@@ -179,6 +186,14 @@ static void Cornix_InitGameData(void)
 	struct SiiRtcInfo *rtc = FakeRtc_GetCurrentTime();
 	while (rtc->dayOfWeek != WEEKDAY_TUE) {
 		FakeRtc_AdvanceTimeBy(1, 0, 0, 0);
+	}
+
+	// Prevent wild encounters before you get a mon
+	FlagSet(FLAG_SYS_DISABLE_ENCOUNTERS);
+
+	// Calculate shiny eevee
+	if (Cornix_CalcShinyEevee()) {
+		FlagSet(FLAG_EEVEE_STARTER_IS_SHINY);
 	}
 
 	// Init Level cap?
