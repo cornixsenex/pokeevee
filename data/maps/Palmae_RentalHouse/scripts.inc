@@ -426,7 +426,8 @@ Palmae_RentalHouse_Text_Leaf7::
 	.string "sickness, health, in life, in death,\l"
 	.string "forever. You and I are joined as one.\l"
 	.string "Allow me to consumate our union. Close\l"
-	.string "your eyes, {PLAYER}, relax. {LEAF} loves you.$"
+	.string "your eyes, {PLAYER}, relax. {LEAF}\l"
+	.string "loves you.$"
 
 Palmae_RentalHouse_Text_Leaf8::
 # 325 "data/maps/Palmae_RentalHouse/scripts.pory"
@@ -442,4 +443,5 @@ Palmae_RentalHouse_Text_Leaf8::
 
 Palmae_RentalHouse_Text_GaveHeartScale::
 # 337 "data/maps/Palmae_RentalHouse/scripts.pory"
-	.string "{PLAYER} gave {LEAF} the heart scale.$"
+	.string "{PLAYER} gave {LEAF} the heart\n"
+	.string "scale.$"

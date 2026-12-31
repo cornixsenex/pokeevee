@@ -925,15 +925,17 @@ LoonixInsideReal_Text_Granny1B::
 
 LoonixInsideReal_Text_Granny1C::
 # 547 "data/maps/LoonixInsideReal/scripts.pory"
-	.string "That's right, {LEAF}! She's such a sweet and\n"
-	.string "beautiful young girl. I think she's still\l"
-	.string "waiting outside for you. Go out, have\l"
-	.string "fun, but keep your distance from the\l"
-	.string "tall grass where wild pokemon roam.$"
+	.string "That's right, {LEAF}! She's such a\n"
+	.string "sweet and beautiful young girl. I think\l"
+	.string "she's still waiting outside for you. Go\l"
+	.string "out, have fun, but keep your distance\l"
+	.string "from the tall grass where wild pokemon\l"
+	.string "roam.$"
 
 LoonixInsideReal_Text_GrannyKitchen::
 # 551 "data/maps/LoonixInsideReal/scripts.pory"
-	.string "Go have fun with {LEAF} but please stay safe.$"
+	.string "Go have fun with {LEAF} but please\n"
+	.string "stay safe.$"
 
 LoonixInsideReal_Text_GrannyTable1::
 # 555 "data/maps/LoonixInsideReal/scripts.pory"

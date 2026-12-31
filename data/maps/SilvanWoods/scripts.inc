@@ -2211,7 +2211,8 @@ SilvanWoods_Text_GaryPost::
 
 SilvanWoods_Text_ScottBlock::
 # 1438 "data/maps/SilvanWoods/scripts.pory"
-	.string "This road leads to Castalia. Go find {LEAF}!$"
+	.string "This road leads to Castalia. Go find\n"
+	.string "{LEAF}!$"
 
 SilvanWoods_Text_ScottPass::
 # 1442 "data/maps/SilvanWoods/scripts.pory"
@@ -2269,8 +2270,8 @@ SilvanWoods_Text_Leaf2::
 
 SilvanWoods_Text_Scott4::
 # 1482 "data/maps/SilvanWoods/scripts.pory"
-	.string "Come back! Stop {LEAF}! Don't go! It's\n"
-	.string "dangerous!$"
+	.string "Come back! Stop {LEAF}! Don't go!\n"
+	.string "It's dangerous!$"
 
 SilvanWoods_Text_Scott5::
 # 1486 "data/maps/SilvanWoods/scripts.pory"

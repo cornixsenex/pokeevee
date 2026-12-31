@@ -939,7 +939,8 @@ AldeonTown_Text_StormBlock1::
 
 AldeonTown_Text_StormBlock2::
 # 556 "data/maps/AldeonTown/scripts.pory"
-	.string "Go home! It isn't safe out! {LEAF} is lost!$"
+	.string "Go home! It isn't safe out! {LEAF}\n"
+	.string "is lost!$"
 
 AldeonTown_Text_FatMan1::
 # 560 "data/maps/AldeonTown/scripts.pory"
