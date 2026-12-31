@@ -3,13 +3,17 @@
 // VAR_TEMP_1 controls StayHideSeek and prevent tall grass
 // VAR_TEMP_2 controls pos of player during TriggerLeafSeek
 // VAR_TEMP_3 controls player pos on rat scene trigger
+// VAR_TEMP_4 controls if script eevee is shiny or not
+// VAR_TEMP_5 controls if script rat is shiny or not
 
+// OBJS
 const OBJ_LEAF = LOCALID_NIDEA_LEAF
-const OBJ_RAT  = LOCALID_NIDEA_RATTATA
-const OBJ_EEVEE = LOCALID_NIDEA_EEVEE
+const OBJ_EEVEE = VAR_TEMP_4
+const OBJ_RAT   = VAR_TEMP_5
+
+// VARS
 const VAR_PLAYER_HIDE_POS = VAR_TEMP_2
 const VAR_PLAYER_RAT_POS  = VAR_TEMP_3
-
 
 // ---- MAP SCRIPTS ----
 
@@ -33,6 +37,16 @@ mapscripts Nidea_MapScripts {
 			setvar (VAR_TEMP_1, 1)
 		}
 
+		// Assign scripted mons shiny status
+		call (Nidea_Script_AssignShinyStatues)
+
+	}
+
+	MAP_SCRIPT_ON_RESUME {
+		// Remove rattata after battle
+		if (flag(FLAG_SYS_CTRL_OBJ_DELETE)) {
+			removeobject (OBJ_RAT)
+		}
 	}
 
 	MAP_SCRIPT_ON_FRAME_TABLE [
@@ -180,6 +194,21 @@ script Nidea_Script_ShowHoothoot {
 	setobjectmovementtype (LOCALID_NIDEA_HOOTHOOT, MOVEMENT_TYPE_WANDER_AROUND)
 	return
 }
+
+script Nidea_Script_AssignShinyStatues {
+	if (flag(FLAG_NIDEA_RATTATA_IS_SHINY)) {
+		setvar (OBJ_RAT, LOCALID_NIDEA_RATTATA_SHINY)
+	} else {
+		setvar (OBJ_RAT, LOCALID_NIDEA_RATTATA)
+	}
+
+	if (flag(FLAG_STARTER_EEVEE_IS_SHINY)) {
+		setvar (OBJ_EEVEE, LOCALID_NIDEA_EEVEE_SHINY)
+	} else {
+		setvar (OBJ_EEVEE, LOCALID_NIDEA_EEVEE)
+	}
+}
+
 
 
 // ---- CUTSCENES ----
@@ -332,15 +361,61 @@ script Nidea_Scene_RattataLeaf {
 	// Turn player
 	applymovement (LOCALID_PLAYER, Common_Movement_FaceLeft)
 	waitmovement
-	// Setup eevee
-	removeobject (OBJ_EEVEE)
+	removeobject  (OBJ_EEVEE)
+	setobjectxyperm (OBJ_EEVEE, 9, 24)
+	setobjectmovementtype (OBJ_EEVEE, MOVEMENT_TYPE_FACE_DOWN)
+	addobject (OBJ_EEVEE)
+	// eevee call
+	playmoncry (SPECIES_EEVEE, CRY_MODE_ENCOUNTER)
+	waitmoncry
+	// alert player
+	applymovement (LOCALID_PLAYER, Common_Movement_ExclamationMark)
+	waitmovement
+	// turn player
+	applymovement (LOCALID_PLAYER, Common_Movement_FaceLeft)
+	waitmovement
 	// Enter Eevee
-	// alert eevee
-	// turn both to rat
-	// turn rat
+	applymovement (OBJ_EEVEE, Common_Movement_WalkDown6)
+	waitmovement
+	applymovement (OBJ_EEVEE, Common_Movement_WalkRight6)
+	waitmovement
+	// alert player et eevee
+	applymovement (LOCALID_PLAYER, Common_Movement_ExclamationMark)
+	applymovement (OBJ_EEVEE, Common_Movement_ExclamationMark)
+	waitmovement
+	playmoncry (SPECIES_EEVEE, CRY_MODE_ENCOUNTER)
+	waitmoncry
+	// turn rat, eevee et player faceoff
+	applymovement (LOCALID_PLAYER, Common_Movement_FaceUp)
+	applymovement (OBJ_RAT, Common_Movement_FaceDown)
+	applymovement (OBJ_EEVEE, Common_Movement_FaceUp)
+	waitmovement
 	// rat call
+	playmoncry (SPECIES_RATTATA, CRY_MODE_ENCOUNTER)
+	waitmoncry
+	// give eevee
+	if (flag(FLAG_STARTER_EEVEE_IS_SHINY)) {
+		givemon (SPECIES_EEVEE, 5, shinyMode=SHINY_MODE_ALWAYS, gender=MON_MALE, move1=MOVE_TACKLE, move2=MOVE_TAIL_WHIP, move3=MOVE_SAND_ATTACK, move4=MOVE_HELPING_HAND)	
+	} else {
+		givemon (SPECIES_EEVEE, 5, shinyMode=SHINY_MODE_NEVER, gender=MON_MALE, move1=MOVE_TACKLE, move2=MOVE_TAIL_WHIP, move3=MOVE_SAND_ATTACK, move4=MOVE_HELPING_HAND)	
+	}
+	// Force eevee slide in
+	setflag (FLAG_FORCE_EEVEE_SLIDE_IN)
+	// Set flags to remove Rattata
+	setflag (FLAG_SYS_CTRL_OBJ_DELETE)
 	// battle
+	callnative (DoScriptedRattataBattle)
+	waitstate
+	//Post battle Rattata should be gone
+	clearflag (FLAG_SYS_CTRL_OBJ_DELETE)
+	// No longer needed
+	clearflag (FLAG_FORCE_EEVEE_SLIDE_IN)
 	// Setup new L position
+	applymovement (OBJ_LEAF, Common_Movement_WalkRight)
+	waitmovement
+	applymovement (OBJ_LEAF, Common_Movement_FaceDown)
+	waitmovement
+	// TODO
 	// L: You saved me! aknowledge eevee, lets get home
 	// L et player to granny
 	// alert player et leaf (et eevee?)

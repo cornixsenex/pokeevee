@@ -63,7 +63,9 @@ static void ResetMiniGamesRecords(void);
 static void ResetItemFlags(void);
 static void ResetDexNav(void);
 
-static bool32 Cornix_CalcShinyEevee(void);
+// Cornix custom new game funcs
+static void Cornix_InitGameData(void);
+static void Cornix_RollShinyFlags(void);
 
 EWRAM_DATA bool8 gDifferentSaveFile = FALSE;
 EWRAM_DATA bool8 gEnableContestDebugging = FALSE;
@@ -164,9 +166,20 @@ void ResetMenuAndMonGlobals(void)
     ResetPokeblockScrollPositions();
 }
 
-static bool32 Cornix_CalcShinyEevee(void)
+static void Cornix_RollShinyFlags(void)
 {
-	return (Random32() % 8192) == 420;
+	// Partner Eevee
+	if (Cornix_IsShiny()) {
+		FlagSet(FLAG_STARTER_EEVEE_IS_SHINY);
+	}
+
+	// Rattata
+	if (Cornix_IsShiny()) {
+		FlagSet(FLAG_NIDEA_RATTATA_IS_SHINY);
+	}
+
+	// etc
+
 }
 
 static void Cornix_InitGameData(void)
@@ -191,10 +204,8 @@ static void Cornix_InitGameData(void)
 	// Prevent wild encounters before you get a mon
 	FlagSet(FLAG_SYS_DISABLE_ENCOUNTERS);
 
-	// Calculate shiny eevee
-	if (Cornix_CalcShinyEevee()) {
-		FlagSet(FLAG_EEVEE_STARTER_IS_SHINY);
-	}
+	// Calculate shiny scripted overworld mons
+	Cornix_RollShinyFlags();
 
 	// Init Level cap?
 	//	VarSet()

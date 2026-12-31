@@ -32,7 +32,7 @@ script Nidea_PlayerHouse_1F_Script_SetActors {
 
 // Eevee before partnership
 script Nidea_PlayerHouse_1F_Script_SetActors_EeveeWander {
-	if (flag(FLAG_EEVEE_STARTER_IS_SHINY)) {
+	if (flag(FLAG_STARTER_EEVEE_IS_SHINY)) {
 		setobjectxyperm (OBJ_EEVEE_SHINY, 6, 6)
 		setobjectmovementtype (OBJ_EEVEE_SHINY, MOVEMENT_TYPE_WANDER_AROUND)
 	} else {
@@ -127,7 +127,7 @@ script Nidea_PlayerHouse_1F_Script_Granny {
 script Nidea_PlayerHouse_1F_Script_Eevee {
 
 	specialvar (VAR_RESULT, GetPlayerFacingDirection)
-	if (flag(FLAG_EEVEE_STARTER_IS_SHINY)) {
+	if (flag(FLAG_STARTER_EEVEE_IS_SHINY)) {
 		switch (var(VAR_RESULT)) {
 			case DIR_SOUTH:
 				applymovement (OBJ_EEVEE_SHINY, Common_Movement_FaceUp)
@@ -185,7 +185,7 @@ script Nidea_PlayerHouse_1F_Script_Eevee {
 	}
 	closemessage
 
-	if (flag(FLAG_EEVEE_STARTER_IS_SHINY)) {
+	if (flag(FLAG_STARTER_EEVEE_IS_SHINY)) {
 		setobjectmovementtype (OBJ_EEVEE_SHINY, MOVEMENT_TYPE_WANDER_AROUND)
 	} else {
 		setobjectmovementtype (OBJ_EEVEE, MOVEMENT_TYPE_WANDER_AROUND)

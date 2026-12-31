@@ -1,6 +1,7 @@
+Hide and Seek. Eevee is sliding in. Finish script thru granny talk
+then into player house again
+
 main story scripts
-	>hide and seek
-	>etc
 Flavor Scripts (NPC, environmental mons, hints etc)
 Set level curve
 Play test / adjust level curve

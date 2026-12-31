@@ -6455,6 +6455,13 @@ bool32 CheckHeadbutt(void)
     return FALSE;
 }
 
+// Used for scripted overworld encouters to match generated mon shinyness
+bool32 Cornix_IsShiny(void)
+{
+	return (Random32() % 8192) == 420;
+}
+
+
 void DaisyMassageServices(void)
 {
     AdjustFriendship(&gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004], FRIENDSHIP_EVENT_MASSAGE);
@@ -7807,3 +7814,15 @@ bool8 CheckAddCoins(void)
     else
         return TRUE;
 }
+
+void DoScriptedRattataBattle(void)
+{
+	bool32 isShiny = FlagGet(FLAG_NIDEA_RATTATA_IS_SHINY);
+
+	Cornix_CreateSpecialMon(SPECIES_RATTATA, 3, NULL, MOVE_TACKLE, MOVE_TAIL_WHIP, MOVE_NONE, MOVE_NONE, CORNIX_GENDER_NONE, isShiny);
+	
+	//DoWildBattle
+    BattleSetup_StartScriptedWildBattle();
+    ScriptContext_Stop();
+}
+

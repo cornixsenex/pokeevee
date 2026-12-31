@@ -1,630 +1,746 @@
 Nidea_MapScripts::
-# 18 "data/maps/Nidea/scripts.pory"
+# 22 "data/maps/Nidea/scripts.pory"
 	map_script MAP_SCRIPT_ON_TRANSITION, Nidea_MapScripts_MAP_SCRIPT_ON_TRANSITION
-# 38 "data/maps/Nidea/scripts.pory"
+# 45 "data/maps/Nidea/scripts.pory"
+	map_script MAP_SCRIPT_ON_RESUME, Nidea_MapScripts_MAP_SCRIPT_ON_RESUME
+# 52 "data/maps/Nidea/scripts.pory"
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, Nidea_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE
 	.byte 0
 
 Nidea_MapScripts_MAP_SCRIPT_ON_TRANSITION:
-# 21 "data/maps/Nidea/scripts.pory"
-	call Nidea_Script_SetActors
-# 24 "data/maps/Nidea/scripts.pory"
-	specialvar VAR_RESULT, GetTimeOfDay
 # 25 "data/maps/Nidea/scripts.pory"
+	call Nidea_Script_SetActors
+# 28 "data/maps/Nidea/scripts.pory"
+	specialvar VAR_RESULT, GetTimeOfDay
+# 29 "data/maps/Nidea/scripts.pory"
 	compare VAR_RESULT, TIME_EVENING
 	goto_if_eq Nidea_MapScripts_MAP_SCRIPT_ON_TRANSITION_2
-# 25 "data/maps/Nidea/scripts.pory"
+# 29 "data/maps/Nidea/scripts.pory"
 	compare VAR_RESULT, TIME_NIGHT
 	goto_if_eq Nidea_MapScripts_MAP_SCRIPT_ON_TRANSITION_2
-# 28 "data/maps/Nidea/scripts.pory"
+# 32 "data/maps/Nidea/scripts.pory"
 	call Nidea_Script_ShowPidgey
 Nidea_MapScripts_MAP_SCRIPT_ON_TRANSITION_1:
-# 32 "data/maps/Nidea/scripts.pory"
+# 36 "data/maps/Nidea/scripts.pory"
 	compare VAR_STORY, STORY_INSIDE_WITH_GRANNY
-	goto_if_lt Nidea_MapScripts_MAP_SCRIPT_ON_TRANSITION_7
+	goto_if_lt Nidea_MapScripts_MAP_SCRIPT_ON_TRANSITION_8
+Nidea_MapScripts_MAP_SCRIPT_ON_TRANSITION_7:
+# 41 "data/maps/Nidea/scripts.pory"
+	call Nidea_Script_AssignShinyStatues
 	return
 
 Nidea_MapScripts_MAP_SCRIPT_ON_TRANSITION_2:
-# 26 "data/maps/Nidea/scripts.pory"
+# 30 "data/maps/Nidea/scripts.pory"
 	call Nidea_Script_ShowHoothoot
 	goto Nidea_MapScripts_MAP_SCRIPT_ON_TRANSITION_1
 
-Nidea_MapScripts_MAP_SCRIPT_ON_TRANSITION_7:
-# 33 "data/maps/Nidea/scripts.pory"
+Nidea_MapScripts_MAP_SCRIPT_ON_TRANSITION_8:
+# 37 "data/maps/Nidea/scripts.pory"
 	setvar VAR_TEMP_1, 1
+	goto Nidea_MapScripts_MAP_SCRIPT_ON_TRANSITION_7
+
+Nidea_MapScripts_MAP_SCRIPT_ON_RESUME:
+# 47 "data/maps/Nidea/scripts.pory"
+	goto_if_set FLAG_SYS_CTRL_OBJ_DELETE, Nidea_MapScripts_MAP_SCRIPT_ON_RESUME_1
+	return
+
+Nidea_MapScripts_MAP_SCRIPT_ON_RESUME_1:
+# 48 "data/maps/Nidea/scripts.pory"
+	removeobject VAR_TEMP_5
 	return
 
 Nidea_MapScripts_MAP_SCRIPT_ON_FRAME_TABLE:
-# 39 "data/maps/Nidea/scripts.pory"
+# 53 "data/maps/Nidea/scripts.pory"
 	map_script_2 VAR_STORY, STORY_ANTE_HIDE_SEEK, Nidea_Scene_StartHideSeek
 	.2byte 0
 
 
 Nidea_Trigger_Scene_LeafSeek1::
-# 48 "data/maps/Nidea/scripts.pory"
+# 62 "data/maps/Nidea/scripts.pory"
 	lock
-# 50 "data/maps/Nidea/scripts.pory"
+# 64 "data/maps/Nidea/scripts.pory"
 	setvar VAR_TEMP_2, 1
-# 52 "data/maps/Nidea/scripts.pory"
+# 66 "data/maps/Nidea/scripts.pory"
 	call Nidea_Scene_LeafSeek
-# 54 "data/maps/Nidea/scripts.pory"
+# 68 "data/maps/Nidea/scripts.pory"
 	release
 	return
 
 
 Nidea_Trigger_Scene_LeafSeek2::
-# 59 "data/maps/Nidea/scripts.pory"
+# 73 "data/maps/Nidea/scripts.pory"
 	lock
-# 61 "data/maps/Nidea/scripts.pory"
+# 75 "data/maps/Nidea/scripts.pory"
 	setvar VAR_TEMP_2, 2
-# 63 "data/maps/Nidea/scripts.pory"
+# 77 "data/maps/Nidea/scripts.pory"
 	call Nidea_Scene_LeafSeek
-# 65 "data/maps/Nidea/scripts.pory"
+# 79 "data/maps/Nidea/scripts.pory"
 	release
 	return
 
 
 Nidea_Trigger_Scene_LeafSeek3::
-# 70 "data/maps/Nidea/scripts.pory"
+# 84 "data/maps/Nidea/scripts.pory"
 	lock
-# 72 "data/maps/Nidea/scripts.pory"
+# 86 "data/maps/Nidea/scripts.pory"
 	setvar VAR_TEMP_2, 3
-# 74 "data/maps/Nidea/scripts.pory"
+# 88 "data/maps/Nidea/scripts.pory"
 	call Nidea_Scene_LeafSeek
-# 76 "data/maps/Nidea/scripts.pory"
+# 90 "data/maps/Nidea/scripts.pory"
 	release
 	return
 
 
 Nidea_Trigger_RattataScene1::
-# 81 "data/maps/Nidea/scripts.pory"
+# 95 "data/maps/Nidea/scripts.pory"
 	lock
-# 83 "data/maps/Nidea/scripts.pory"
+# 97 "data/maps/Nidea/scripts.pory"
 	setvar VAR_TEMP_3, 1
-# 85 "data/maps/Nidea/scripts.pory"
+# 99 "data/maps/Nidea/scripts.pory"
 	call Nidea_Scene_RattataLeaf
-# 87 "data/maps/Nidea/scripts.pory"
+# 101 "data/maps/Nidea/scripts.pory"
 	release
 	return
 
 
 Nidea_Trigger_RattataScene2::
-# 92 "data/maps/Nidea/scripts.pory"
+# 106 "data/maps/Nidea/scripts.pory"
 	lock
-# 94 "data/maps/Nidea/scripts.pory"
+# 108 "data/maps/Nidea/scripts.pory"
 	setvar VAR_TEMP_3, 2
-# 96 "data/maps/Nidea/scripts.pory"
+# 110 "data/maps/Nidea/scripts.pory"
 	call Nidea_Scene_RattataLeaf
-# 98 "data/maps/Nidea/scripts.pory"
+# 112 "data/maps/Nidea/scripts.pory"
 	release
 	return
 
 
 Nidea_Trigger_RattataScene3::
-# 103 "data/maps/Nidea/scripts.pory"
+# 117 "data/maps/Nidea/scripts.pory"
 	lock
-# 105 "data/maps/Nidea/scripts.pory"
+# 119 "data/maps/Nidea/scripts.pory"
 	setvar VAR_TEMP_3, 3
-# 107 "data/maps/Nidea/scripts.pory"
+# 121 "data/maps/Nidea/scripts.pory"
 	call Nidea_Scene_RattataLeaf
-# 109 "data/maps/Nidea/scripts.pory"
+# 123 "data/maps/Nidea/scripts.pory"
 	release
 	return
 
 
 Nidea_Trigger_StayHideSeek::
-# 115 "data/maps/Nidea/scripts.pory"
+# 129 "data/maps/Nidea/scripts.pory"
 	lock
-# 117 "data/maps/Nidea/scripts.pory"
+# 131 "data/maps/Nidea/scripts.pory"
 	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
-# 118 "data/maps/Nidea/scripts.pory"
+# 132 "data/maps/Nidea/scripts.pory"
 	waitmovement
-# 120 "data/maps/Nidea/scripts.pory"
+# 134 "data/maps/Nidea/scripts.pory"
 	msgbox Nidea_Text_StayHideSeek
-# 121 "data/maps/Nidea/scripts.pory"
+# 135 "data/maps/Nidea/scripts.pory"
 	closemessage
-# 123 "data/maps/Nidea/scripts.pory"
+# 137 "data/maps/Nidea/scripts.pory"
 	applymovement LOCALID_PLAYER, Common_Movement_WalkDown2
-# 124 "data/maps/Nidea/scripts.pory"
+# 138 "data/maps/Nidea/scripts.pory"
 	waitmovement
-# 126 "data/maps/Nidea/scripts.pory"
+# 140 "data/maps/Nidea/scripts.pory"
 	release
 	return
 
 
 Nidea_Trigger_AvoidTallGrass::
-# 131 "data/maps/Nidea/scripts.pory"
-	lock
-# 133 "data/maps/Nidea/scripts.pory"
-	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
-# 134 "data/maps/Nidea/scripts.pory"
-	waitmovement
-# 136 "data/maps/Nidea/scripts.pory"
-	msgbox Nidea_Text_AvoidTallGrass
-# 137 "data/maps/Nidea/scripts.pory"
-	closemessage
-# 139 "data/maps/Nidea/scripts.pory"
-	specialvar VAR_RESULT, GetPlayerFacingDirection
-# 140 "data/maps/Nidea/scripts.pory"
-	switch VAR_RESULT
-# 141 "data/maps/Nidea/scripts.pory"
-	case DIR_NORTH, Nidea_Trigger_AvoidTallGrass_3
-# 143 "data/maps/Nidea/scripts.pory"
-	case DIR_SOUTH, Nidea_Trigger_AvoidTallGrass_4
 # 145 "data/maps/Nidea/scripts.pory"
-	case DIR_WEST, Nidea_Trigger_AvoidTallGrass_5
+	lock
 # 147 "data/maps/Nidea/scripts.pory"
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+# 148 "data/maps/Nidea/scripts.pory"
+	waitmovement
+# 150 "data/maps/Nidea/scripts.pory"
+	msgbox Nidea_Text_AvoidTallGrass
+# 151 "data/maps/Nidea/scripts.pory"
+	closemessage
+# 153 "data/maps/Nidea/scripts.pory"
+	specialvar VAR_RESULT, GetPlayerFacingDirection
+# 154 "data/maps/Nidea/scripts.pory"
+	switch VAR_RESULT
+# 155 "data/maps/Nidea/scripts.pory"
+	case DIR_NORTH, Nidea_Trigger_AvoidTallGrass_3
+# 157 "data/maps/Nidea/scripts.pory"
+	case DIR_SOUTH, Nidea_Trigger_AvoidTallGrass_4
+# 159 "data/maps/Nidea/scripts.pory"
+	case DIR_WEST, Nidea_Trigger_AvoidTallGrass_5
+# 161 "data/maps/Nidea/scripts.pory"
 	case DIR_EAST, Nidea_Trigger_AvoidTallGrass_6
 Nidea_Trigger_AvoidTallGrass_1:
-# 150 "data/maps/Nidea/scripts.pory"
+# 164 "data/maps/Nidea/scripts.pory"
 	waitmovement
-# 152 "data/maps/Nidea/scripts.pory"
+# 166 "data/maps/Nidea/scripts.pory"
 	release
 	return
 
 Nidea_Trigger_AvoidTallGrass_3:
-# 142 "data/maps/Nidea/scripts.pory"
+# 156 "data/maps/Nidea/scripts.pory"
 	applymovement LOCALID_PLAYER, Common_Movement_WalkDown2
 	goto Nidea_Trigger_AvoidTallGrass_1
 
 Nidea_Trigger_AvoidTallGrass_4:
-# 144 "data/maps/Nidea/scripts.pory"
+# 158 "data/maps/Nidea/scripts.pory"
 	applymovement LOCALID_PLAYER, Common_Movement_WalkUp2
 	goto Nidea_Trigger_AvoidTallGrass_1
 
 Nidea_Trigger_AvoidTallGrass_5:
-# 146 "data/maps/Nidea/scripts.pory"
+# 160 "data/maps/Nidea/scripts.pory"
 	applymovement LOCALID_PLAYER, Common_Movement_WalkRight2
 	goto Nidea_Trigger_AvoidTallGrass_1
 
 Nidea_Trigger_AvoidTallGrass_6:
-# 148 "data/maps/Nidea/scripts.pory"
+# 162 "data/maps/Nidea/scripts.pory"
 	applymovement LOCALID_PLAYER, Common_Movement_WalkLeft2
 	goto Nidea_Trigger_AvoidTallGrass_1
 
 
 Nidea_Script_SetActors::
-# 158 "data/maps/Nidea/scripts.pory"
+# 172 "data/maps/Nidea/scripts.pory"
 	switch VAR_STORY
-# 159 "data/maps/Nidea/scripts.pory"
+# 173 "data/maps/Nidea/scripts.pory"
 	case STORY_ANTE_HIDE_SEEK, Nidea_Script_SetActors_2
 	return
 
 Nidea_Script_SetActors_2:
-# 160 "data/maps/Nidea/scripts.pory"
+# 174 "data/maps/Nidea/scripts.pory"
 	call Nidea_Script_SetActorsPreHideSeek
 	return
 
 
 Nidea_Script_SetActorsPreHideSeek::
-# 167 "data/maps/Nidea/scripts.pory"
+# 181 "data/maps/Nidea/scripts.pory"
 	setobjectxyperm LOCALID_NIDEA_LEAF, 29, 19
-# 168 "data/maps/Nidea/scripts.pory"
+# 182 "data/maps/Nidea/scripts.pory"
 	setobjectmovementtype LOCALID_NIDEA_LEAF, MOVEMENT_TYPE_FACE_UP
 	return
 
 
 Nidea_Script_ShowPidgey::
-# 173 "data/maps/Nidea/scripts.pory"
+# 187 "data/maps/Nidea/scripts.pory"
 	setobjectxyperm LOCALID_NIDEA_PIDGEY, 23, 2
-# 174 "data/maps/Nidea/scripts.pory"
+# 188 "data/maps/Nidea/scripts.pory"
 	setobjectmovementtype LOCALID_NIDEA_PIDGEY, MOVEMENT_TYPE_WANDER_AROUND
 	return
 
 
 Nidea_Script_ShowHoothoot::
-# 179 "data/maps/Nidea/scripts.pory"
+# 193 "data/maps/Nidea/scripts.pory"
 	setobjectxyperm LOCALID_NIDEA_HOOTHOOT, 23, 2
-# 180 "data/maps/Nidea/scripts.pory"
+# 194 "data/maps/Nidea/scripts.pory"
 	setobjectmovementtype LOCALID_NIDEA_HOOTHOOT, MOVEMENT_TYPE_WANDER_AROUND
 	return
 
 
-Nidea_Scene_StartHideSeek::
-# 188 "data/maps/Nidea/scripts.pory"
-	applymovement LOCALID_NIDEA_LEAF, Common_Movement_ExclamationMark
-# 189 "data/maps/Nidea/scripts.pory"
-	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
-# 190 "data/maps/Nidea/scripts.pory"
-	waitmovement
-# 193 "data/maps/Nidea/scripts.pory"
-	load_field_pic FIELD_PIC_LEAF, 190, 98
-# 194 "data/maps/Nidea/scripts.pory"
-	msgbox Nidea_Text_Scene_StartHideSeek_Leaf1
-# 195 "data/maps/Nidea/scripts.pory"
-	destroy_field_pic FIELD_PIC_LEAF
-# 196 "data/maps/Nidea/scripts.pory"
-	closemessage
+Nidea_Script_AssignShinyStatues::
 # 199 "data/maps/Nidea/scripts.pory"
-	applymovement LOCALID_PLAYER, Common_Movement_WalkDown
-# 200 "data/maps/Nidea/scripts.pory"
-	applymovement LOCALID_NIDEA_LEAF, Common_Movement_WalkLeft
-# 201 "data/maps/Nidea/scripts.pory"
-	waitmovement
+	goto_if_set FLAG_NIDEA_RATTATA_IS_SHINY, Nidea_Script_AssignShinyStatues_2
 # 202 "data/maps/Nidea/scripts.pory"
-	applymovement LOCALID_PLAYER, Common_Movement_FaceLeft
-# 203 "data/maps/Nidea/scripts.pory"
-	applymovement LOCALID_NIDEA_LEAF, Common_Movement_WalkUp
-# 204 "data/maps/Nidea/scripts.pory"
-	waitmovement
-# 207 "data/maps/Nidea/scripts.pory"
-	applymovement LOCALID_PLAYER, Nidea_Movement_ToHideSeek
+	setvar VAR_TEMP_5, LOCALID_NIDEA_RATTATA
+Nidea_Script_AssignShinyStatues_1:
+# 205 "data/maps/Nidea/scripts.pory"
+	goto_if_set FLAG_STARTER_EEVEE_IS_SHINY, Nidea_Script_AssignShinyStatues_5
 # 208 "data/maps/Nidea/scripts.pory"
-	applymovement LOCALID_NIDEA_LEAF, Nidea_Movement_ToHideSeek
-# 209 "data/maps/Nidea/scripts.pory"
-	waitmovement 0
-# 212 "data/maps/Nidea/scripts.pory"
-	applymovement LOCALID_NIDEA_LEAF, Common_Movement_FaceRight
-# 213 "data/maps/Nidea/scripts.pory"
-	applymovement LOCALID_PLAYER, Common_Movement_FaceLeft
-# 214 "data/maps/Nidea/scripts.pory"
-	waitmovement
+	setvar VAR_TEMP_4, LOCALID_NIDEA_EEVEE
+	return
+
+Nidea_Script_AssignShinyStatues_2:
+# 200 "data/maps/Nidea/scripts.pory"
+	setvar VAR_TEMP_5, LOCALID_NIDEA_RATTATA_SHINY
+	goto Nidea_Script_AssignShinyStatues_1
+
+Nidea_Script_AssignShinyStatues_5:
+# 206 "data/maps/Nidea/scripts.pory"
+	setvar VAR_TEMP_4, LOCALID_NIDEA_EEVEE_SHINY
+	return
+
+
+Nidea_Scene_StartHideSeek::
 # 217 "data/maps/Nidea/scripts.pory"
-	load_field_pic FIELD_PIC_LEAF, 190, 98
+	applymovement LOCALID_NIDEA_LEAF, Common_Movement_ExclamationMark
 # 218 "data/maps/Nidea/scripts.pory"
-	msgbox Nidea_Text_Scene_StartHideSeek_Leaf2
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
 # 219 "data/maps/Nidea/scripts.pory"
-	destroy_field_pic FIELD_PIC_LEAF
-# 220 "data/maps/Nidea/scripts.pory"
-	closemessage
+	waitmovement
+# 222 "data/maps/Nidea/scripts.pory"
+	load_field_pic FIELD_PIC_LEAF, 190, 98
 # 223 "data/maps/Nidea/scripts.pory"
-	fadescreenswapbuffers FADE_TO_BLACK
+	msgbox Nidea_Text_Scene_StartHideSeek_Leaf1
 # 224 "data/maps/Nidea/scripts.pory"
-	removeobject LOCALID_NIDEA_LEAF
+	destroy_field_pic FIELD_PIC_LEAF
 # 225 "data/maps/Nidea/scripts.pory"
-	setobjectxyperm LOCALID_NIDEA_LEAF, 23, 25
-# 226 "data/maps/Nidea/scripts.pory"
-	setobjectmovementtype LOCALID_NIDEA_LEAF, MOVEMENT_TYPE_FACE_DOWN
-# 227 "data/maps/Nidea/scripts.pory"
-	addobject LOCALID_NIDEA_LEAF
+	closemessage
 # 228 "data/maps/Nidea/scripts.pory"
-	turnobject LOCALID_PLAYER, DIR_SOUTH
+	applymovement LOCALID_PLAYER, Common_Movement_WalkDown
+# 229 "data/maps/Nidea/scripts.pory"
+	applymovement LOCALID_NIDEA_LEAF, Common_Movement_WalkLeft
 # 230 "data/maps/Nidea/scripts.pory"
-	fadescreenswapbuffers FADE_FROM_BLACK
+	waitmovement
+# 231 "data/maps/Nidea/scripts.pory"
+	applymovement LOCALID_PLAYER, Common_Movement_FaceLeft
+# 232 "data/maps/Nidea/scripts.pory"
+	applymovement LOCALID_NIDEA_LEAF, Common_Movement_WalkUp
 # 233 "data/maps/Nidea/scripts.pory"
+	waitmovement
+# 236 "data/maps/Nidea/scripts.pory"
+	applymovement LOCALID_PLAYER, Nidea_Movement_ToHideSeek
+# 237 "data/maps/Nidea/scripts.pory"
+	applymovement LOCALID_NIDEA_LEAF, Nidea_Movement_ToHideSeek
+# 238 "data/maps/Nidea/scripts.pory"
+	waitmovement 0
+# 241 "data/maps/Nidea/scripts.pory"
+	applymovement LOCALID_NIDEA_LEAF, Common_Movement_FaceRight
+# 242 "data/maps/Nidea/scripts.pory"
+	applymovement LOCALID_PLAYER, Common_Movement_FaceLeft
+# 243 "data/maps/Nidea/scripts.pory"
+	waitmovement
+# 246 "data/maps/Nidea/scripts.pory"
+	load_field_pic FIELD_PIC_LEAF, 190, 98
+# 247 "data/maps/Nidea/scripts.pory"
+	msgbox Nidea_Text_Scene_StartHideSeek_Leaf2
+# 248 "data/maps/Nidea/scripts.pory"
+	destroy_field_pic FIELD_PIC_LEAF
+# 249 "data/maps/Nidea/scripts.pory"
+	closemessage
+# 252 "data/maps/Nidea/scripts.pory"
+	fadescreenswapbuffers FADE_TO_BLACK
+# 253 "data/maps/Nidea/scripts.pory"
+	removeobject LOCALID_NIDEA_LEAF
+# 254 "data/maps/Nidea/scripts.pory"
+	setobjectxyperm LOCALID_NIDEA_LEAF, 23, 25
+# 255 "data/maps/Nidea/scripts.pory"
+	setobjectmovementtype LOCALID_NIDEA_LEAF, MOVEMENT_TYPE_FACE_DOWN
+# 256 "data/maps/Nidea/scripts.pory"
+	addobject LOCALID_NIDEA_LEAF
+# 257 "data/maps/Nidea/scripts.pory"
+	turnobject LOCALID_PLAYER, DIR_SOUTH
+# 259 "data/maps/Nidea/scripts.pory"
+	fadescreenswapbuffers FADE_FROM_BLACK
+# 262 "data/maps/Nidea/scripts.pory"
 	setvar VAR_STORY, STORY_LEAF_HIDES_YOU_SEEK
 	return
 
 
 Nidea_Scene_LeafSeek::
-# 240 "data/maps/Nidea/scripts.pory"
-	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
-# 241 "data/maps/Nidea/scripts.pory"
-	waitmovement
-# 243 "data/maps/Nidea/scripts.pory"
-	load_field_pic FIELD_PIC_LEAF, 190, 98
-# 244 "data/maps/Nidea/scripts.pory"
-	msgbox Nidea_Text_Scene_LeafSeek_Leaf1
-# 245 "data/maps/Nidea/scripts.pory"
-	destroy_field_pic FIELD_PIC_LEAF
-# 246 "data/maps/Nidea/scripts.pory"
-	closemessage
-# 248 "data/maps/Nidea/scripts.pory"
-	fadescreenswapbuffers FADE_TO_BLACK
-# 250 "data/maps/Nidea/scripts.pory"
-	removeobject LOCALID_NIDEA_LEAF
-# 252 "data/maps/Nidea/scripts.pory"
-	switch VAR_TEMP_2
-# 253 "data/maps/Nidea/scripts.pory"
-	case 1, Nidea_Scene_LeafSeek_3
-# 257 "data/maps/Nidea/scripts.pory"
-	case 2, Nidea_Scene_LeafSeek_4
-# 261 "data/maps/Nidea/scripts.pory"
-	case 3, Nidea_Scene_LeafSeek_5
-# 266 "data/maps/Nidea/scripts.pory"
-	msgbox Nidea_Scene_LeafSeek_Text_0
-# 267 "data/maps/Nidea/scripts.pory"
-	closemessage
-# 268 "data/maps/Nidea/scripts.pory"
-	setobjectxyperm LOCALID_NIDEA_LEAF, 12, 39
 # 269 "data/maps/Nidea/scripts.pory"
-	setobjectmovementtype LOCALID_NIDEA_LEAF, MOVEMENT_TYPE_FACE_LEFT
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
 # 270 "data/maps/Nidea/scripts.pory"
+	waitmovement
+# 272 "data/maps/Nidea/scripts.pory"
+	load_field_pic FIELD_PIC_LEAF, 190, 98
+# 273 "data/maps/Nidea/scripts.pory"
+	msgbox Nidea_Text_Scene_LeafSeek_Leaf1
+# 274 "data/maps/Nidea/scripts.pory"
+	destroy_field_pic FIELD_PIC_LEAF
+# 275 "data/maps/Nidea/scripts.pory"
+	closemessage
+# 277 "data/maps/Nidea/scripts.pory"
+	fadescreenswapbuffers FADE_TO_BLACK
+# 279 "data/maps/Nidea/scripts.pory"
+	removeobject LOCALID_NIDEA_LEAF
+# 281 "data/maps/Nidea/scripts.pory"
+	switch VAR_TEMP_2
+# 282 "data/maps/Nidea/scripts.pory"
+	case 1, Nidea_Scene_LeafSeek_3
+# 286 "data/maps/Nidea/scripts.pory"
+	case 2, Nidea_Scene_LeafSeek_4
+# 290 "data/maps/Nidea/scripts.pory"
+	case 3, Nidea_Scene_LeafSeek_5
+# 295 "data/maps/Nidea/scripts.pory"
+	msgbox Nidea_Scene_LeafSeek_Text_0
+# 296 "data/maps/Nidea/scripts.pory"
+	closemessage
+# 297 "data/maps/Nidea/scripts.pory"
+	setobjectxyperm LOCALID_NIDEA_LEAF, 12, 39
+# 298 "data/maps/Nidea/scripts.pory"
+	setobjectmovementtype LOCALID_NIDEA_LEAF, MOVEMENT_TYPE_FACE_LEFT
+# 299 "data/maps/Nidea/scripts.pory"
 	turnobject LOCALID_PLAYER, DIR_EAST
 Nidea_Scene_LeafSeek_1:
-# 272 "data/maps/Nidea/scripts.pory"
+# 301 "data/maps/Nidea/scripts.pory"
 	addobject LOCALID_NIDEA_LEAF
-# 274 "data/maps/Nidea/scripts.pory"
+# 303 "data/maps/Nidea/scripts.pory"
 	fadescreenswapbuffers FADE_FROM_BLACK
-# 276 "data/maps/Nidea/scripts.pory"
+# 305 "data/maps/Nidea/scripts.pory"
 	load_field_pic FIELD_PIC_LEAF, 190, 98
-# 277 "data/maps/Nidea/scripts.pory"
+# 306 "data/maps/Nidea/scripts.pory"
 	msgbox Nidea_Text_Scene_LeafSeek_Leaf2
-# 278 "data/maps/Nidea/scripts.pory"
+# 307 "data/maps/Nidea/scripts.pory"
 	destroy_field_pic FIELD_PIC_LEAF
-# 279 "data/maps/Nidea/scripts.pory"
+# 308 "data/maps/Nidea/scripts.pory"
 	closemessage
-# 281 "data/maps/Nidea/scripts.pory"
+# 310 "data/maps/Nidea/scripts.pory"
 	fadescreenswapbuffers FADE_TO_BLACK
-# 283 "data/maps/Nidea/scripts.pory"
+# 312 "data/maps/Nidea/scripts.pory"
 	removeobject LOCALID_NIDEA_LEAF
-# 284 "data/maps/Nidea/scripts.pory"
+# 313 "data/maps/Nidea/scripts.pory"
 	setobjectxyperm LOCALID_NIDEA_LEAF, 15, 29
-# 285 "data/maps/Nidea/scripts.pory"
+# 314 "data/maps/Nidea/scripts.pory"
 	setobjectmovementtype LOCALID_NIDEA_LEAF, MOVEMENT_TYPE_FACE_RIGHT
-# 286 "data/maps/Nidea/scripts.pory"
+# 315 "data/maps/Nidea/scripts.pory"
 	addobject LOCALID_NIDEA_LEAF
-# 288 "data/maps/Nidea/scripts.pory"
-	removeobject LOCALID_NIDEA_RATTATA
-# 289 "data/maps/Nidea/scripts.pory"
-	setobjectxyperm LOCALID_NIDEA_RATTATA, 16, 29
-# 290 "data/maps/Nidea/scripts.pory"
-	setobjectmovementtype LOCALID_NIDEA_RATTATA, MOVEMENT_TYPE_RUN_IN_PLACE_LEFT
-# 291 "data/maps/Nidea/scripts.pory"
-	addobject LOCALID_NIDEA_RATTATA
-# 293 "data/maps/Nidea/scripts.pory"
+# 317 "data/maps/Nidea/scripts.pory"
+	removeobject VAR_TEMP_5
+# 318 "data/maps/Nidea/scripts.pory"
+	setobjectxyperm VAR_TEMP_5, 16, 29
+# 319 "data/maps/Nidea/scripts.pory"
+	setobjectmovementtype VAR_TEMP_5, MOVEMENT_TYPE_RUN_IN_PLACE_LEFT
+# 320 "data/maps/Nidea/scripts.pory"
+	addobject VAR_TEMP_5
+# 322 "data/maps/Nidea/scripts.pory"
 	fadescreenswapbuffers FADE_FROM_BLACK
-# 295 "data/maps/Nidea/scripts.pory"
+# 324 "data/maps/Nidea/scripts.pory"
 	setvar VAR_STORY, STORY_LEAF_AND_RATTATA
 	return
 
 Nidea_Scene_LeafSeek_3:
-# 254 "data/maps/Nidea/scripts.pory"
+# 283 "data/maps/Nidea/scripts.pory"
 	setobjectxyperm LOCALID_NIDEA_LEAF, 12, 38
-# 255 "data/maps/Nidea/scripts.pory"
+# 284 "data/maps/Nidea/scripts.pory"
 	setobjectmovementtype LOCALID_NIDEA_LEAF, MOVEMENT_TYPE_FACE_LEFT
-# 256 "data/maps/Nidea/scripts.pory"
+# 285 "data/maps/Nidea/scripts.pory"
 	turnobject LOCALID_PLAYER, DIR_EAST
 	goto Nidea_Scene_LeafSeek_1
 
 Nidea_Scene_LeafSeek_4:
-# 258 "data/maps/Nidea/scripts.pory"
+# 287 "data/maps/Nidea/scripts.pory"
 	setobjectxyperm LOCALID_NIDEA_LEAF, 12, 39
-# 259 "data/maps/Nidea/scripts.pory"
+# 288 "data/maps/Nidea/scripts.pory"
 	setobjectmovementtype LOCALID_NIDEA_LEAF, MOVEMENT_TYPE_FACE_LEFT
-# 260 "data/maps/Nidea/scripts.pory"
+# 289 "data/maps/Nidea/scripts.pory"
 	turnobject LOCALID_PLAYER, DIR_EAST
 	goto Nidea_Scene_LeafSeek_1
 
 Nidea_Scene_LeafSeek_5:
-# 262 "data/maps/Nidea/scripts.pory"
+# 291 "data/maps/Nidea/scripts.pory"
 	setobjectxyperm LOCALID_NIDEA_LEAF, 11, 39
-# 263 "data/maps/Nidea/scripts.pory"
+# 292 "data/maps/Nidea/scripts.pory"
 	setobjectmovementtype LOCALID_NIDEA_LEAF, MOVEMENT_TYPE_FACE_DOWN
-# 264 "data/maps/Nidea/scripts.pory"
+# 293 "data/maps/Nidea/scripts.pory"
 	turnobject LOCALID_PLAYER, DIR_NORTH
 	goto Nidea_Scene_LeafSeek_1
 
 
 Nidea_Scene_RattataLeaf::
-# 300 "data/maps/Nidea/scripts.pory"
+# 329 "data/maps/Nidea/scripts.pory"
 	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
-# 301 "data/maps/Nidea/scripts.pory"
+# 330 "data/maps/Nidea/scripts.pory"
 	waitmovement
-# 303 "data/maps/Nidea/scripts.pory"
+# 332 "data/maps/Nidea/scripts.pory"
 	load_field_pic FIELD_PIC_LEAF, 190, 98
-# 304 "data/maps/Nidea/scripts.pory"
+# 333 "data/maps/Nidea/scripts.pory"
 	msgbox Nidea_Scene_RattataLeaf_Text_0
-# 305 "data/maps/Nidea/scripts.pory"
+# 334 "data/maps/Nidea/scripts.pory"
 	destroy_field_pic FIELD_PIC_LEAF
-# 306 "data/maps/Nidea/scripts.pory"
+# 335 "data/maps/Nidea/scripts.pory"
 	closemessage
-# 308 "data/maps/Nidea/scripts.pory"
+# 337 "data/maps/Nidea/scripts.pory"
 	switch VAR_TEMP_3
-# 309 "data/maps/Nidea/scripts.pory"
+# 338 "data/maps/Nidea/scripts.pory"
 	case 1, Nidea_Scene_RattataLeaf_3
-# 311 "data/maps/Nidea/scripts.pory"
+# 340 "data/maps/Nidea/scripts.pory"
 	case 2, Nidea_Scene_RattataLeaf_4
-# 313 "data/maps/Nidea/scripts.pory"
+# 342 "data/maps/Nidea/scripts.pory"
 	case 3, Nidea_Scene_RattataLeaf_5
-# 316 "data/maps/Nidea/scripts.pory"
+# 345 "data/maps/Nidea/scripts.pory"
 	msgbox Nidea_Scene_RattataLeaf_Text_1
-# 317 "data/maps/Nidea/scripts.pory"
+# 346 "data/maps/Nidea/scripts.pory"
 	closemessage
-# 318 "data/maps/Nidea/scripts.pory"
+# 347 "data/maps/Nidea/scripts.pory"
 	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
 Nidea_Scene_RattataLeaf_1:
-# 320 "data/maps/Nidea/scripts.pory"
+# 349 "data/maps/Nidea/scripts.pory"
 	waitmovement
-# 322 "data/maps/Nidea/scripts.pory"
+# 351 "data/maps/Nidea/scripts.pory"
 	applymovement LOCALID_PLAYER, Common_Movement_WalkUp7
-# 323 "data/maps/Nidea/scripts.pory"
+# 352 "data/maps/Nidea/scripts.pory"
 	waitmovement
-# 325 "data/maps/Nidea/scripts.pory"
+# 354 "data/maps/Nidea/scripts.pory"
 	load_field_pic FIELD_PIC_LEAF, 190, 98
-# 326 "data/maps/Nidea/scripts.pory"
+# 355 "data/maps/Nidea/scripts.pory"
 	msgbox Nidea_Text_Scene_RattataLeaf_Leaf1
-# 327 "data/maps/Nidea/scripts.pory"
+# 356 "data/maps/Nidea/scripts.pory"
 	destroy_field_pic FIELD_PIC_LEAF
-# 328 "data/maps/Nidea/scripts.pory"
+# 357 "data/maps/Nidea/scripts.pory"
 	closemessage
-# 330 "data/maps/Nidea/scripts.pory"
+# 359 "data/maps/Nidea/scripts.pory"
 	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
-# 331 "data/maps/Nidea/scripts.pory"
+# 360 "data/maps/Nidea/scripts.pory"
 	waitmovement
-# 333 "data/maps/Nidea/scripts.pory"
+# 362 "data/maps/Nidea/scripts.pory"
 	applymovement LOCALID_PLAYER, Common_Movement_FaceLeft
-# 334 "data/maps/Nidea/scripts.pory"
+# 363 "data/maps/Nidea/scripts.pory"
 	waitmovement
-# 336 "data/maps/Nidea/scripts.pory"
-	removeobject LOCALID_NIDEA_EEVEE
+# 364 "data/maps/Nidea/scripts.pory"
+	removeobject VAR_TEMP_4
+# 365 "data/maps/Nidea/scripts.pory"
+	setobjectxyperm VAR_TEMP_4, 9, 24
+# 366 "data/maps/Nidea/scripts.pory"
+	setobjectmovementtype VAR_TEMP_4, MOVEMENT_TYPE_FACE_DOWN
+# 367 "data/maps/Nidea/scripts.pory"
+	addobject VAR_TEMP_4
+# 369 "data/maps/Nidea/scripts.pory"
+	playmoncry SPECIES_EEVEE, CRY_MODE_ENCOUNTER
+# 370 "data/maps/Nidea/scripts.pory"
+	waitmoncry
+# 372 "data/maps/Nidea/scripts.pory"
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+# 373 "data/maps/Nidea/scripts.pory"
+	waitmovement
+# 375 "data/maps/Nidea/scripts.pory"
+	applymovement LOCALID_PLAYER, Common_Movement_FaceLeft
+# 376 "data/maps/Nidea/scripts.pory"
+	waitmovement
+# 378 "data/maps/Nidea/scripts.pory"
+	applymovement VAR_TEMP_4, Common_Movement_WalkDown6
+# 379 "data/maps/Nidea/scripts.pory"
+	waitmovement
+# 380 "data/maps/Nidea/scripts.pory"
+	applymovement VAR_TEMP_4, Common_Movement_WalkRight6
+# 381 "data/maps/Nidea/scripts.pory"
+	waitmovement
+# 383 "data/maps/Nidea/scripts.pory"
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+# 384 "data/maps/Nidea/scripts.pory"
+	applymovement VAR_TEMP_4, Common_Movement_ExclamationMark
+# 385 "data/maps/Nidea/scripts.pory"
+	waitmovement
+# 386 "data/maps/Nidea/scripts.pory"
+	playmoncry SPECIES_EEVEE, CRY_MODE_ENCOUNTER
+# 387 "data/maps/Nidea/scripts.pory"
+	waitmoncry
+# 389 "data/maps/Nidea/scripts.pory"
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+# 390 "data/maps/Nidea/scripts.pory"
+	applymovement VAR_TEMP_5, Common_Movement_FaceDown
+# 391 "data/maps/Nidea/scripts.pory"
+	applymovement VAR_TEMP_4, Common_Movement_FaceUp
+# 392 "data/maps/Nidea/scripts.pory"
+	waitmovement
+# 394 "data/maps/Nidea/scripts.pory"
+	playmoncry SPECIES_RATTATA, CRY_MODE_ENCOUNTER
+# 395 "data/maps/Nidea/scripts.pory"
+	waitmoncry
+# 397 "data/maps/Nidea/scripts.pory"
+	goto_if_set FLAG_STARTER_EEVEE_IS_SHINY, Nidea_Scene_RattataLeaf_8
+# 400 "data/maps/Nidea/scripts.pory"
+	givemon SPECIES_EEVEE, 5, shinyMode = SHINY_MODE_NEVER, gender = MON_MALE, move1 = MOVE_TACKLE, move2 = MOVE_TAIL_WHIP, move3 = MOVE_SAND_ATTACK, move4 = MOVE_HELPING_HAND
+Nidea_Scene_RattataLeaf_7:
+# 403 "data/maps/Nidea/scripts.pory"
+	setflag FLAG_FORCE_EEVEE_SLIDE_IN
+# 405 "data/maps/Nidea/scripts.pory"
+	setflag FLAG_SYS_CTRL_OBJ_DELETE
+# 407 "data/maps/Nidea/scripts.pory"
+	callnative DoScriptedRattataBattle
+# 408 "data/maps/Nidea/scripts.pory"
+	waitstate
+# 410 "data/maps/Nidea/scripts.pory"
+	clearflag FLAG_SYS_CTRL_OBJ_DELETE
+# 412 "data/maps/Nidea/scripts.pory"
+	clearflag FLAG_FORCE_EEVEE_SLIDE_IN
+# 414 "data/maps/Nidea/scripts.pory"
+	applymovement LOCALID_NIDEA_LEAF, Common_Movement_WalkRight
+# 415 "data/maps/Nidea/scripts.pory"
+	waitmovement
+# 416 "data/maps/Nidea/scripts.pory"
+	applymovement LOCALID_NIDEA_LEAF, Common_Movement_FaceDown
+# 417 "data/maps/Nidea/scripts.pory"
+	waitmovement
 	return
 
 Nidea_Scene_RattataLeaf_3:
-# 310 "data/maps/Nidea/scripts.pory"
+# 339 "data/maps/Nidea/scripts.pory"
 	applymovement LOCALID_PLAYER, Common_Movement_WalkRight
 	goto Nidea_Scene_RattataLeaf_1
 
 Nidea_Scene_RattataLeaf_4:
-# 312 "data/maps/Nidea/scripts.pory"
+# 341 "data/maps/Nidea/scripts.pory"
 	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
 	goto Nidea_Scene_RattataLeaf_1
 
 Nidea_Scene_RattataLeaf_5:
-# 314 "data/maps/Nidea/scripts.pory"
+# 343 "data/maps/Nidea/scripts.pory"
 	applymovement LOCALID_PLAYER, Common_Movement_WalkLeft
 	goto Nidea_Scene_RattataLeaf_1
 
+Nidea_Scene_RattataLeaf_8:
+# 398 "data/maps/Nidea/scripts.pory"
+	givemon SPECIES_EEVEE, 5, shinyMode = SHINY_MODE_ALWAYS, gender = MON_MALE, move1 = MOVE_TACKLE, move2 = MOVE_TAIL_WHIP, move3 = MOVE_SAND_ATTACK, move4 = MOVE_HELPING_HAND
+	goto Nidea_Scene_RattataLeaf_7
+
 
 Nidea_Script_Leaf::
-# 361 "data/maps/Nidea/scripts.pory"
+# 435 "data/maps/Nidea/scripts.pory"
 	faceplayer
-# 362 "data/maps/Nidea/scripts.pory"
+# 436 "data/maps/Nidea/scripts.pory"
 	compare VAR_STORY, STORY_LEAF_HIDES_YOU_SEEK
 	goto_if_eq Nidea_Script_Leaf_2
-# 371 "data/maps/Nidea/scripts.pory"
+# 445 "data/maps/Nidea/scripts.pory"
 	compare VAR_STORY, STORY_YOU_HIDE_LEAF_SEEKS
 	goto_if_eq Nidea_Script_Leaf_3
 Nidea_Script_Leaf_1:
-# 377 "data/maps/Nidea/scripts.pory"
+# 451 "data/maps/Nidea/scripts.pory"
 	closemessage
-# 379 "data/maps/Nidea/scripts.pory"
+# 453 "data/maps/Nidea/scripts.pory"
 	setvar VAR_STORY, STORY_YOU_HIDE_LEAF_SEEKS
 	return
 
 Nidea_Script_Leaf_2:
-# 364 "data/maps/Nidea/scripts.pory"
+# 438 "data/maps/Nidea/scripts.pory"
 	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
-# 365 "data/maps/Nidea/scripts.pory"
+# 439 "data/maps/Nidea/scripts.pory"
 	applymovement LOCALID_NIDEA_LEAF, Common_Movement_ExclamationMark
-# 366 "data/maps/Nidea/scripts.pory"
+# 440 "data/maps/Nidea/scripts.pory"
 	waitmovement
-# 368 "data/maps/Nidea/scripts.pory"
+# 442 "data/maps/Nidea/scripts.pory"
 	load_field_pic FIELD_PIC_LEAF, 190, 98
-# 369 "data/maps/Nidea/scripts.pory"
+# 443 "data/maps/Nidea/scripts.pory"
 	msgbox Nidea_Text_Leaf_FoundHideSeek
-# 370 "data/maps/Nidea/scripts.pory"
+# 444 "data/maps/Nidea/scripts.pory"
 	destroy_field_pic FIELD_PIC_LEAF
 	goto Nidea_Script_Leaf_1
 
 Nidea_Script_Leaf_3:
-# 373 "data/maps/Nidea/scripts.pory"
+# 447 "data/maps/Nidea/scripts.pory"
 	load_field_pic FIELD_PIC_LEAF, 190, 98
-# 374 "data/maps/Nidea/scripts.pory"
+# 448 "data/maps/Nidea/scripts.pory"
 	msgbox Nidea_Text_Leaf_YouGoHide
-# 375 "data/maps/Nidea/scripts.pory"
+# 449 "data/maps/Nidea/scripts.pory"
 	destroy_field_pic FIELD_PIC_LEAF
 	goto Nidea_Script_Leaf_1
 
 
 Nidea_Script_TownSign::
-# 385 "data/maps/Nidea/scripts.pory"
+# 459 "data/maps/Nidea/scripts.pory"
 	msgbox Nidea_Text_TownSign
-# 386 "data/maps/Nidea/scripts.pory"
+# 460 "data/maps/Nidea/scripts.pory"
 	closemessage
 	end
 
 
-# 393 "data/maps/Nidea/scripts.pory"
+# 467 "data/maps/Nidea/scripts.pory"
 Nidea_Movement_ToHideSeek:
-# 394 "data/maps/Nidea/scripts.pory"
+# 468 "data/maps/Nidea/scripts.pory"
 	walk_left
-# 394 "data/maps/Nidea/scripts.pory"
+# 468 "data/maps/Nidea/scripts.pory"
 	walk_left
-# 394 "data/maps/Nidea/scripts.pory"
+# 468 "data/maps/Nidea/scripts.pory"
 	walk_left
-# 394 "data/maps/Nidea/scripts.pory"
+# 468 "data/maps/Nidea/scripts.pory"
 	walk_left
-# 394 "data/maps/Nidea/scripts.pory"
+# 468 "data/maps/Nidea/scripts.pory"
 	walk_left
-# 394 "data/maps/Nidea/scripts.pory"
+# 468 "data/maps/Nidea/scripts.pory"
 	walk_left
-# 395 "data/maps/Nidea/scripts.pory"
+# 469 "data/maps/Nidea/scripts.pory"
 	walk_up
-# 395 "data/maps/Nidea/scripts.pory"
+# 469 "data/maps/Nidea/scripts.pory"
 	walk_up
-# 396 "data/maps/Nidea/scripts.pory"
+# 470 "data/maps/Nidea/scripts.pory"
 	walk_left
-# 396 "data/maps/Nidea/scripts.pory"
+# 470 "data/maps/Nidea/scripts.pory"
 	walk_left
-# 396 "data/maps/Nidea/scripts.pory"
+# 470 "data/maps/Nidea/scripts.pory"
 	walk_left
-# 397 "data/maps/Nidea/scripts.pory"
+# 471 "data/maps/Nidea/scripts.pory"
 	walk_up
-# 398 "data/maps/Nidea/scripts.pory"
+# 472 "data/maps/Nidea/scripts.pory"
 	walk_left
-# 399 "data/maps/Nidea/scripts.pory"
+# 473 "data/maps/Nidea/scripts.pory"
 	walk_up
-# 400 "data/maps/Nidea/scripts.pory"
+# 474 "data/maps/Nidea/scripts.pory"
 	walk_left
-# 400 "data/maps/Nidea/scripts.pory"
+# 474 "data/maps/Nidea/scripts.pory"
 	walk_left
-# 400 "data/maps/Nidea/scripts.pory"
+# 474 "data/maps/Nidea/scripts.pory"
 	walk_left
-# 400 "data/maps/Nidea/scripts.pory"
+# 474 "data/maps/Nidea/scripts.pory"
 	walk_left
-# 400 "data/maps/Nidea/scripts.pory"
+# 474 "data/maps/Nidea/scripts.pory"
 	walk_left
-# 400 "data/maps/Nidea/scripts.pory"
+# 474 "data/maps/Nidea/scripts.pory"
 	walk_left
-# 400 "data/maps/Nidea/scripts.pory"
+# 474 "data/maps/Nidea/scripts.pory"
 	walk_left
-# 400 "data/maps/Nidea/scripts.pory"
+# 474 "data/maps/Nidea/scripts.pory"
 	walk_left
-# 401 "data/maps/Nidea/scripts.pory"
+# 475 "data/maps/Nidea/scripts.pory"
 	walk_down
-# 401 "data/maps/Nidea/scripts.pory"
+# 475 "data/maps/Nidea/scripts.pory"
 	walk_down
-# 402 "data/maps/Nidea/scripts.pory"
+# 476 "data/maps/Nidea/scripts.pory"
 	walk_left
-# 403 "data/maps/Nidea/scripts.pory"
+# 477 "data/maps/Nidea/scripts.pory"
 	walk_down
-# 403 "data/maps/Nidea/scripts.pory"
+# 477 "data/maps/Nidea/scripts.pory"
 	walk_down
-# 403 "data/maps/Nidea/scripts.pory"
+# 477 "data/maps/Nidea/scripts.pory"
 	walk_down
-# 403 "data/maps/Nidea/scripts.pory"
+# 477 "data/maps/Nidea/scripts.pory"
 	walk_down
-# 403 "data/maps/Nidea/scripts.pory"
+# 477 "data/maps/Nidea/scripts.pory"
 	walk_down
 	step_end
 
 Nidea_Scene_LeafSeek_Text_0:
-# 266 "data/maps/Nidea/scripts.pory"
+# 295 "data/maps/Nidea/scripts.pory"
 	.string "VAR_PLAYER_HIDE_POS OOB$"
 
 Nidea_Scene_RattataLeaf_Text_0:
-# 304 "data/maps/Nidea/scripts.pory"
+# 333 "data/maps/Nidea/scripts.pory"
 	.string "HELP!$"
 
 Nidea_Scene_RattataLeaf_Text_1:
-# 316 "data/maps/Nidea/scripts.pory"
+# 345 "data/maps/Nidea/scripts.pory"
 	.string "ERROR, VAR_PLAYER_HIDE_POS OOB$"
 
 Nidea_Text_Scene_StartHideSeek_Leaf1::
-# 410 "data/maps/Nidea/scripts.pory"
+# 484 "data/maps/Nidea/scripts.pory"
 	.string "Hey {PLAYER}, c'mon, let's go play hide\n"
 	.string "and seek!$"
 
 Nidea_Text_Scene_StartHideSeek_Leaf2::
-# 414 "data/maps/Nidea/scripts.pory"
+# 488 "data/maps/Nidea/scripts.pory"
 	.string "I'm hiding first. Bet you'll never find\n"
 	.string "me!$"
 
 Nidea_Text_StayHideSeek::
-# 418 "data/maps/Nidea/scripts.pory"
+# 492 "data/maps/Nidea/scripts.pory"
 	.string "Better not leave {LEAF} behind.$"
 
 Nidea_Text_AvoidTallGrass::
-# 422 "data/maps/Nidea/scripts.pory"
+# 496 "data/maps/Nidea/scripts.pory"
 	.string "Better stay out of the tall grass.$"
 
 Nidea_Text_Leaf_FoundHideSeek::
-# 426 "data/maps/Nidea/scripts.pory"
+# 500 "data/maps/Nidea/scripts.pory"
 	.string "You found me {PLAYER}! Now you hide\n"
 	.string "and I'll seek!$"
 
 Nidea_Text_Leaf_YouGoHide::
-# 430 "data/maps/Nidea/scripts.pory"
+# 504 "data/maps/Nidea/scripts.pory"
 	.string "I told you, it's your turn! Go hide\n"
 	.string "somewhere.$"
 
 Nidea_Text_Scene_LeafSeek_Leaf1::
-# 434 "data/maps/Nidea/scripts.pory"
+# 508 "data/maps/Nidea/scripts.pory"
 	.string "Ok, ready or not, {PLAYER}, here I\n"
 	.string "come!$"
 
 Nidea_Text_Scene_LeafSeek_Leaf2::
-# 438 "data/maps/Nidea/scripts.pory"
+# 512 "data/maps/Nidea/scripts.pory"
 	.string "I found you, {PLAYER}. Now it's my\n"
 	.string "turn again!$"
 
 Nidea_Text_Scene_RattataLeaf_Leaf1::
-# 442 "data/maps/Nidea/scripts.pory"
+# 516 "data/maps/Nidea/scripts.pory"
 	.string "Please, help me {PLAYER}! I'm scared\n"
 	.string "of Rattata.$"
 
 Nidea_Text_TownSign::
-# 451 "data/maps/Nidea/scripts.pory"
+# 525 "data/maps/Nidea/scripts.pory"
 	.string "NIDEA\n"
 	.string "A quiet corner of Hespera.$"

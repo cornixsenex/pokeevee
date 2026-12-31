@@ -38,7 +38,7 @@ Nidea_PlayerHouse_1F_Script_SetActors_3:
 
 Nidea_PlayerHouse_1F_Script_SetActors_EeveeWander::
 # 35 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
-	goto_if_set FLAG_EEVEE_STARTER_IS_SHINY, Nidea_PlayerHouse_1F_Script_SetActors_EeveeWander_1
+	goto_if_set FLAG_STARTER_EEVEE_IS_SHINY, Nidea_PlayerHouse_1F_Script_SetActors_EeveeWander_1
 # 39 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	setobjectxyperm LOCALID_NIDEA_PLAYERHOUSE_1F_EEVEE, 6, 6
 # 40 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
@@ -161,7 +161,7 @@ Nidea_PlayerHouse_1F_Script_Eevee::
 # 129 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	specialvar VAR_RESULT, GetPlayerFacingDirection
 # 130 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
-	goto_if_set FLAG_EEVEE_STARTER_IS_SHINY, Nidea_PlayerHouse_1F_Script_Eevee_2
+	goto_if_set FLAG_STARTER_EEVEE_IS_SHINY, Nidea_PlayerHouse_1F_Script_Eevee_2
 # 142 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	switch VAR_RESULT
 # 143 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
@@ -213,7 +213,7 @@ Nidea_PlayerHouse_1F_Script_Eevee_5:
 # 186 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	closemessage
 # 188 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
-	goto_if_set FLAG_EEVEE_STARTER_IS_SHINY, Nidea_PlayerHouse_1F_Script_Eevee_29
+	goto_if_set FLAG_STARTER_EEVEE_IS_SHINY, Nidea_PlayerHouse_1F_Script_Eevee_29
 # 191 "data/maps/Nidea_PlayerHouse_1F/scripts.pory"
 	setobjectmovementtype LOCALID_NIDEA_PLAYERHOUSE_1F_EEVEE, MOVEMENT_TYPE_WANDER_AROUND
 Nidea_PlayerHouse_1F_Script_Eevee_28:
