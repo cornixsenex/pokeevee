@@ -398,10 +398,6 @@
 	moveend 2, \to
 	.endm
 
-	.macro returnatktoball
-	.byte B_SCR_OP_RETURNATKTOBALL
-	.endm
-
 	.macro getswitchedmondata battler:req
 	.byte B_SCR_OP_GETSWITCHEDMONDATA
 	.byte \battler
@@ -465,10 +461,19 @@
 	.byte B_SCR_OP_ENDLINKBATTLE
 	.endm
 
-	.macro returntoball battler:req, changingForm:req
+	@ \changingForm parameters
+	CHANGING_FORM = TRUE
+	NO_FORM_CHANGE = FALSE
+
+	@ \skipAnim parameters
+	SKIP_ANIM = TRUE
+	PLAY_ANIM = FALSE
+
+	.macro returntoball battler:req, changingForm:req skipAnim:req
 	.byte B_SCR_OP_RETURNTOBALL
 	.byte \battler
 	.byte \changingForm
+	.byte \skipAnim
 	.endm
 
 	.macro handlelearnnewmove learnedMoveInstr:req, nothingToLearnInstr:req, isFirstMove:req
@@ -1329,14 +1334,6 @@
 	callnative BS_WaitCry
 	.endm
 
-	.macro returnopponentmon1toball
-	callnative BS_ReturnOpponentMon1ToBall
-	.endm
-
-	.macro returnopponentmon2toball
-	callnative BS_ReturnOpponentMon2ToBall
-	.endm
-
 	.macro volumedown
 	callnative BS_VolumeDown
 	.endm
@@ -1394,9 +1391,11 @@
 	.byte \battler
 	.endm
 
-	.macro playmoveanimation move:req
+	.macro playmoveanimation move:req, attacker=BS_ATTACKER, target=BS_TARGET
 	callnative BS_PlayMoveAnimation
 	.2byte \move
+	.byte \attacker
+	.byte \target
 	.endm
 
 	.macro setluckychant failInstr:req
@@ -1430,12 +1429,6 @@
 	.macro jumpiftargetally jumpInstr:req
 	callnative BS_JumpIfTargetAlly
 	.4byte \jumpInstr
-	.endm
-
-	.macro trypsychoshift failInstr:req sleepClauseFailInstr:req
-	callnative BS_TryPsychoShift
-	.4byte \failInstr
-	.4byte \sleepClauseFailInstr
 	.endm
 
 	.macro curestatus battler:req
