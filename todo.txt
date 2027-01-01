@@ -1,5 +1,8 @@
 
 include/constants/pokedex.h hespera pokedex order
+where place jiggly and chansey?
+	>chansey hospital gift mon ok
+	jiggly....also a gift mon from....idk
 
 main story scripts
 Flavor Scripts (NPC, environmental mons, hints etc)
