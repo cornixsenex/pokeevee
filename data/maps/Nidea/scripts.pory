@@ -21,6 +21,9 @@ const VAR_PLAYER_RAT_POS  = VAR_TEMP_3
 mapscripts Nidea_MapScripts {
 
 	MAP_SCRIPT_ON_TRANSITION {
+		
+		// Assign scripted mons shiny status
+		call (Nidea_Script_AssignShinyStatues)
 
 		// Setup Actors
 		call (Nidea_Script_SetActors)
@@ -37,9 +40,6 @@ mapscripts Nidea_MapScripts {
 		if (var(VAR_STORY) < STORY_INSIDE_WITH_GRANNY) {
 			setvar (VAR_TEMP_1, 1)
 		}
-
-		// Assign scripted mons shiny status
-		call (Nidea_Script_AssignShinyStatues)
 
 	}
 
@@ -230,6 +230,7 @@ script Nidea_Script_AssignShinyStatues {
 
 // ---- CUTSCENES ----
 script Nidea_Scene_StartHideSeek {
+	playse (SE_PIN)
 	// alert player et leaf
 	applymovement (OBJ_LEAF, Common_Movement_ExclamationMark)
 	applymovement (LOCALID_PLAYER, Common_Movement_ExclamationMark)
@@ -266,6 +267,7 @@ script Nidea_Scene_StartHideSeek {
 	closemessage
 
 	// L exitHey - fade screen cuz stage is too small
+	playse (SE_EXIT)
 	fadescreenswapbuffers (FADE_TO_BLACK)
 	removeobject (OBJ_LEAF)
 	setobjectxyperm (OBJ_LEAF, 23, 25)
@@ -294,6 +296,7 @@ script Nidea_Scene_LeafSeek {
 	destroy_field_pic (FIELD_PIC_LEAF)
 	closemessage
 	// Fade screen update leaf pos turn player
+	playse (SE_EXIT)
 	fadescreenswapbuffers (FADE_TO_BLACK)
 	// Update leaf pos
 	removeobject (OBJ_LEAF)
@@ -333,6 +336,7 @@ script Nidea_Scene_LeafSeek {
 	destroy_field_pic (FIELD_PIC_LEAF)
 	closemessage
 	// Fade screen
+	playse (SE_EXIT)
 	fadescreenswapbuffers (FADE_TO_BLACK)
 	// Leaf pos for rat scene
 	removeobject (OBJ_LEAF)
@@ -386,8 +390,11 @@ script Nidea_Scene_RattataLeaf {
 	msgbox (Nidea_Text_Scene_RattataLeaf_Leaf1)
 	destroy_field_pic (FIELD_PIC_LEAF)
 	closemessage
-	// Alert player
+	// eevee call
 	applymovement (LOCALID_PLAYER, Common_Movement_ExclamationMark)
+	playmoncry (SPECIES_EEVEE, CRY_MODE_ENCOUNTER)
+	waitmoncry
+	// alert player
 	waitmovement
 	// Turn player
 	applymovement (LOCALID_PLAYER, Common_Movement_FaceLeft)
@@ -396,12 +403,6 @@ script Nidea_Scene_RattataLeaf {
 	setobjectxyperm (OBJ_EEVEE, 8, 30)
 	setobjectmovementtype (OBJ_EEVEE, MOVEMENT_TYPE_FACE_RIGHT)
 	addobject (OBJ_EEVEE)
-	// eevee call
-	playmoncry (SPECIES_EEVEE, CRY_MODE_ENCOUNTER)
-	waitmoncry
-	// alert player
-	applymovement (LOCALID_PLAYER, Common_Movement_ExclamationMark)
-	waitmovement
 	// turn player
 	applymovement (LOCALID_PLAYER, Common_Movement_FaceLeft)
 	waitmovement
@@ -473,6 +474,8 @@ script Nidea_Scene_RattataLeaf {
 	applymovement (LOCALID_PLAYER, Nidea_Movement_ToGranny)
 	waitmovement
 	// alert player et leaf (et eevee?)
+	playse (SE_PIN)
+	waitse
 	applymovement (LOCALID_PLAYER, Common_Movement_ExclamationMark)
 	applymovement (OBJ_LEAF, Common_Movement_ExclamationMark)
 	waitmovement
@@ -493,7 +496,7 @@ script Nidea_Scene_RattataLeaf {
 	destroy_field_pic (FIELD_PIC_LEAF)
 	closemessage
 	// Exit L
-	applymovement (LOCALID_PLAYER, Common_Movement_ExclamationMark)
+	applymovement (LOCALID_PLAYER, Common_Movement_FaceRight)
 	applymovement (OBJ_LEAF, Common_Movement_WalkRight8)
 	waitmovement
 	// hide leaf

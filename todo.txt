@@ -1,3 +1,6 @@
+
+fix eevee follower on release from lecture
+
 main story scripts
 Flavor Scripts (NPC, environmental mons, hints etc)
 Set level curve

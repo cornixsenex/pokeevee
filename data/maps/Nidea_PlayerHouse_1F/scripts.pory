@@ -1,18 +1,20 @@
 
-// VAR_TEMP_0 is eevee shiny vs regular
+// VAR_TEMP_4 is eevee shiny vs regular
 
 const OBJ_GRANNY = LOCALID_NIDEA_PLAYERHOUSE_1F_GRANNY
-const OBJ_EEVEE  = VAR_TEMP_0
+const OBJ_EEVEE  = VAR_TEMP_4
 
 // MAP SCRIPTS
 mapscripts Nidea_PlayerHouse_1F_MapScripts {
 
 	MAP_SCRIPT_ON_TRANSITION {
+		
 		// Assign Eevee shiny status (before set actors!)
 		call (Nidea_PlayerHouse_1F_Script_AssignShinyStatus)
 	
 		// Set actors
 		call (Nidea_PlayerHouse_1F_Script_SetActors)
+		
 	}
 
 	MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE [
@@ -74,9 +76,9 @@ script Nidea_PlayerHouse_1F_Script_SetActors_InsideWithGranny {
 
 script Nidea_PlayerHouse_1F_Script_AssignShinyStatus {
 	if (flag(FLAG_STARTER_EEVEE_IS_SHINY)) {
-		setvar (OBJ_EEVEE, LOCALID_NIDEA_EEVEE_SHINY)
+		setvar (OBJ_EEVEE, LOCALID_NIDEA_PLAYERHOUSE_1F_EEVEE_SHINY)
 	} else {
-		setvar (OBJ_EEVEE, LOCALID_NIDEA_EEVEE)
+		setvar (OBJ_EEVEE, LOCALID_NIDEA_PLAYERHOUSE_1F_EEVEE)
 	}
 }
 
@@ -144,16 +146,37 @@ script Nidea_PlayerHouse_1F_Scene_GrannyLecture {
 	load_field_pic(FIELD_PIC_GRANNY, 190, 98)
 	msgbox (Nidea_PlayerHouse_1F_Text_GrannyLecture_Granny2)
 	destroy_field_pic (FIELD_PIC_GRANNY)
-	closemessage
 	// give pokedex
+	playfanfare (MUS_OBTAIN_ITEM)
+	msgbox (Nidea_PlayerHouse_1F_Text_GrannyLecture_Pokedex)
+	special (SetUnlockedPokedexFlags)
+	setflag (FLAG_SYS_POKEDEX_GET)
 	// explain pokedex - and have these
+	load_field_pic(FIELD_PIC_GRANNY, 190, 98)
+	msgbox (Nidea_PlayerHouse_1F_Text_GrannyLecture_Granny3)
+	destroy_field_pic (FIELD_PIC_GRANNY)
 	// give pokeballs (6)
+	giveitem (ITEM_POKE_BALL, 6)
 	// explain pokeballs and mention eevee wont want to be in one,  nickname
+	load_field_pic(FIELD_PIC_GRANNY, 190, 98)
 	// name eevee
+	msgbox (Nidea_PlayerHouse_1F_Text_GrannyLecture_Granny4, MSGBOX_YESNO)
+	if (var(VAR_RESULT) == YES) {
+		setvar (VAR_0x8004, 0)
+		call (Common_EventScript_NameReceivedPartyMon)
+	}
 	// G: ok go trainer school just promise me you'll come back to visit or if you need to rest
+	msgbox (Nidea_PlayerHouse_1F_Text_GrannyLecture_Granny5)
+	destroy_field_pic (FIELD_PIC_GRANNY)
+	closemessage
 	// G to table
+	applymovement (OBJ_GRANNY, Nidea_PlayerHouse_1F_Movement_GrannyLecture_GrannyToTable)
+	waitmovement
 	// remove 1 pokeball (eevee's)
+	removeitem (ITEM_POKE_BALL, 1)
 	// Make sure eevee is smoothly following you here
+	//setvars
+	setvar (VAR_STORY, STORY_GO_TO_SCHOLA)
 	// fin
 
 
@@ -177,7 +200,6 @@ script Nidea_PlayerHouse_1F_Script_Granny {
 }
 
 script Nidea_PlayerHouse_1F_Script_Eevee {
-
 	specialvar (VAR_RESULT, GetPlayerFacingDirection)
 	switch (var(VAR_RESULT)) {
 		case DIR_SOUTH:
@@ -252,6 +274,15 @@ movement Nidea_PlayerHouse_1F_Movement_Scene_GrannyStairs_PlayerToGranny {
 	walk_left
 }
 
+movement Nidea_PlayerHouse_1F_Movement_GrannyLecture_GrannyToTable {
+	walk_up * 2
+	walk_left * 2
+	walk_down
+	face_left
+}
+
+
+
 // TEXT
 
 // GRANNY STAIR SCENE
@@ -278,6 +309,10 @@ text Nidea_PlayerHouse_1F_Text_GrannyLecture_Granny1 {
 text Nidea_PlayerHouse_1F_Text_GrannyLecture_Granny2 {
 	format("You look like your father... That reminds me,"
 			"he left this for you.")
+}
+
+text Nidea_PlayerHouse_1F_Text_GrannyLecture_Pokedex {
+	format("{PLAYER} received the POKéDEX!")
 }
 
 text Nidea_PlayerHouse_1F_Text_GrannyLecture_Granny3 {
