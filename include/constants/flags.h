@@ -237,6 +237,9 @@
 #define FLAG_PENDING_DAYCARE_EGG             0xCA // Restore daycare
 #define FLAG_FOOTBALL_FIELD_SETUP            0xCB // Trigger running test setup - clear b4 OnFrame
 #define FLAG_FOOTBALL_FIELD_FINISH           0xCC // Trigger post test scene w/ coach
+
+// TAKE TWO - EVERYTHING ABOVE IS "OPEN"
+
 #define FLAG_SYS_PAUSE_TIME                  0xCD // Pause time config/overorld.h
 #define FLAG_SYS_START_MENU_CLOCK            0xCE
 #define FLAG_SYS_PERMA_DEATH                 0xCF
@@ -244,11 +247,11 @@
 #define FLAG_SYS_DISABLE_ENCOUNTERS          0xD1 
 #define FLAG_STARTER_EEVEE_IS_SHINY          0xD2
 #define FLAG_NIDEA_RATTATA_IS_SHINY          0xD3
+#define FLAG_NIDEA_PLAYER_HOUSE_1F_EEVEE     0xD4 // npcfollower Eevee
+#define FLAG_NPC_FOLLOWER_EEVEE              0xD5 // set when partner eevee is npc follower
 
 // BREAK // 
 
-#define FLAG_RECEIVED_RED_OR_BLUE_ORB        0xD4
-#define FLAG_RECEIVED_PREMIER_BALL_RUSTBORO  0xD5
 #define FLAG_ENABLE_WALLY_MATCH_CALL         0xD6
 #define FLAG_ENABLE_SCOTT_MATCH_CALL         0xD7
 #define FLAG_ENABLE_MOM_MATCH_CALL           0xD8

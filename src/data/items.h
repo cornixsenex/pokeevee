@@ -16908,6 +16908,21 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_PocketWatch,
         .iconPalette = gItemIconPalette_PocketWatch,
     },
+	[ITEM_POKEDEX] =
+    {
+        .name = ITEM_NAME("Pokédex"),
+        .price = 0,
+        .importance = 1,
+        .description = COMPOUND_STRING(
+            "A high-tech field\n"
+            "guide that records\n"
+            "Pokémon data."),
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_Pokedex,
+        .iconPalette = gItemIconPalette_Pokedex,
+    },
 
 ///	KUSTOM ITEMS END ///
 

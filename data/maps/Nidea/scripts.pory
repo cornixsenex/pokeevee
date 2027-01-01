@@ -41,6 +41,13 @@ mapscripts Nidea_MapScripts {
 			setvar (VAR_TEMP_1, 1)
 		}
 
+		// Clear follower npc eevee - restore normal follower mon 
+		if (flag(FLAG_NPC_FOLLOWER_EEVEE)) {
+			destroyfollowernpc
+			clearflag (FLAG_NPC_FOLLOWER_EEVEE)
+		}
+
+
 	}
 
 	MAP_SCRIPT_ON_RESUME {
@@ -512,6 +519,7 @@ script Nidea_Scene_RattataLeaf {
 	// set vars
 	setvar (VAR_STORY, STORY_INSIDE_WITH_GRANNY)
 	// warp to player hosue - scene cont OnFrameTable there
+	playse (SE_EXIT)
 	warpsilent (MAP_NIDEA_PLAYER_HOUSE_1F, 6, 7)
 }
 

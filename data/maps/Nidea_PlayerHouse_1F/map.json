@@ -40,7 +40,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Nidea_PlayerHouse_1F_Script_Eevee",
-      "flag": "0"
+      "flag": "FLAG_NIDEA_PLAYER_HOUSE_1F_EEVEE"
     },
     {
       "local_id": "LOCALID_NIDEA_PLAYERHOUSE_1F_EEVEE_SHINY",
@@ -54,7 +54,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Nidea_PlayerHouse_1F_Script_Eevee",
-      "flag": "0"
+      "flag": "FLAG_NIDEA_PLAYER_HOUSE_1F_EEVEE"
     }
   ],
   "warp_events": [

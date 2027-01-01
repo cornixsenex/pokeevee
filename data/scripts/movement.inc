@@ -139,7 +139,7 @@ Common_Movement_WalkUp8:
 	walk_up
 	step_end
 
-Common_Movement_WalkDown:
+Common_Movement_WalkDown::
 	walk_down
 	step_end
 
@@ -188,7 +188,7 @@ Common_Movement_WalkDown7:
     walk_down
 	step_end
 
-Common_Movement_WalkRight:
+Common_Movement_WalkRight::
 	walk_right
 	step_end
 
@@ -273,7 +273,7 @@ Common_Movement_WalkRight10:
 	walk_right
 	step_end
 
-Common_Movement_WalkLeft:
+Common_Movement_WalkLeft::
 	walk_left
 	step_end
 

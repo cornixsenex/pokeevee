@@ -30,7 +30,7 @@
       "dest_warp_id": "2"
     },
     {
-      "x": 6,
+      "x": 7,
       "y": 2,
       "elevation": 0,
       "dest_map": "MAP_NIDEA_LEAF_HOUSE_2F",
@@ -38,5 +38,14 @@
     }
   ],
   "coord_events": [],
-  "bg_events": []
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 1,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Common_Script_Clock"
+    }
+  ]
 }

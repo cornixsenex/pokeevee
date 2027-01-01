@@ -4,8 +4,16 @@
 mapscripts Nidea_PlayerHouse_2F_MapScripts {
 
 	MAP_SCRIPT_ON_TRANSITION {
+	
+		// Setup perma death question
 		if (!flag(FLAG_OFFER_PERMA_DEATH)) {
 			setvar (VAR_TEMP_D, 1)
+		}
+		
+		// Clear follower npc eevee - restore normal follower mon 
+		if (flag(FLAG_NPC_FOLLOWER_EEVEE)) {
+			destroyfollowernpc
+			clearflag (FLAG_NPC_FOLLOWER_EEVEE)
 		}
 	}
 

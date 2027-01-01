@@ -1,5 +1,5 @@
 
-fix eevee follower on release from lecture
+fix pokedex - hespera not hoenn
 
 main story scripts
 Flavor Scripts (NPC, environmental mons, hints etc)

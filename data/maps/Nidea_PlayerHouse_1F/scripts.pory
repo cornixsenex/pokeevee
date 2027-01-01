@@ -39,6 +39,9 @@ script Nidea_PlayerHouse_1F_Script_SetActors {
 			call (Nidea_PlayerHouse_1F_Script_SetActors_GrannyStairsPost)
 		case STORY_INSIDE_WITH_GRANNY:
 			call (Nidea_PlayerHouse_1F_Script_SetActors_InsideWithGranny)
+		case STORY_GO_TO_SCHOLA:
+		case STORY_SCHOLA:
+			call (Nidea_PlayerHouse_1F_SetActors_GrannyAtTable)
 		default:
 			break
 	}
@@ -73,6 +76,12 @@ script Nidea_PlayerHouse_1F_Script_SetActors_InsideWithGranny {
 	setobjectxyperm (OBJ_EEVEE, 5, 7)
 	setobjectmovementtype (OBJ_EEVEE, MOVEMENT_TYPE_FACE_UP)
 }
+
+script Nidea_PlayerHouse_1F_SetActors_GrannyAtTable {
+	setobjectxyperm (OBJ_GRANNY, 4, 5)
+	setobjectmovementtype (OBJ_GRANNY, MOVEMENT_TYPE_FACE_LEFT)
+}
+
 
 script Nidea_PlayerHouse_1F_Script_AssignShinyStatus {
 	if (flag(FLAG_STARTER_EEVEE_IS_SHINY)) {
@@ -147,8 +156,7 @@ script Nidea_PlayerHouse_1F_Scene_GrannyLecture {
 	msgbox (Nidea_PlayerHouse_1F_Text_GrannyLecture_Granny2)
 	destroy_field_pic (FIELD_PIC_GRANNY)
 	// give pokedex
-	playfanfare (MUS_OBTAIN_ITEM)
-	msgbox (Nidea_PlayerHouse_1F_Text_GrannyLecture_Pokedex)
+	giveitem (ITEM_POKEDEX)
 	special (SetUnlockedPokedexFlags)
 	setflag (FLAG_SYS_POKEDEX_GET)
 	// explain pokedex - and have these
@@ -164,6 +172,7 @@ script Nidea_PlayerHouse_1F_Scene_GrannyLecture {
 	if (var(VAR_RESULT) == YES) {
 		setvar (VAR_0x8004, 0)
 		call (Common_EventScript_NameReceivedPartyMon)
+		load_field_pic(FIELD_PIC_GRANNY, 190, 98)
 	}
 	// G: ok go trainer school just promise me you'll come back to visit or if you need to rest
 	msgbox (Nidea_PlayerHouse_1F_Text_GrannyLecture_Granny5)
@@ -174,47 +183,78 @@ script Nidea_PlayerHouse_1F_Scene_GrannyLecture {
 	waitmovement
 	// remove 1 pokeball (eevee's)
 	removeitem (ITEM_POKE_BALL, 1)
+	// remove pokedex item (clogs the bag)
+	removeitem (ITEM_POKEDEX)
 	// Make sure eevee is smoothly following you here
+	if (flag(FLAG_STARTER_EEVEE_IS_SHINY)) {
+		setfollowernpc (LOCALID_NIDEA_PLAYERHOUSE_1F_EEVEE_SHINY, FOLLOWER_NPC_FLAG_CLEAR_ON_WHITE_OUT)
+	} else {
+		setfollowernpc (LOCALID_NIDEA_PLAYERHOUSE_1F_EEVEE, 0, Nidea_PlayerHouse_1F_Script_FollowerEevee)
+	}
 	//setvars
 	setvar (VAR_STORY, STORY_GO_TO_SCHOLA)
+	// Update time
+	callnative (Cornix_Script_UpdateStoryTime)
+	// Allow wild encounters
+	clearflag (FLAG_SYS_DISABLE_ENCOUNTERS)
+	// set flag to clear npc follower eevee on transition
+	setflag (FLAG_NPC_FOLLOWER_EEVEE) 
 	// fin
-
-
 }
 
-// ACTOR SCRIPTS
+// ---- NPC SCRIPTS ----
+
 script Nidea_PlayerHouse_1F_Script_Granny {
-	faceplayer
 	switch (var(VAR_STORY)) {
 		// Before hide and seek
 		case STORY_ANTE_HIDE_SEEK:
-			load_field_pic(FIELD_PIC_GRANNY, 190, 98)
-			msgbox (Nidea_PlayerHouse_1F_Text_Scene_GrannyStairs_Granny3)
-			destroy_field_pic (FIELD_PIC_GRANNY)
+			call (Nidea_PlayerHouse_1F_Actor_Granny_Kitchen)
+		case STORY_GO_TO_SCHOLA:
+		case STORY_SCHOLA:
+			call (Nidea_PlayerHouse_1F_Actor_Granny_Table)
 		default:
 			msgbox("ERROR: VAR_STORY OOB")
 	}
+}
+
+script Nidea_PlayerHouse_1F_Actor_Granny_Kitchen {
+	faceplayer
+	load_field_pic(FIELD_PIC_GRANNY, 190, 98)
+	msgbox (Nidea_PlayerHouse_1F_Text_Scene_GrannyStairs_Granny3)
+	destroy_field_pic (FIELD_PIC_GRANNY)
 	closemessage
 	applymovement (OBJ_GRANNY, Common_Movement_FaceUp)
 	waitmovement
 }
 
-script Nidea_PlayerHouse_1F_Script_Eevee {
+script Nidea_PlayerHouse_1F_Actor_Granny_Table {
+	// Dont talk thru chair
 	specialvar (VAR_RESULT, GetPlayerFacingDirection)
-	switch (var(VAR_RESULT)) {
-		case DIR_SOUTH:
-			applymovement (OBJ_EEVEE, Common_Movement_FaceUp)
-		case DIR_NORTH:
-			applymovement (OBJ_EEVEE, Common_Movement_FaceDown)
-		case DIR_EAST:
-			applymovement (OBJ_EEVEE, Common_Movement_FaceLeft)
-		case DIR_WEST:
-			applymovement (OBJ_EEVEE, Common_Movement_FaceRight)
+	if (var(VAR_RESULT) == DIR_WEST) {
+		return
 	}
-	waitmovement
 
-	applymovement (VAR_LAST_TALKED, Common_Movement_ExclamationMark)
+	// granny face player
+	faceplayer
+	// good to see you, rest
+	load_field_pic(FIELD_PIC_GRANNY, 190, 98)
+	msgbox (Nidea_PlayerHouse_1F_Text_GrannyTable1)
+	destroy_field_pic (FIELD_PIC_GRANNY)
+	closemessage
+	
+	call (Common_EventScript_OutOfCenterPartyHeal)
+
+	// come back, schola
+	load_field_pic(FIELD_PIC_GRANNY, 190, 98)
+	msgbox (Nidea_PlayerHouse_1F_Text_GrannyTable2)
+	destroy_field_pic(FIELD_PIC_GRANNY)
+	closemessage
+
+	applymovement (OBJ_GRANNY, Common_Movement_FaceLeft)
 	waitmovement
+}
+
+script Nidea_PlayerHouse_1F_Script_EeveeInteraction {
 	
 	playmoncry (SPECIES_EEVEE, CRY_MODE_ENCOUNTER)
 	waitmoncry
@@ -245,12 +285,66 @@ script Nidea_PlayerHouse_1F_Script_Eevee {
 			msgbox(Nidea_PlayerHouse_1F_Text_LoveMsg01)
 	}
 	closemessage
+}
+
+// loose obj_eevee NOT follower
+script Nidea_PlayerHouse_1F_Script_Eevee {
+	specialvar (VAR_RESULT, GetPlayerFacingDirection)
+	switch (var(VAR_RESULT)) {
+		case DIR_SOUTH:
+			applymovement (OBJ_EEVEE, Common_Movement_FaceUp)
+		case DIR_NORTH:
+			applymovement (OBJ_EEVEE, Common_Movement_FaceDown)
+		case DIR_EAST:
+			applymovement (OBJ_EEVEE, Common_Movement_FaceLeft)
+		case DIR_WEST:
+			applymovement (OBJ_EEVEE, Common_Movement_FaceRight)
+	}
+	waitmovement
+
+	applymovement (VAR_LAST_TALKED, Common_Movement_ExclamationMark)
+	waitmovement
+
+	call (Nidea_PlayerHouse_1F_Script_EeveeInteraction)
 
 	setobjectmovementtype (OBJ_EEVEE, MOVEMENT_TYPE_WANDER_AROUND)
 	releaseall // Needed to reestore eevee wander
 }
 
+// follower eevee isn't exactly the same as obj_eevee
+script Nidea_PlayerHouse_1F_Script_FollowerEevee {
+	facefollowernpc
+	
+	playmoncry (SPECIES_EEVEE, CRY_MODE_ENCOUNTER)
+	waitmoncry
 
+	specialvar (VAR_RESULT, RandDigit)
+	switch (var(VAR_RESULT)) {
+		case 0:
+			msgbox(Nidea_PlayerHouse_1F_Text_LoveMsg00)
+		case 1:
+			msgbox(Nidea_PlayerHouse_1F_Text_LoveMsg01)
+		case 2:
+			msgbox(Nidea_PlayerHouse_1F_Text_LoveMsg02)
+		case 3:
+			msgbox(Nidea_PlayerHouse_1F_Text_LoveMsg03)
+		case 4:
+			msgbox(Nidea_PlayerHouse_1F_Text_LoveMsg04)
+		case 5:
+			msgbox(Nidea_PlayerHouse_1F_Text_LoveMsg05)
+		case 6:
+			msgbox(Nidea_PlayerHouse_1F_Text_LoveMsg06)
+		case 7:
+			msgbox(Nidea_PlayerHouse_1F_Text_LoveMsg07)
+		case 8:
+			msgbox(Nidea_PlayerHouse_1F_Text_LoveMsg08)
+		case 9:
+			msgbox(Nidea_PlayerHouse_1F_Text_LoveMsg09)
+		default:
+			msgbox(Nidea_PlayerHouse_1F_Text_LoveMsg01)
+	}
+	closemessage
+}
 
 // FLAVOR SCRIPTS
 script Nidea_PlayerHouse_1F_Script_TV {
@@ -309,10 +403,6 @@ text Nidea_PlayerHouse_1F_Text_GrannyLecture_Granny1 {
 text Nidea_PlayerHouse_1F_Text_GrannyLecture_Granny2 {
 	format("You look like your father... That reminds me,"
 			"he left this for you.")
-}
-
-text Nidea_PlayerHouse_1F_Text_GrannyLecture_Pokedex {
-	format("{PLAYER} received the POKéDEX!")
 }
 
 text Nidea_PlayerHouse_1F_Text_GrannyLecture_Granny3 {
@@ -382,3 +472,12 @@ text Nidea_PlayerHouse_1F_Text_TV {
 text Nidea_PlayerHouse_1F_Text_Bed {
 	format("She always has too many pillows...")
 }
+
+text Nidea_PlayerHouse_1F_Text_GrannyTable1 {
+	format("So nice to see you {PLAYER}! Sit down and rest.")
+}
+
+text Nidea_PlayerHouse_1F_Text_GrannyTable2 {
+	format("Come back anytime and good luck at school.")
+}
+

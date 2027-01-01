@@ -1100,6 +1100,7 @@ enum __attribute__((packed)) Item
 	ITEM_FLASHLIGHT                   = 917,
 	ITEM_PENELOPE_RING                = 918,
 	ITEM_POCKET_WATCH                 = 919,
+	ITEM_POKEDEX                      = 920,
 
 	// kustoms end
 

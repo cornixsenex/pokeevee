@@ -177,7 +177,8 @@ void Cornix_Script_UpdateStoryTime(void)
 			break;
 		// After Eevee Partner
 		case 60:
-			hour = 12;
+			hour = 11;
+			min  = 45;
 			break;
 		// After Leaf and Blue
 		case 70:

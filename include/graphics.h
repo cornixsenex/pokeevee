@@ -1761,6 +1761,9 @@ extern const u16 gItemIconPalette_Trivis[];
 
 extern const u32 gItemIcon_PocketWatch[];
 extern const u16 gItemIconPalette_PocketWatch[];
+
+extern const u32 gItemIcon_Pokedex[];
+extern const u16 gItemIconPalette_Pokedex[];
 //End Kustom Items
 
 extern const u32 gItemIcon_FairyFeather[];
