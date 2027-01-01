@@ -1,5 +1,5 @@
 
-fix pokedex - hespera not hoenn
+include/constants/pokedex.h hespera pokedex order
 
 main story scripts
 Flavor Scripts (NPC, environmental mons, hints etc)

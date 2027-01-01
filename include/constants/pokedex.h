@@ -1090,8 +1090,23 @@ enum NationalDexOrder
 #define HOENN_DEX_IF(config, ...)
 #endif
 
+// This is the Hespera Dex, I'm just gonna overwrite it (simpler) cs 270101
 #define FOREACH_SPECIES_IN_HOENN_DEX_ORDER(F) \
-    F(TREECKO) \
+    F(EEVEE) \
+    F(VAPOREON) \
+    F(JOLTEON) \
+    F(FLAREON) \
+    F(ESPEON) \
+    F(UMBREON) \
+    F(LEAFEON) \
+    F(GLACEON) \
+    F(RATTATA) \
+    F(RATICATE) \
+	F(MEWTWO) \
+	F(MEW)   
+ 
+// vannilla hoenn dex preserved here, I'm just gonna re-appropriate it (simpler)
+//	F(TREECKO) \
     F(GROVYLE) \
     F(SCEPTILE) \
     F(TORCHIC) \
