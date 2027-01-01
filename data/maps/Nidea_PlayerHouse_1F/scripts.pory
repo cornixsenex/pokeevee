@@ -133,8 +133,18 @@ script Nidea_PlayerHouse_1F_Script_Scene_GrannyStairs {
 
 script Nidea_PlayerHouse_1F_Scene_GrannyLecture {
 	// G: lecture
+	load_field_pic(FIELD_PIC_GRANNY, 190, 98)
+	msgbox (Nidea_PlayerHouse_1F_Text_GrannyLecture_Granny1)
+	destroy_field_pic (FIELD_PIC_GRANNY)
+	closemessage
 	// granny to player
+	applymovement (OBJ_GRANNY, Common_Movement_WalkDown)
+	waitmovement
 	// your father wanted you to have pokedex
+	load_field_pic(FIELD_PIC_GRANNY, 190, 98)
+	msgbox (Nidea_PlayerHouse_1F_Text_GrannyLecture_Granny2)
+	destroy_field_pic (FIELD_PIC_GRANNY)
+	closemessage
 	// give pokedex
 	// explain pokedex - and have these
 	// give pokeballs (6)
@@ -258,7 +268,38 @@ text Nidea_PlayerHouse_1F_Text_Scene_GrannyStairs_Granny3 {
 			"stay out of tall grass where Pokemon live.")
 }
 
-// ACTOR TEXT
+
+text Nidea_PlayerHouse_1F_Text_GrannyLecture_Granny1 {
+	format("You've grown beyond my means to keep you safe."
+            "Well, now that EEVEE has agreed to be"
+	        "your partner, it's time for you to leave home.")
+}
+
+text Nidea_PlayerHouse_1F_Text_GrannyLecture_Granny2 {
+	format("You look like your father... That reminds me,"
+			"he left this for you.")
+}
+
+text Nidea_PlayerHouse_1F_Text_GrannyLecture_Granny3 {
+	format("His old POKéDEX."
+			"It will help you keep track of the many"
+			"POKéMON you meet. Here, you'll need these too.")
+}
+
+text Nidea_PlayerHouse_1F_Text_GrannyLecture_Granny4 {
+	format("Looks like EEVEE prefers to walk with you."
+			"Would you like to give EEVEE a nickname?")
+}
+
+text Nidea_PlayerHouse_1F_Text_GrannyLecture_Granny5 {
+	format("Go to the Trainer School in Alba. They"
+           "will teach you how to be a good trainer."
+           "{PLAYER}, promise you'll come home to rest and chat.")
+}
+
+
+// FLAVOR TEXT 
+
 text Nidea_PlayerHouse_1F_Text_LoveMsg00 { 
 	format("EEVEE suddenly started walking\ncloser!")
 }
@@ -299,7 +340,6 @@ text Nidea_PlayerHouse_1F_Text_LoveMsg09 {
 	format("EEVEE is keeping close to your\nfeet.")
 }
 
-// FLAVOR TEXT 
 text Nidea_PlayerHouse_1F_Text_TV {
 	format("It's some kind of borning news show.")
 }
