@@ -270,125 +270,155 @@ P_FAMILY_FLAMIGO                :   Lake
 # ROUTES / MAIN ENCOUTNER AREAS
 
 Nidea (d = 2-3, n = 6-10)
+	(d)
 	rattata (a)        20, 20 (40)
-	                   
 	pidgey   (d)       10, 10, 10, 10 (40)
-	hoothoot (n)       10, 10, 10, 10 (40)
-                       
 	caterpie    (d)    5, 5 (10)
 	weedle      (d)    4, 4, 1, 1 (10)
+
+	(n)
+	rattata (a)        20, 20 (40)
+	hoothoot (n)       10, 10, 10, 10 (40)
 	zubat (n)          5, 5, 4, 4, 1, 1 (20)
+
+	(s)
+	magikarp
+	goldeen
+	Poliwag
+
+	(f)
+	magikarp
+	goldeen
+	Poliwag
 	                   
 
 Via Florea (d = 3-5, n = 5-8)
+	(d)
 	spearow (d)
 	tailow  (d)
-	patrat (n)
-	hoothoot  (n)
-
 	sentret   (d)
-	zigzagoon (n)
-	
 	glameow   (d)
-	purrloin  (n)
-	
 	lilipup    (d)
-	poochyena  (n)
-
 	krikitune (m, e)
 	ledyba   (d)
+	snivy (r)          1, 1 (2)
+
+	(n)
+	patrat (n)
+	hoothoot  (n)
+	zigzagoon (n)
+	purrloin  (n)
+	poochyena  (n)
 	spinarak (n)
-	
-	
 	snivy (r)          1, 1 (2)
 
 Alba
 
-Pre Woods (10 - 15, 13-18)
-	Skwovet
-	Skitty  (r)
+	(m, e)
+	Deerling
+	sewaddle (m)
+	oddish   (e)
 
-	wurmple / cascoon
-	scatterbug / evo
-
-	hoppip    (d)
-	sunkern   (d)
-	chikorita (d r)
-	
-	Ekans     (n)
-	oddish (n)
-	Deerling  (n r)
-
-Post Woods
-	Skwovet
-	Skitty  (r)
-
-	wurmple / cascoon
-	scatterbug / evo
-
-	seedot  (d) 
+	(d)
 	budew   (d)
-	tangela (d r)
+	sunkern   (d)
+	sewaddle
+	bellsprout             
+	Deerling (r)
+
+	(n)
+	oddish   
+	hoothoot
+	zubat
+	bellsprout             
+	spinarak
+	Deerling (r)
 	
-	Ekans     (n)
-	oddish (n)
-	Deerling  (n r)
 
+Via Arborea (10 - 15, 13-18)
 
-Silvan Woods - (
+	(d)
+	Skwovet
+	skitty
+	wurmple
+	cascoon
+	scatterbug
+	Spewpa
+	hoppip
+	deerling (m, e)
 
+	(n)
+	Ekans
+	oddish
 
-	(m, d, e)
-	bellsprout             20
-	sewaddle               20
-	metapod                10
-	kakuna                 10
-	cascoon                10
-	silcoon                10
-	spewpa                 05
-	scatterbug             05
-	weedle                 04
-	wurmple                04
-	caterpie               01
+Silva Obscura 
+
+	(d)
+	sewaddle               
+	metapod                
+	kakuna                 
+	cascoon                
+	silcoon                
+	spewpa                 
+	scatterbug             
+	weedle                 
+	wurmple                
+	caterpie               
 	// 1 %
 	Scyther      (m)
 	Pinsir       (d)
 	Heracros     (e)
+
 
 	(n)
 	Paras (n)             20
 	venonat (n)           20
 	Venipede (n)          10, 10 (20)
 	shroomish (n)         10, 10 (20)
-	oddish                5, 5   (10)
 	spinarak              4, 4   (8)
 	hoothoot              1, 1   (2)
 
 	Farfetchd (*) - cut
 	Foongus   (***) - fake items
 
-Salix
+Pinetum
+	(d)
+	bellsprout             
+	hoppip    (d)
+	sewaddle               20
+	seedot  (d) 
+	tangela (d r)
+	chikorita (d r)
 
-Pre / Post Swamp
+	(n)
+	bellsprout             
+	oddish
+	zubat
+	hoothoot
+	ekans
+
+Via Stagnalis (grass)
+	(d)
 	bidoof  (20)
 	foongus (20)
-	meowth  10, 5 = 15
 	nincada 10, 5 = 15
 	
 	skitty  (d) 10, 10 = 20
-	stunky  (n) 10, 10 = 20
 	
-	Abra (r) 4, 4 = 8
 	turtwig (r) 1, 1 = 2
+
+	(n)
+	stunky  (n) 10, 10 = 20
+	meowth  10, 5 = 15
+	Abra (r) 4, 4 = 8
 
 
 	Foongus   (***) - fake items AND grass
 
-Swamp - water / ground / grass / poison
+ (mud) (Palus?)
 	lotad     20
 	whooper   20
 	croagunk  10, 10 = 20
-	shellos   10
 	foongus   10
 	shroomish 5, 5 = 10
 
@@ -396,18 +426,31 @@ Swamp - water / ground / grass / poison
 	murkrow  (n)  4, 4 = 8
 
 	mudkip    1, 1 = 2
-
-	SURF
-		whooper
-		tododile (r)
+	
+	(s)	
+		shellos  
+		wooper
+		Poliwag
 		tympole 
+		tododile (r)
+
+	(f)
+	barboach
 
 	
 	
 	Foongus   (***) - fake items AND grass
 
+Portunia
+	(s)
+	tentacool
+	wingull
 
-Via Litoralis - whatever you need tbh
+	(f)
+	magikarp
+	shelder
+
+Via Litoralis
 	volbeat & illumise (m e) 20
 	blitzle (d)              20
 	murkrow (n)              20
@@ -421,7 +464,12 @@ Via Litoralis - whatever you need tbh
 	torchik (r)
 	ralts   (r)
 
-Beach Cave - just an excuse for some fighting / rock / ground types before power plant and poke tower
+	(s)
+
+	(f)
+	staryu
+
+Caverna Marina
 
 	1F
 	zubat	
@@ -436,18 +484,31 @@ Beach Cave - just an excuse for some fighting / rock / ground types before power
 	sabelye
 	diglett
 	dunsparce (r)
-	
+
+// These might all be available in both surf and fish idk
+	(s)
+	psyduck
+	krabby
 	slowpoke (surf)
 
+	(f)
+	horsea 
 
-Power Plant - electric / steel types
+Statio Electrica - electric / steel types
 	magnemite 20, 10 (30)
 	voltorb (** and  fake item!) 20, 10 (30)
 	klink 10, 5 (15)
 	joltik 10, 5 (15)
 	electabuzz 4, 4, 1, 1 (10)
 
-Lower Drake - california etc
+Casino
+	tyrogue
+	Mime. Jr
+	Riolu
+	smoochum
+
+
+Draco Inferior
 	Fletchling (d) 20
 	rookidee (n)   20
 	
@@ -458,15 +519,20 @@ Lower Drake - california etc
 	yanma          10, 10
 	pineco         5, 5, 4, 4 (18)
 	Bulbasaur  (r) 1, 1       (2)
+
+	(s)
+	buizel
+	basculin
+
+	(f)
+	basculin
 	
-	buizel (surf)
 	
 	sudowodo (*)
 	Foongus   (***) - fake items
 
 
-Zoo Route - whatever you need tbh
-
+Via Pastoralis
 	DAY
 		Ponyta   20
 		Mareep   20
@@ -487,7 +553,18 @@ Zoo Route - whatever you need tbh
 		spoink    10, 5
 		pancham   10, 4
 
-Via Saxosa - 'tough' mons also "optional" rock smash mons (rares)
+	togepi (breeders egg)*
+
+Urbia
+	grimer / muk
+	koffing
+	pidove ? early / mid route
+	Happiny / Chansey*
+		>hospital side quest reward (urbian hospital)
+	igglybuff / jigglypuff*
+		>palace / contests / singer in Urbia
+
+Via Saxosa
 	phanphy
 	Spidna
 	meditite (n)
@@ -501,7 +578,9 @@ Via Saxosa - 'tough' mons also "optional" rock smash mons (rares)
 	geodude (*** rock smash)
 	Roggenrola (*** rock smash)
 
-Dark Tunnel - mt moon, dark cave etc also rock smash mons
+Pugna
+
+Cuniculus
 	zubat 
 	nosepass
 	onyx
@@ -514,7 +593,19 @@ Dark Tunnel - mt moon, dark cave etc also rock smash mons
 	geodude (*** rock smash)
 	Roggenrola (*** rock smash)
 
-Little Desert 
+Arida
+
+Museum
+	omanyte
+	kabuto
+	aerodactyl
+	cradily
+	anorith
+	cranidos
+	shieldon
+	Tyrunt
+
+Via Deserta
 	trapinch
 	sandshrew
 	
@@ -529,7 +620,7 @@ Little Desert
 	geodude (*** rock smash)
 	Roggenrola (*** rock smash)
 
-Desert - deep desert
+Solitudo (?)
 	Hippopotas
 	sandshrew
 	Sandile
@@ -539,7 +630,7 @@ Desert - deep desert
 	geodude (*** rock smash)
 	Roggenrola (*** rock smash)
 
-Desert Temple - mirage tower et meteor falls "heady" rocks
+Turris Perdita
 	Solrock  (d)
 	Lunatone (n)
 	baltoy
@@ -549,9 +640,7 @@ Desert Temple - mirage tower et meteor falls "heady" rocks
 	unkown
 	Beldum (r)
 
-Post Desert - between sandstorm and slabs town - whatever you need
-
-Chapparel - whatever you need
+Via Dumosa
 	Swablu
 	Zangoose
 	Seviper
@@ -559,7 +648,7 @@ Chapparel - whatever you need
 	Nidorino
 	Kangaskan
 
-Dark Tower - rare ghosts et dark types
+Turris Mortuorum
 	ghastly (could be outside at n)
 	misdreaveous
 	shuppet  (could be outside at n)
@@ -569,7 +658,7 @@ Dark Tower - rare ghosts et dark types
 	Golett / Golurk
 	spiritomb (*)
 
-Via Somnia - sleep theme? Whatever you need
+Via Quieta
 
 	DAY
 		slacktoh
@@ -586,37 +675,62 @@ Via Somnia - sleep theme? Whatever you need
 	snorlax (***) - poke flute block
 	Foongus   (***) - fake items
 
-Via Vallonia - theme could change, whatever you need
-	
+Pons Carminum (?)
+
+Via Vallonia	
+	wobbufet
+	larvitar
 	geodude (*** rock smash)
 	Roggenrola (*** rock smash)
 
-Dark Cave? - add it like Via Saxosa if you need more "special" encounters etc
-	wobbufet
-	larvitar
-
-Playa - 
+Playa - (these are all found in grass, surf, and fish tbh) 
 	squirtle (r)
 	krabby  (surf)
 	wingull (surf)
 	Chewtle
 	Marill
 
-Bulbus - Castallia Sea Route
+	(s)
 
-Western Sea - whatever you need make it a theme tho
+Arx Regni
+	Porygon*
+	Ditto*
 
-Eastern Sea - the opposite theme
+Mare E (Mare Tranquillum)
+	wingull
 
-Southern Sea - should be the more "rare" theme
+	(f)
+	qwilfish
+	chinchou
+Mare W (Mare Nubium)
+	(s)
+	Wailmer
+	
+	(f)
+	Corphis
+	Clauncher
+Mare N (Mare Tropicum)
+	arrokuda / barrocuda
+	remoraid
+	mantyke
+	
+	(f)
+	corsola
+	clampearl
+Mare S (Mare Subtropicum)
+	basculin / barrocuda
 
-Middle Sea - not mapped yet, but could be added if needed
+	(s)
+	carvanha
 
-Isla Colchis Cave - something rare etc
+	(f)
+	finneon
 
-Isla Beach Cave - idk something else rare etc
+Isla Tropica (island)
+Tropicana (town)
+	shuckle**
 
-Jungle - monkeys, rare bugs
+Palmetum (palm maze)
 	Aipom
 	Mankey
 	Tropius
@@ -628,7 +742,7 @@ Jungle - monkeys, rare bugs
 	kecleon (*)
 	Foongus   (***) - fake items
 
-Volcano (outside) - 
+Ignis Mons (exterior)
 	numel 
 	Camerupt
 	Slugma
@@ -639,13 +753,14 @@ Volcano (outside) -
 	geodude (*** rock smash)
 	Roggenrola (*** rock smash)
 
-Ignis (inside) -
+Vulcanus (interior)
 	Magmar
+	Heatmor
 	Charmander
 	Cyndaquil
 	bagon
 
-Upper Drake - California ++
+Draco Superior
 	Bunneary
 	Rufflet (d)
 	Vullaby (n)
@@ -655,28 +770,37 @@ Upper Drake - California ++
 	Ursaring
 	Wattrel / Kilowattrel
 	
-	Oshawott / Dewott (surf)
 	Foongus   (***) - fake items
 
-Drake Lake - Special Water
+	(s)
 	Ducklett
 	Flamigo
+	Oshawott / Dewott
+
+	(f)
 	
 	Foongus   (***) - fake items
 
-Water Temple - Xtra Special Waters
+Cisterna
+ 	(l)
+
+	(s)
 	Dratini (fish / surf)
 	feebas
 
-Deino Cave - last round of normal cave guys
-	Heatmor
+	(f)
+	relicanth
+
+Antrum Draconis
 	Durant
 	Absol
 	Axew      (sorta r)
 	Druddigon (sorta r)
 	Deino  (r)
 
-Snow Route
+Nix (town)
+
+Via Nivalis
 	Delibird (d)
 	Sneasel (n)
 
@@ -684,8 +808,9 @@ Snow Route
 	snover / Abomasnow
 	Cubchoo / Beartic
 
-Ice Cave
-	Jynx
+(Sherpa Hut?)
+
+Caverna Gelida
 	snorunt / Glalie
 	cryogonal
 	Bergmite / Avalugg
@@ -696,124 +821,50 @@ Ice Cave
 	Seel / Dewgong (s)
 	Lapras         (s)
 
-# TOWNS
 
 
-Granny Town
-	eevee
-	mew
-
-Albion
-
-Salix
-	Combee (garden)
-
-Porto
-
-Peccadum
-
-Robusta
-	grimer / muk
-	koffing
-	pidove ? early / mid route
-
-Dojo Town / Pugnea
-
-Rest Area
-
-Deseret
-
-Slabs
-
-Sabina Nova
-
-Sancta / Castalia / Lumina / Mewnitas / Blumina / Plumina
-
-Tranquillitas
-
-Urbia
-
-Tropicana
-
-Snow Town / Nivea
-
-### SPECIAL
-
-Rock Smash
-	Geodude
-	Roggenrola
 
 Fish Mons
-	Psyduck
-	Poliwag
-	Shelder
-	Horsea
-	Staryu
-	magikarp
-	chinchou
-	qwilfish
-	corsola
-	remoraid
-	carvanha
-	wailmer (r)
-	barboach
-	corphish
-	clampearl (underwater??)
-	relicanth (underwater / somewhere weird)
-	finneon
-	Clauncher
+#	Poliwag
+#	Shelder
+	Horsea (surf too?)
+#	Staryu
+#	magikarp
+#	chinchou
+#	qwilfish
+#	corsola
+#	carvanha
+#	barboach
+#	corphish
+#	clampearl (underwater??)
+#	relicanth (underwater / somewhere weird)
+#	finneon
+#	Clauncher
 
 
 Surf Mons
-	Tentacool
+#	Tentacool
 	gyarados?
-	Mantyke / Mantine (r)
-	Arrokuda
-	Goldeen
-	Wingull
-	Wailmer / Wailord (r)
-	shellos
-	remoraid (r)
-	finneon (? r)
-	horsea (cave / rare)
-	krabby (c / r)
-	psyduck (r)
-	wooper (r)
-	marril (r)
-	magikarp (certain areas: lake, cave)
-	buizel / floatzel
-	Basculin
-
-Casino
-
-Pokeball Tower
-
-Museum (fossil)
-	omanyte
-	kabuto
-	aerodactyl
-	cradily
-	anorith
-	cranidos
-	shieldon
-	Tyrunt
-
-Bike Bridge
-
-Rocket Tower
-	Porygon*
-	Ditto*
+#	Mantyke / Mantine (r)
+#	Arrokuda
+#	Goldeen
+#	Wingull
+#	Wailmer / Wailord (r)
+#	shellos
+#	remoraid (r)
+#	krabby (c / r)
+#	psyduck (r)
+#	wooper (r)
+#	marril (r)
+#	buizel / floatzel
+#	Basculin
 
 MISC - IDK all *
 	hitmons (tyrogue)
 	Mr. Mime or yeet
-	togepi (breeders egg)
-	shuckle
-	Riolu
+	Riolu / lucario
 
 No precise placement (yet? yeet?)
-	Happiny / Chansey
-	igglybuff / jigglypuff
 	
 
 Order of early mons -> later

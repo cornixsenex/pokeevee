@@ -1,9 +1,9 @@
 # RIVALS
 
 Leaf - Eevee types
-Jigglypuff (school)
+Pichu, Pikachu, Raichu (Schola, Forest, Sanctuary)
 Treeko / Serepior / Oddish (Forest)
-Raichu (Rest Area)
+Jigglypuff (Deseret)
 Houndoom (Sanctuary)
 Milotic  (On the Island in the town?)
 Jynx     (Snow Town)
@@ -12,7 +12,7 @@ Blue - Non eevee types (fight, fly, poison, ground, rock, bug, ghost, steel, dra
 
 Machamp              starter
 Pinsir               swamp
-Aggron               pokeball tower
+Aggron               Poketech occupied
 Hippodown            slabs
 Gengar               rocket tower
 Salamence            deino cave
@@ -21,9 +21,9 @@ Salamence            deino cave
 
 # TYPE MASTERS
 
-Grass - Sneed   (seedot, chikorsneeda)
+Norm - Schola
 
-(IDK) - Chuck (Golduck, Muk, Chuckorida, Shuckle, Luxio / Luxray, Ducklett, Sawsbuck, 
+Grass - Sneed   (seedot, chikorsneeda)
 
 Poison - Team Rocket
 >intro
@@ -32,13 +32,9 @@ Poison - Team Rocket
 >sanctuary
 >beach
 
-Steel - Blaine
->pokeball tower
->rocket tower (lab)
+Fight - Pugna
 
-Fighting - Bruno
-
-Ground / Rock - Brock
+Ground / Rock - Desert Rangers
 
 Dark - Gio
 >rocket tower climax
@@ -49,3 +45,5 @@ Water - Misty
 Ice - Sherpa
 
 
+MISC -
+Chuck (Golduck, Muk, Chuckorida, Shuckle, Luxio / Luxray, Ducklett, Sawsbuck, 
